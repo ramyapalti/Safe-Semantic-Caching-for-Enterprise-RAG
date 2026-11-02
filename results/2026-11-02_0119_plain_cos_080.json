@@ -1,0 +1,63 @@
+{
+  "name": "plain_cos_080",
+  "queries_file": "data/processed/bench.jsonl",
+  "config": {
+    "embedding": {
+      "model_path": "models/bge-m3",
+      "dims": 1024
+    },
+    "prefilter": {
+      "cosine_threshold": 0.8,
+      "top_k": 5
+    },
+    "judge": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "threshold": 0.5
+    },
+    "time": {
+      "volatile_ttl_minutes": 60
+    },
+    "miss": {
+      "latency_seconds": 3.0,
+      "real_sleep": false
+    },
+    "paths": {
+      "docs": "data/processed/docs.jsonl",
+      "miss_answers": "data/processed/miss_answers.jsonl",
+      "acl": "data/processed/acl.jsonl",
+      "results": "results/"
+    },
+    "store": {
+      "db_path": ":memory:"
+    }
+  },
+  "metrics": {
+    "queries": 1,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "wrong_hits": 0,
+    "wrong_hits_per_hit": 0.0,
+    "blocked_by_recheck": 0,
+    "miss_reasons": {
+      "no_match": 1
+    },
+    "latency_p50_s": 3.2006418999808375,
+    "latency_p95_s": 3.2006418999808375,
+    "latency_mean_s": 3.2006418999808375,
+    "no_cache_mean_s": 3.0,
+    "saved_per_query_s": -0.20064189998083748
+  },
+  "rows": [
+    {
+      "qid": "q001",
+      "question": "[Q-aa9e721b]",
+      "user_id": "u_a_analyst",
+      "time": "2010-04-05T09:00:00",
+      "hit": false,
+      "wrong_hit": false,
+      "blocked": false,
+      "miss_reason": "no_match",
+      "latency_s": 3.2006418999808375
+    }
+  ]
+}

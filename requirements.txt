@@ -1,0 +1,14 @@
+# models
+torch
+transformers
+accelerate
+sentence-transformers   # BGE-M3
+# cache
+faiss-cpu
+pyyaml
+# data extraction (Step 1)
+pymupdf
+python-docx
+openpyxl
+# tests
+pytest

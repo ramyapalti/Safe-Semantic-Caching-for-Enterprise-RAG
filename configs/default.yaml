@@ -1,0 +1,30 @@
+# Every number the system uses lives here. Change it here, never in code.
+# Values marked PLACEHOLDER are guesses until we measure or the mentor confirms.
+
+embedding:
+  model_path: models/bge-m3
+  dims: 1024
+
+prefilter:
+  cosine_threshold: 0.85   # PLACEHOLDER, tuned in Step 8
+  top_k: 5
+
+judge:
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  threshold: 0.5           # PLACEHOLDER, calibrated in Step 7
+
+time:
+  volatile_ttl_minutes: 60 # PLACEHOLDER, how long "latest X" answers stay valid
+
+miss:
+  latency_seconds: 3.0     # PLACEHOLDER, cost of running the full pipeline
+  real_sleep: false        # false = add the cost to the total, don't wait
+
+paths:
+  docs: data/processed/docs.jsonl
+  miss_answers: data/processed/miss_answers.jsonl
+  acl: data/processed/acl.jsonl
+  results: results/
+
+store:
+  db_path: ":memory:"   # use e.g. results/cache.db to open the table in a SQLite viewer
