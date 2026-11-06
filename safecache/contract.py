@@ -37,16 +37,18 @@ class LookupRequest:
 @dataclass
 class Candidate:
     answer: str
-    dependencies: list     # list[Dependency]
+    dependencies: list
     valid_until: Optional[str]
     score: float
+    question: Optional[str] = None
 
 
 @dataclass
 class LookupResult:
-    status: str                         # "CANDIDATE" or "MISS"
+    status: str
     candidate: Optional[Candidate] = None
     miss_reason: Optional[str] = None
+    best_score: Optional[float] = None
 
 
 # ---- write ----

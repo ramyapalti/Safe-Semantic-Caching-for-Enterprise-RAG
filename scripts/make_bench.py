@@ -1,29 +1,39 @@
-"""Build a query stream from miss_answers.jsonl: every question and paraphrase, shuffled."""
+"""Build a shuffled query stream from miss_answers.jsonl."""
+import argparse
 import json
 import random
 from datetime import datetime, timedelta
 from pathlib import Path
 
 SRC = Path("data/processed/miss_answers.jsonl")
-OUT = Path("data/processed/bench.jsonl")
-START = datetime(2010, 4, 5, 9, 0)     # the week after our documents
-STEP = timedelta(minutes=5)            # one query every 5 simulated minutes
-USER = "u_a_analyst"                   # sees everything; other users come in Step 4
+DEFAULT_OUT = Path("data/processed/bench.jsonl")
+START = datetime(2010, 4, 5, 9, 0)
+STEP = timedelta(minutes=5)
+USER = "u_a_analyst"
 
 
-def main(seed=0):
-    rows = [json.loads(l) for l in SRC.open(encoding="utf-8") if l.strip()]
-    queries = [{"qid": r["qid"], "question": q, "user_id": USER}
-               for r in rows for q in [r["question"], *r.get("paraphrases", [])]]
-    random.Random(seed).shuffle(queries)          # fixed seed -> same order every time
-    for i, q in enumerate(queries):
-        q["time"] = (START + i * STEP).isoformat()
-
-    with OUT.open("w", encoding="utf-8") as f:
-        for q in queries:
-            f.write(json.dumps(q, ensure_ascii=False) + "\n")
-    print(f"{len(rows)} questions -> {len(queries)} queries written to {OUT}")
+def main(seed=0, out=DEFAULT_OUT):
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    rows = [json.loads(line) for line in SRC.open(encoding="utf-8") if line.strip()]
+    queries = [
+        {"qid": row["qid"], "question": question, "user_id": USER}
+        for row in rows
+        for question in [row["question"], *row.get("paraphrases", [])]
+    ]
+    random.Random(seed).shuffle(queries)
+    for i, query in enumerate(queries):
+        query["time"] = (START + i * STEP).isoformat()
+    with out.open("w", encoding="utf-8") as f:
+        for query in queries:
+            f.write(json.dumps(query, ensure_ascii=False) + "\n")
+    print(f"{len(rows)} questions -> {len(queries)} queries written to {out}")
+    return out
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--out", default=str(DEFAULT_OUT))
+    args = parser.parse_args()
+    main(args.seed, args.out)

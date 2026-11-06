@@ -19,16 +19,21 @@ class SafeCache:
             return LookupResult(status="MISS", miss_reason="error")   # fail closed: errors never hit
 
     def _lookup(self, req):
-       p = self.cfg["prefilter"]
-       for entry_id, score in self.store.search(ALL, req.embedding, p["top_k"]):
-           if score < p["cosine_threshold"]:
-               break                            # results are sorted; the rest are lower
-           e = self.store.get(entry_id)
-           if e["status"] != "live":
-               continue
-           return LookupResult("CANDIDATE",
-                               Candidate(e["answer"], e["dependencies"], e["valid_until"], score))
-       return LookupResult("MISS", miss_reason="no_match")
+        p = self.cfg["prefilter"]
+        results = self.store.search(ALL, req.embedding, p["top_k"])
+        best_score = results[0][1] if results else None
+        for entry_id, score in results:
+            if score < p["cosine_threshold"]:
+                break
+            e = self.store.get(entry_id)
+            if e["status"] != "live":
+                continue
+            return LookupResult(
+                "CANDIDATE",
+                Candidate(e["answer"], e["dependencies"], e["valid_until"], score, e["question"]),
+                best_score=best_score,
+            )
+        return LookupResult("MISS", miss_reason="no_match", best_score=best_score)
 
     # ---------- write ----------
     def write(self, req):

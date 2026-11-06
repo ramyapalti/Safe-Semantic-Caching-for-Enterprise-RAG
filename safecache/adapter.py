@@ -1,4 +1,4 @@
-"""Handle one query end to end, the way the real service would, and count its latency."""
+"""Handle one query end to end and record timing for each stage."""
 import time
 from dataclasses import dataclass
 from typing import Optional
@@ -10,13 +10,22 @@ from .contract import Dependency, WriteRequest
 class Served:
     answer: str
     hit: bool
-    latency_s: float               # cache check time (+ miss cost if it missed)
+    latency_s: float
     miss_reason: Optional[str]
-    blocked: bool = False          # cache offered an answer, final re-check refused it
+    blocked: bool = False
+    lookup_s: float = 0.0
+    recheck_s: float = 0.0
+    write_s: float = 0.0
+    simulated_miss_s: float = 0.0
+    write_status: Optional[str] = None
+    write_reject_reason: Optional[str] = None
+    candidate_score: Optional[float] = None
+    best_score: Optional[float] = None
+    matched_question: Optional[str] = None
 
 
 def recheck(candidate, user_id, auth, ver):
-    """Final check with the trusted systems before serving. Returns a miss reason, or None if OK."""
+    """Return a miss reason, or None if the candidate can be served."""
     for d in candidate.dependencies:
         if not auth.can_read(user_id, d.doc_id):
             return "access_changed"
@@ -28,23 +37,64 @@ def recheck(candidate, user_id, auth, ver):
 def serve(cache, auth, ver, table, req, qid, cfg):
     t0 = time.perf_counter()
     result = cache.lookup(req)
-    reason, blocked = result.miss_reason, False
-    if result.status == "CANDIDATE":
-        reason = recheck(result.candidate, req.scope.user_id, auth, ver)
-        if reason is None:
-            return Served(result.candidate.answer, True, time.perf_counter() - t0, None)
-        blocked = True
-    check_time = time.perf_counter() - t0
+    lookup_s = time.perf_counter() - t0
 
-    # Miss: take the prepared answer instead of running the pipeline, then save it.
+    reason, blocked = result.miss_reason, False
+    recheck_s = 0.0
+    candidate_score = None
+    matched_question = None
+
+    if result.status == "CANDIDATE":
+        candidate_score = result.candidate.score
+        matched_question = result.candidate.question
+        t1 = time.perf_counter()
+        reason = recheck(result.candidate, req.scope.user_id, auth, ver)
+        recheck_s = time.perf_counter() - t1
+        if reason is None:
+            return Served(
+                answer=result.candidate.answer,
+                hit=True,
+                latency_s=lookup_s + recheck_s,
+                miss_reason=None,
+                lookup_s=lookup_s,
+                recheck_s=recheck_s,
+                candidate_score=candidate_score,
+                best_score=result.best_score,
+                matched_question=matched_question,
+            )
+        blocked = True
+
     row = table.answer_for_qid(qid)
     deps = [Dependency(d, ver.current_version(d)) for d in row["doc_ids"]]
-    cache.write(WriteRequest(
-        question=req.question, answer=row["answer"], embedding=req.embedding, dependencies=deps,
+    t2 = time.perf_counter()
+    write_result = cache.write(WriteRequest(
+        question=req.question,
+        answer=row["answer"],
+        embedding=req.embedding,
+        dependencies=deps,
         tenant_id=req.scope.tenant_id,
-        access_scopes=sorted(auth.access_scopes(req.scope.user_id)),   # trusted scopes, not the request's
-        time_class="static",                                           # placeholder until Step 6
+        access_scopes=sorted(auth.access_scopes(req.scope.user_id)),
+        time_class="static",
     ))
+    write_s = time.perf_counter() - t2
+
+    simulated_miss_s = table.miss_latency_seconds()
     if cfg["miss"]["real_sleep"]:
-        time.sleep(table.miss_latency_seconds())
-    return Served(row["answer"], False, check_time + table.miss_latency_seconds(), reason, blocked)
+        time.sleep(simulated_miss_s)
+
+    return Served(
+        answer=row["answer"],
+        hit=False,
+        latency_s=lookup_s + recheck_s + simulated_miss_s,
+        miss_reason=reason,
+        blocked=blocked,
+        lookup_s=lookup_s,
+        recheck_s=recheck_s,
+        write_s=write_s,
+        simulated_miss_s=simulated_miss_s,
+        write_status=write_result.status,
+        write_reject_reason=write_result.reject_reason,
+        candidate_score=candidate_score,
+        best_score=result.best_score,
+        matched_question=matched_question,
+    )
