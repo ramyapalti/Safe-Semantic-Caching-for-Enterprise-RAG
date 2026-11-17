@@ -3,3 +3,4 @@ __pycache__/
 data/
 models/
 *.db.pytest_cache/
+results/
