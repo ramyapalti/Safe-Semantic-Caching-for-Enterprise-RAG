@@ -5,6 +5,7 @@ and a warm-cache nearest-neighbour test. Stream test (--runs): label every wrong
 
 Usage:
   python -m scripts.analyze_hard_negatives --runs "results/*_cosine_t*_s*.json"
+  python -m scripts.analyze_hard_negatives --config configs/h200.yaml --out results/h200/hard_negatives \n      --runs "results/h200/cuda_fp32_torch/*_cosine_t*_s*.json"
 """
 import argparse
 import csv
@@ -16,11 +17,9 @@ from pathlib import Path
 
 import numpy as np
 
-from safecache.config import load_config
-from safecache.embed import Embedder
 from safecache.providers import normalize, read_jsonl
 from safecache.config import apply_overrides, load_config
-from safecache.embed import make_embedder      
+from safecache.embed import make_embedder
 
 # Look-alike pairs among q001-q015 (those rows have no hard_negative_of field yet).
 LEGACY_PAIRS = [("q001", "q002"), ("q003", "q004"), ("q005", "q006"), ("q005", "q012"),

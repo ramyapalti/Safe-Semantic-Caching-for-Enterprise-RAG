@@ -1,8 +1,11 @@
 .venv/
 .hf/
 .uv-cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
 models/
+data/
 logs/
-results/h200/
-results
-data
+results/

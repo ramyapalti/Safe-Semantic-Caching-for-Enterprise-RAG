@@ -18,12 +18,12 @@ fi
 # 2. Pick the PyTorch CUDA build from the highest CUDA version the driver supports
 if [ -z "${TORCH_INDEX:-}" ]; then
   if ! command -v nvidia-smi >/dev/null 2>&1; then
-    echo "!! nvidia-smi not found: the NVIDIA driver is missing or not on PATH. See docs/RUN_ON_H200.md, Part 2." >&2
+    echo "!! nvidia-smi not found: the NVIDIA driver is missing or not on PATH. See docs/H200.MD, Part 2." >&2
     exit 1
   fi
   DRIVER_CUDA=$(nvidia-smi | sed -n 's/.*CUDA Version: *\([0-9][0-9.]*\).*/\1/p' | head -n1)
   if [ -z "$DRIVER_CUDA" ]; then
-    echo "!! nvidia-smi ran but reported no CUDA version (driver problem). See docs/RUN_ON_H200.md, Part 2." >&2
+    echo "!! nvidia-smi ran but reported no CUDA version (driver problem). See docs/H200.MD, Part 2." >&2
     exit 1
   fi
   ver_ge() { [ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -n1)" = "$2" ]; }

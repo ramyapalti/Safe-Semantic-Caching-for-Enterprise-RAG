@@ -3,6 +3,7 @@
 Needs <results>/*_baseline_summary.csv (run_baselines.py), the run JSONs it lists,
 and optionally <results>/hard_negatives/ (analyze_hard_negatives.py).
 Usage: python -m scripts.make_plots --penalty 30
+       python -m scripts.make_plots --results results/h200/cuda_fp32_torch --hn results/h200/hard_negatives
 """
 import argparse
 import json
@@ -16,7 +17,7 @@ import pandas as pd
 
 from safecache.config import load_config
 
-RESULTS = Path(load_config()["paths"]["results"])
+RESULTS = Path(load_config(Path(__file__).resolve().parents[1] / "configs" / "default.yaml")["paths"]["results"])
 HN = Path("results/hard_negatives")
 FIG = RESULTS / "figures"
 GREEN, RED, GRAY, LIGHT = "#2e7d32", "#c62828", "#757575", "#bdbdbd"
@@ -212,7 +213,23 @@ def main():
     if args.hn:
         HN = Path(args.hn)
 
-    # ... rest of main unchanged ...
+    df = load_summary()
+    fig_sweep(df)
+    fig_precision_coverage(df)
+    fig_outcomes(df)
+    fig_savings(df, args.penalty)
+    fig_latency(df, args.threshold)
+    fig_hit_scores(df)
+    if (HN / "sim.npy").exists():
+        sim, owner, texts, family = load_hn()
+        fig_similarity(sim, owner, family)
+        worst = pd.read_csv(HN / "pair_stats.csv").iloc[0]
+        fig_pair_heatmap(sim, owner, texts, worst["qid_a"], worst["qid_b"], "7a_heatmap_worst_pair")
+        fig_pair_heatmap(sim, owner, texts, "q016", "q017", "7b_heatmap_quarter_vs_ytd")
+        fig_warm_cache()
+    else:
+        print(f"no {HN / 'sim.npy'}: run scripts.analyze_hard_negatives first for figures 6, 7, 9")
+
 
 # def main():
 #     ap = argparse.ArgumentParser()

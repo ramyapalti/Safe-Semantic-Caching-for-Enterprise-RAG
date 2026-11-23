@@ -5,9 +5,10 @@ Independent runs are spread over worker processes with --workers: on GPU, one wo
 
 Usage:
   python -m scripts.run_baselines                                                  # laptop, as before
-  python -m scripts.run_baselines --config configs/h200.yaml --workers 4            # 4 GPUs, fp32
-  python -m scripts.run_baselines --config configs/h200.yaml --workers 4 --dtype bf16
-  python -m scripts.run_baselines --config configs/h200.yaml --workers 4 --device cpu --store faiss_cpu
+  python -m scripts.run_baselines --config configs/h200.yaml                        # 1 GPU, fp32
+  python -m scripts.run_baselines --config configs/h200.yaml --dtype bf16
+  python -m scripts.run_baselines --config configs/h200.yaml --device cpu --store faiss_cpu
+  --workers N runs N streams at once, one per GPU (needs N visible GPUs).
 """
 import argparse
 import copy

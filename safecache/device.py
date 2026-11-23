@@ -19,7 +19,7 @@ def resolve_device(name="auto"):
     if name.startswith("cuda"):
         if not torch.cuda.is_available():
             raise RuntimeError(f"device '{name}' requested but PyTorch cannot see a GPU "
-                               "(run `python -m scripts.check_env`; see docs/RUN_ON_H200.md)")
+                               "(run `python -m scripts.check_env`; see docs/H200.MD)")
         return "cuda:0" if name == "cuda" else name
     return name
 
