@@ -1,0 +1,26 @@
+53 questions -> 212 queries written to data/processed/bench_seed0.jsonl
+53 questions -> 212 queries written to data/processed/bench_seed1.jsonl
+53 questions -> 212 queries written to data/processed/bench_seed2.jsonl
+53 questions -> 212 queries written to data/processed/bench_seed3.jsonl
+53 questions -> 212 queries written to data/processed/bench_seed4.jsonl
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 39941.86it/s]
+[cuda:0] none_s0: hit_rate 0.000, wrong_hits 0
+[cuda:0] exact_s0: hit_rate 0.000, wrong_hits 0
+[cuda:0] cosine_t0.85_s0: hit_rate 0.476, wrong_hits 49
+[cuda:0] none_s1: hit_rate 0.000, wrong_hits 0
+[cuda:0] exact_s1: hit_rate 0.000, wrong_hits 0
+[cuda:0] cosine_t0.85_s1: hit_rate 0.505, wrong_hits 49
+[cuda:0] none_s2: hit_rate 0.000, wrong_hits 0
+[cuda:0] exact_s2: hit_rate 0.000, wrong_hits 0
+[cuda:0] cosine_t0.85_s2: hit_rate 0.486, wrong_hits 50
+[cuda:0] none_s3: hit_rate 0.000, wrong_hits 0
+[cuda:0] exact_s3: hit_rate 0.000, wrong_hits 0
+[cuda:0] cosine_t0.85_s3: hit_rate 0.491, wrong_hits 51
+[cuda:0] none_s4: hit_rate 0.000, wrong_hits 0
+[cuda:0] exact_s4: hit_rate 0.000, wrong_hits 0
+[cuda:0] cosine_t0.85_s4: hit_rate 0.500, wrong_hits 56
+mode    threshold  hit_rate  min-max        wrong_hits  saved_at_5s
+cosine  0.85      0.492     0.476-0.505       51.00  2.449
+exact             0.000     0.000-0.000        0.00  -0.000
+none              0.000     0.000-0.000        0.00  -0.000
+saved summary to results/h200/latency_fp32/2026-11-23_012355_baseline_summary.csv
