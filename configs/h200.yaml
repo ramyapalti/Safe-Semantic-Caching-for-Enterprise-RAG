@@ -1,0 +1,17 @@
+# GPU node settings. Everything not listed here comes from default.yaml.
+extends: default.yaml
+
+runtime:
+  device: auto        # auto (first GPU, else CPU) | cuda:N | cpu. run_baselines --workers N uses cuda:0..N-1
+  dtype: fp32         # fp32 | tf32 | bf16 | fp16  -- embedder precision; override with --dtype
+
+store:
+  backend: torch      # torch (vectors on the GPU) | faiss_cpu (original); override with --store
+  dtype: fp32         # precision of cached vectors in the torch backend
+
+embedding:
+  model_path: models/bge-m3
+
+paths:
+  results: results/h200
+  tag_results: true   # sweeps go to results/h200/<device>_<dtype>_<store>/ so variants never mix

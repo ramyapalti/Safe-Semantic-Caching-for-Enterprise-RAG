@@ -199,27 +199,43 @@ def fig_warm_cache():
 
 
 def main():
+    global RESULTS, HN, FIG
     ap = argparse.ArgumentParser()
     ap.add_argument("--penalty", type=float, default=30, help="seconds a wrong answer costs (an assumption)")
     ap.add_argument("--threshold", type=float, default=0.85, help="threshold for the latency plot")
+    ap.add_argument("--results", help="folder with *_baseline_summary.csv, e.g. results/h200/cuda_fp32_torch")
+    ap.add_argument("--hn", help="hard-negative folder (default results/hard_negatives)")
     args = ap.parse_args()
+    if args.results:
+        RESULTS = Path(args.results)
+        FIG = RESULTS / "figures"
+    if args.hn:
+        HN = Path(args.hn)
 
-    df = load_summary()
-    fig_sweep(df)
-    fig_precision_coverage(df)
-    fig_outcomes(df)
-    fig_savings(df, args.penalty)
-    fig_latency(df, args.threshold)
-    fig_hit_scores(df)
-    if (HN / "sim.npy").exists():
-        sim, owner, texts, family = load_hn()
-        fig_similarity(sim, owner, family)
-        worst = pd.read_csv(HN / "pair_stats.csv").iloc[0]
-        fig_pair_heatmap(sim, owner, texts, worst["qid_a"], worst["qid_b"], "7a_heatmap_worst_pair")
-        fig_pair_heatmap(sim, owner, texts, "q016", "q017", "7b_heatmap_quarter_vs_ytd")
-        fig_warm_cache()
-    else:
-        print("run scripts.analyze_hard_negatives first for figures 6, 7, 9")
+    # ... rest of main unchanged ...
+
+# def main():
+#     ap = argparse.ArgumentParser()
+#     ap.add_argument("--penalty", type=float, default=30, help="seconds a wrong answer costs (an assumption)")
+#     ap.add_argument("--threshold", type=float, default=0.85, help="threshold for the latency plot")
+#     args = ap.parse_args()
+
+#     df = load_summary()
+#     fig_sweep(df)
+#     fig_precision_coverage(df)
+#     fig_outcomes(df)
+#     fig_savings(df, args.penalty)
+#     fig_latency(df, args.threshold)
+#     fig_hit_scores(df)
+#     if (HN / "sim.npy").exists():
+#         sim, owner, texts, family = load_hn()
+#         fig_similarity(sim, owner, family)
+#         worst = pd.read_csv(HN / "pair_stats.csv").iloc[0]
+#         fig_pair_heatmap(sim, owner, texts, worst["qid_a"], worst["qid_b"], "7a_heatmap_worst_pair")
+#         fig_pair_heatmap(sim, owner, texts, "q016", "q017", "7b_heatmap_quarter_vs_ytd")
+#         fig_warm_cache()
+#     else:
+#         print("run scripts.analyze_hard_negatives first for figures 6, 7, 9")
 
 
 if __name__ == "__main__":

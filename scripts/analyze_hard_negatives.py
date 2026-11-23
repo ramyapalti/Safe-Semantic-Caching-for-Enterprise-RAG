@@ -19,6 +19,8 @@ import numpy as np
 from safecache.config import load_config
 from safecache.embed import Embedder
 from safecache.providers import normalize, read_jsonl
+from safecache.config import apply_overrides, load_config
+from safecache.embed import make_embedder      
 
 # Look-alike pairs among q001-q015 (those rows have no hard_negative_of field yet).
 LEGACY_PAIRS = [("q001", "q002"), ("q003", "q004"), ("q005", "q006"), ("q005", "q012"),
@@ -137,16 +139,20 @@ def stream_wrong_hits(pattern, rows, fam_of):
 
 
 def main():
+    global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", help='glob of result JSONs, e.g. "results/*_cosine_t*_s*.json"')
+    ap.add_argument("--config", default="configs/default.yaml")
+    ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
+    OUT = Path(args.out)
 
-    cfg = load_config()
+    cfg = apply_overrides(load_config(args.config))
     rows = read_jsonl(cfg["paths"]["miss_answers"])
     fam_of = families(rows)
     texts = [t for r in rows for t in phrasings(r)]
     owner = np.array([r["qid"] for r in rows for _ in phrasings(r)])
-    emb = Embedder(cfg["embedding"]["model_path"]).encode(texts)
+    emb = make_embedder(cfg).encode(texts)
     sim = emb @ emb.T
 
     OUT.mkdir(parents=True, exist_ok=True)
