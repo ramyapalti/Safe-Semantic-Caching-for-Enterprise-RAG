@@ -5,4 +5,4 @@ models/
 logs/
 results/h200/
 results
-data
+data/raw/
