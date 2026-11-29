@@ -24,12 +24,9 @@ import numpy as np
 from safecache.config import apply_overrides, load_config
 from safecache.embed import M3Embedder
 from safecache.scorer import LearnedScorer
-from scripts.eval_scorers import SEEDS, load_setup, pick_device, replay
+from scripts.eval_scorers import load_setup, pick_device, replay
 from scripts.run_bench import run_stream
 from scripts.train_scorer import family_halves, train
-
-STREAM = "data/processed/bench_seed{}.jsonl"
-
 
 def rates(metrics):
     n = metrics["queries"]
@@ -77,7 +74,8 @@ def main():
     base["paths"]["results"] = str(out / "runs")
     device = pick_device(args.device or ("auto" if base["runtime"]["device"] == "auto" else base["runtime"]["device"]))
 
-    setup = load_setup(device)
+    setup = load_setup(device, base)
+    SEEDS, STREAM = setup["seeds"], setup["stream_pattern"]
     owner, fam_of, D = setup["owner"], setup["fam_of"], setup["F"]["dense"]
     embedder = M3Embedder(base["embedding"]["model_path"], device=base["runtime"]["device"])
     embedder.warm_up(5)
@@ -97,7 +95,7 @@ def main():
             continue
         pipe, off = [], []
         for seed, order in zip(SEEDS, setup["orders"]):
-            m, _ = run_stream(f"parity_learned_c{cap:.2f}_s{seed}", STREAM.format(seed),
+            m, _ = run_stream(f"parity_learned_c{cap:.2f}_s{seed}", STREAM.format(seed=seed),
                               learned_cfg(base, model_path, cap), "learned", embedder, seed)
             pipe.append(rates(m))
             c, w, _ = replay(order, S, D, owner, t)
@@ -108,7 +106,7 @@ def main():
                                                   "per_seed_pipeline": pipe, "per_seed_offline": off}
         print(f"  learned, cap {cap:.0%} (t={t:.4f}): pipeline {p['correct']:.3f} correct / {p['wrong']:.3f} wrong, "
               f"offline {o['correct']:.3f} / {o['wrong']:.3f}, lookup {p['lookup_ms']:.2f} ms")
-    pipe = [rates(run_stream(f"parity_cosine_085_s{seed}", STREAM.format(seed), cosine_cfg(base, 0.85),
+    pipe = [rates(run_stream(f"parity_cosine_085_s{seed}", STREAM.format(seed=seed), cosine_cfg(base, 0.85),
                              "cosine", embedder, seed)[0]) for seed in SEEDS]
     p = {k: float(np.mean([r[k] for r in pipe])) for k in ("correct", "wrong", "lookup_ms")}
     report["parity"]["cosine_0.85"] = {"pipeline": p, "h200": {"correct": 0.251, "wrong": 0.241}}
@@ -135,7 +133,7 @@ def main():
                         continue
                     cfg = make() if method == "learned" else cosine_cfg(base, t)
                     runs = [rates(run_stream(f"holdout_{method}_c{key}_sp{split}_side{side}_s{seed}",
-                                             STREAM.format(seed), cfg, method, embedder, seed, qids=held)[0])
+                                             STREAM.format(seed=seed), cfg, method, embedder, seed, qids=held)[0])
                             for seed in SEEDS]
                     rec[method] = {"threshold": t, "correct": float(np.mean([r["correct"] for r in runs])),
                                    "wrong": float(np.mean([r["wrong"] for r in runs])),

@@ -27,18 +27,40 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from safecache.config import load_config
 from safecache.m3 import M3Encoder, colbert_score
 from safecache.providers import normalize, read_jsonl
 from safecache.scorer import conflict, lower_vocab, slot_set, sparse_features
-from scripts.analyze_hard_negatives import families, phrasings
-
 MODEL = "models/bge-m3"
-MISS = "data/processed/miss_answers.jsonl"
-SEEDS = [0, 1, 2, 3, 4]
+SEEDS = [0, 1, 2, 3, 4]                 # default when the config has no bench.seeds
+STREAMS = "data/processed/bench_seed{seed}.jsonl"   # default when the config has no paths.streams
 TOP_K = 5
 CAPS = [0.01, 0.02, 0.05]          # wrong hits as a share of ALL queries
 MISS_COST, WRONG_PENALTY = 5.0, 30.0   # same assumptions as the midpoint deck
 N_FOLDS = 5
+
+# ---------------------------------------------------------------- dataset
+# Any corpus works if its question file has, per row: qid, question, paraphrases, answer, doc_ids,
+# and optionally hard_negative_of (the qid of a look-alike question with a different answer).
+def phrasings(row):
+    return [row["question"], *row.get("paraphrases", [])]
+
+
+def families(rows):
+    """Group questions linked by hard_negative_of into look-alike families. Returns {qid: family root}.
+    Uses only links stored in the data, so it works for any corpus."""
+    parent = {r["qid"]: r["qid"] for r in rows}
+
+    def find(q):
+        while parent[q] != q:
+            q = parent[q]
+        return q
+
+    for r in rows:
+        if r.get("hard_negative_of") in parent:
+            parent[find(r["qid"])] = find(r["hard_negative_of"])
+    return {q: find(q) for q in parent}
+
 
 # ---------------------------------------------------------------- features
 # Slot rules and sparse features live in safecache/scorer.py, shared with the live cache.
@@ -303,22 +325,27 @@ def time_scorers(enc, slots, F, owner, model_coef_pipeline):
 
 
 # ---------------------------------------------------------------- setup
-def load_setup(device):
-    """Questions, families, the 5 seeded streams as phrasing indices, and all pairwise features."""
-    rows = read_jsonl(MISS)
+def load_setup(device, cfg=None):
+    """Questions, families, the seeded streams as phrasing indices, and all pairwise features.
+    Data paths and seeds come from the config (paths.miss_answers, paths.streams, bench.seeds)."""
+    cfg = cfg or load_config()
+    seeds = (cfg.get("bench") or {}).get("seeds", SEEDS)
+    pattern = cfg["paths"].get("streams", STREAMS)
+    model_path = cfg.get("embedding", {}).get("model_path", MODEL)
+    rows = read_jsonl(cfg["paths"]["miss_answers"])
     fam_of = families(rows)
     texts = [t for r in rows for t in phrasings(r)]
     owner = np.array([r["qid"] for r in rows for _ in phrasings(r)])
     index_of = {normalize(t): k for k, t in enumerate(texts)}
-    orders = [[index_of[normalize(q["question"])] for q in read_jsonl(f"data/processed/bench_seed{s}.jsonl")]
-              for s in SEEDS]
+    orders = [[index_of[normalize(q["question"])] for q in read_jsonl(pattern.format(seed=s))] for s in seeds]
     print(f"{len(rows)} questions, {len(texts)} phrasings, {len(set(fam_of.values()))} families, "
           f"{len(orders)} streams x {len(orders[0])} queries, device {device}")
     t0 = time.perf_counter()
-    enc = M3Encoder(MODEL, device=device).encode(texts)
+    enc = M3Encoder(model_path, device=device).encode(texts)
     print(f"encoded in {time.perf_counter() - t0:.1f}s")
     F, slots = build_features(enc, texts)
     return {"rows": rows, "fam_of": fam_of, "texts": texts, "owner": owner, "orders": orders,
+            "seeds": list(seeds), "stream_pattern": pattern, "model_path": model_path,
             "enc": enc, "F": F, "slots": slots}
 
 
@@ -329,13 +356,14 @@ def pick_device(name):
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--out", default="results/local/scorers")
     ap.add_argument("--skip-timing", action="store_true")
     args = ap.parse_args()
     device = ("mps" if torch.backends.mps.is_available() else "cpu") if args.device == "auto" else args.device
 
-    s = load_setup(device)
+    s = load_setup(device, load_config(args.config))
     rows, fam_of, texts, owner, orders = s["rows"], s["fam_of"], s["texts"], s["owner"], s["orders"]
     enc, F, slots, D = s["enc"], s["F"], s["slots"], s["F"]["dense"]
 
@@ -429,7 +457,7 @@ def main():
     out = Path(args.out) / datetime.now().strftime("%Y-%m-%d_%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(json.dumps({
-        "device": device, "questions": len(rows), "phrasings": len(texts), "seeds": SEEDS, "top_k": TOP_K,
+        "device": device, "questions": len(rows), "phrasings": len(texts), "seeds": s["seeds"], "top_k": TOP_K,
         "miss_cost_s": MISS_COST, "wrong_penalty_s": WRONG_PENALTY, "replay_check_t085": check.tolist(),
         "lr_features": LR_FEATURES, "lr_coef_standardised": coef, "lr_no_m3_coef_standardised": coef_nom3, "separability": sep,
         "timing": timing, "scorers": results}, indent=1), encoding="utf-8")

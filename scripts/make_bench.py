@@ -12,10 +12,10 @@ STEP = timedelta(minutes=5)
 USER = "u_a_analyst"
 
 
-def main(seed=0, out=DEFAULT_OUT):
+def main(seed=0, out=DEFAULT_OUT, src=SRC):
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    rows = [json.loads(line) for line in SRC.open(encoding="utf-8") if line.strip()]
+    rows = [json.loads(line) for line in Path(src).open(encoding="utf-8") if line.strip()]
     queries = [
         {"qid": row["qid"], "question": question, "user_id": USER}
         for row in rows
@@ -35,5 +35,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out", default=str(DEFAULT_OUT))
+    parser.add_argument("--src", default=str(SRC), help="question file in miss_answers.jsonl format")
     args = parser.parse_args()
-    main(args.seed, args.out)
+    main(args.seed, args.out, args.src)

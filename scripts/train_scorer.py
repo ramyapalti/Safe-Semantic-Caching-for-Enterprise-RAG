@@ -28,6 +28,7 @@ from sklearn.preprocessing import StandardScaler
 
 from safecache.scorer import FEATURES, LearnedScorer, lower_vocab
 from scripts.calibrate_ltt import DELTA, grid, ltt_pick, outcome_table
+from safecache.config import load_config
 from scripts.eval_scorers import build_features, learned_scores, load_setup, pick_device
 
 CAPS = [0.02, 0.05, 0.10]
@@ -118,13 +119,14 @@ def train(setup, keep_roots=None, caps=CAPS):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--split-seed", type=int, help="train on half of the families (with --side)")
     ap.add_argument("--side", type=int, choices=[0, 1], default=0)
     args = ap.parse_args()
 
-    setup = load_setup(pick_device(args.device))
+    setup = load_setup(pick_device(args.device), load_config(args.config))
     keep = None
     if args.split_seed is not None:
         halves = family_halves(setup["fam_of"], args.split_seed)

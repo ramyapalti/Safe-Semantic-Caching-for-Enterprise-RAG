@@ -50,6 +50,7 @@ limit on wrong answers.
 | 2026-11-02 | Reported latency includes embedding the question | The real hit path has to embed too |
 | 2026-11-29 | Match decision can use a learned scorer (`match.scorer: learned`); cosine stays the default | One cosine threshold cannot separate paraphrases from look-alikes (38 of 40 pairs). A logistic regression on cosine, centred cosine, BGE-M3 sparse weights and month/quarter conflicts serves far more correct hits at the same cap |
 | 2026-11-29 | Thresholds are chosen with Learn then Test (delta 0.1) and stored in the scorer file | Picking the threshold whose measured wrong-hit rate equals the cap went over the cap on new questions in about half of the tests |
+| 2026-11-29 | SafeCache stays domain-neutral: no corpus words in prompts, features or rules; data paths, streams and seeds come from config; look-alike families come only from `hard_negative_of` in the data; the scorer is retrained per corpus (`scripts/train_scorer.py`); an optional `judge.domain_hint` is the only place for corpus context | The fertilizer corpus is only the data we have. The cache must work in front of any RAG pipeline |
 | 2026-11-29 | No ColBERT vectors in the cache | Same accuracy without them; they would add about 85 KB per entry |
 | 2026-11-29 | The cache stores each entry's sparse weights and its dot product with the scorer's mean vector | Enough to compute every feature without reading the candidate's vector back |
 

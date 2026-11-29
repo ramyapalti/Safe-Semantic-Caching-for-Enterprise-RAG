@@ -20,6 +20,7 @@ match:
 judge:
   model: Qwen/Qwen2.5-1.5B-Instruct
   threshold: 0.5           # PLACEHOLDER, calibrated in Step 7
+  domain_hint: null        # optional, e.g. "fertilizer market reports". The judge prompt is domain-neutral without it
 
 time:
   volatile_ttl_minutes: 60 # PLACEHOLDER, how long "latest X" answers stay valid
@@ -32,7 +33,11 @@ paths:
   docs: data/processed/docs.jsonl
   miss_answers: data/processed/miss_answers.jsonl
   acl: data/processed/acl.jsonl
+  streams: data/processed/bench_seed{seed}.jsonl   # seeded query streams (scripts.make_bench --seed N --out ...)
   results: results/
+
+bench:
+  seeds: [0, 1, 2, 3, 4]   # which seeded streams the offline experiments replay
 
 store:
   db_path: ":memory:"   # use e.g. results/cache.db to open the table in a SQLite viewer

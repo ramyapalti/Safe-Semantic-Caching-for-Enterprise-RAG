@@ -31,6 +31,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import binom
 
+from safecache.config import load_config
 from scripts.eval_scorers import (LR_NO_COLBERT, TOP_K, learned_scores, load_setup, pick_device,
                                   replay_outcomes)
 
@@ -108,11 +109,12 @@ def grid(S, D):
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--out", default="results/local/ltt")
     args = ap.parse_args()
 
-    s = load_setup(pick_device(args.device))
+    s = load_setup(pick_device(args.device), load_config(args.config))
     F, owner, fam_of, orders = s["F"], s["owner"], s["fam_of"], s["orders"]
     D = F["dense"]
     roots = sorted(set(fam_of.values()))
