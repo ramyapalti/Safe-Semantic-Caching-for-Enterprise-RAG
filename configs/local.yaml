@@ -1,0 +1,15 @@
+# Laptop settings (tested on an Apple M5). Everything not listed here comes from default.yaml.
+# Uses the torch vector store: torch and faiss-cpu each bundle their own OpenMP library on macOS,
+# and loading both aborts the process when FAISS searches.
+extends: default.yaml
+
+runtime:
+  device: mps         # Apple GPU; use cpu if MPS is not available
+  dtype: fp32
+
+store:
+  backend: torch
+  dtype: fp32
+
+paths:
+  results: results/local/bench

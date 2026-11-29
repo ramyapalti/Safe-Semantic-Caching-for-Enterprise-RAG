@@ -17,7 +17,6 @@ Usage:
 import argparse
 import itertools
 import json
-import re
 import time
 from datetime import datetime
 from pathlib import Path
@@ -28,8 +27,9 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from safecache.m3 import M3Encoder, colbert_score, sparse_score
+from safecache.m3 import M3Encoder, colbert_score
 from safecache.providers import normalize, read_jsonl
+from safecache.scorer import conflict, lower_vocab, slot_set, sparse_features
 from scripts.analyze_hard_negatives import families, phrasings
 
 MODEL = "models/bge-m3"
@@ -40,48 +40,14 @@ CAPS = [0.01, 0.02, 0.05]          # wrong hits as a share of ALL queries
 MISS_COST, WRONG_PENALTY = 5.0, 30.0   # same assumptions as the midpoint deck
 N_FOLDS = 5
 
-# ---------------------------------------------------------------- slot conflicts
-MONTHS = ("january february march april may june july august september october november "
-          "december").split()
-PERIODS = {r"\bq1\b|first quarter|first-quarter": "Q1", r"\bq2\b|second quarter|second-quarter": "Q2",
-           r"\bq3\b|third quarter|third-quarter": "Q3", r"\bq4\b|fourth quarter|fourth-quarter": "Q4",
-           r"full[- ]year|annual|nine months|nine-month|year to date|year-to-date": "FY"}
-
-
+# ---------------------------------------------------------------- features
+# Slot rules and sparse features live in safecache/scorer.py, shared with the live cache.
 def slot_sets(texts):
     """Per phrasing: months, periods, and capitalised names. A sentence-initial word counts as a
     name only if it never appears in lower case anywhere in the phrasings (so 'What' is dropped,
     'Mosaic' is kept). No hand-made alias list, so 'NFL' vs 'National Fertilizers' still conflicts."""
-    lower_words = {w for t in texts for w in re.findall(r"\b[a-z][a-z\-]+\b", t)}
-    out = []
-    for t in texts:
-        tl = t.lower()
-        ents = set()
-        for m in re.finditer(r"\b[A-Z][A-Za-z0-9\-/&]*", t):
-            w = re.sub(r"'s$", "", m.group()).lower()
-            if w in MONTHS or re.fullmatch(r"q[1-4]", w) or (m.start() == 0 and w in lower_words):
-                continue
-            ents.add(w)
-        out.append({
-            "month": {mo for mo in MONTHS if re.search(rf"\b{mo}\b", tl)},
-            "period": {v for p, v in PERIODS.items() if re.search(p, tl)},
-            "ent": ents,
-        })
-    return out
-
-
-def conflict(a, b, cats):
-    """1 if both questions fill the same slot type with disjoint values. A missing slot is NOT a conflict."""
-    return float(any(a[c] and b[c] and not (a[c] & b[c]) for c in cats))
-
-
-# ---------------------------------------------------------------- features
-def sparse_features(a, b):
-    keys = a.keys() | b.keys()
-    mn = sum(min(a.get(t, 0.0), b.get(t, 0.0)) for t in keys)
-    mx = sum(max(a.get(t, 0.0), b.get(t, 0.0)) for t in keys)
-    unmatched = max([w for t, w in a.items() if t not in b] + [w for t, w in b.items() if t not in a] + [0.0])
-    return sparse_score(a, b), (mn / mx if mx else 0.0), unmatched
+    vocab = lower_vocab(texts)
+    return [slot_set(t, vocab) for t in texts]
 
 
 def build_features(enc, texts):
@@ -178,6 +144,30 @@ def holdout_thresholds(S, D, owner, fam_of, orders, margin=None, caps=(0.02, 0.0
 
 
 # ---------------------------------------------------------------- replay
+def replay_outcomes(order, S, D, owner, t, margin=None):
+    """Like replay, but returns one code per query in stream order: 1 correct hit, -1 wrong hit, 0 miss."""
+    stored, out = [], []
+    for i in order:
+        hit = None
+        if stored:
+            st = np.asarray(stored)
+            top = st[np.argsort(-D[i, st], kind="stable")[:TOP_K]]
+            sc = S[i, top]
+            b = int(np.argmax(sc))
+            if sc[b] >= t:
+                hit = top[b]
+                if margin is not None:
+                    rivals = sc[owner[top] != owner[top[b]]]
+                    if rivals.size and sc[b] - rivals.max() < margin:
+                        hit = None
+        if hit is None:
+            stored.append(i)
+            out.append(0)
+        else:
+            out.append(1 if owner[hit] == owner[i] else -1)
+    return np.array(out, dtype=np.int8)
+
+
 def replay(order, S, D, owner, t, margin=None):
     """One seeded stream through a cache that writes on every miss (single user, all writes
     succeed, as in the real runs). Returns (correct, wrong, missed_opportunities)."""
@@ -312,15 +302,9 @@ def time_scorers(enc, slots, F, owner, model_coef_pipeline):
     return res
 
 
-# ---------------------------------------------------------------- main
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--device", default="auto")
-    ap.add_argument("--out", default="results/local/scorers")
-    ap.add_argument("--skip-timing", action="store_true")
-    args = ap.parse_args()
-    device = ("mps" if torch.backends.mps.is_available() else "cpu") if args.device == "auto" else args.device
-
+# ---------------------------------------------------------------- setup
+def load_setup(device):
+    """Questions, families, the 5 seeded streams as phrasing indices, and all pairwise features."""
     rows = read_jsonl(MISS)
     fam_of = families(rows)
     texts = [t for r in rows for t in phrasings(r)]
@@ -330,12 +314,30 @@ def main():
               for s in SEEDS]
     print(f"{len(rows)} questions, {len(texts)} phrasings, {len(set(fam_of.values()))} families, "
           f"{len(orders)} streams x {len(orders[0])} queries, device {device}")
-
     t0 = time.perf_counter()
     enc = M3Encoder(MODEL, device=device).encode(texts)
     print(f"encoded in {time.perf_counter() - t0:.1f}s")
     F, slots = build_features(enc, texts)
-    D = F["dense"]
+    return {"rows": rows, "fam_of": fam_of, "texts": texts, "owner": owner, "orders": orders,
+            "enc": enc, "F": F, "slots": slots}
+
+
+def pick_device(name):
+    return ("mps" if torch.backends.mps.is_available() else "cpu") if name == "auto" else name
+
+
+# ---------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--device", default="auto")
+    ap.add_argument("--out", default="results/local/scorers")
+    ap.add_argument("--skip-timing", action="store_true")
+    args = ap.parse_args()
+    device = ("mps" if torch.backends.mps.is_available() else "cpu") if args.device == "auto" else args.device
+
+    s = load_setup(device)
+    rows, fam_of, texts, owner, orders = s["rows"], s["fam_of"], s["texts"], s["owner"], s["orders"]
+    enc, F, slots, D = s["enc"], s["F"], s["slots"], s["F"]["dense"]
 
     print("fitting family-grouped logistic regression ...")
     S_lr, coef = learned_scores(F, owner, fam_of)

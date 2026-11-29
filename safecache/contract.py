@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 TIME_CLASSES = ("volatile", "static", "relative", "anchored")
-MISS_REASONS = ("no_match", "expired", "judge_reject", "stale_source",
+MISS_REASONS = ("no_match", "scorer_reject", "expired", "judge_reject", "stale_source",
                 "access_changed", "bypass", "timeout", "error")
 REJECT_REASONS = ("stale_source", "access_changed", "invalid_entry", "error")
 
@@ -32,6 +32,7 @@ class LookupRequest:
     embedding_revision: str = "bge-m3-v1"
     authorization_revision: str = "0"
     context_version: str = "v1"
+    sparse: Optional[dict] = None    # BGE-M3 token weights {token_id: weight}; needed by the learned scorer
 
 
 @dataclass
@@ -39,8 +40,9 @@ class Candidate:
     answer: str
     dependencies: list
     valid_until: Optional[str]
-    score: float
+    score: float                       # the score the decision was made on (cosine, or match probability)
     question: Optional[str] = None
+    cosine: Optional[float] = None
 
 
 @dataclass
@@ -62,6 +64,7 @@ class WriteRequest:
     access_scopes: list
     time_class: str
     valid_until: Optional[str] = None
+    sparse: Optional[dict] = None
 
 
 @dataclass

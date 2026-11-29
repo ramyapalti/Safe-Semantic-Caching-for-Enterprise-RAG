@@ -25,7 +25,9 @@ CREATE TABLE IF NOT EXISTS entries (
     time_class    TEXT NOT NULL,
     valid_until   TEXT,                           -- ISO time or NULL
     status        TEXT NOT NULL DEFAULT 'live',   -- 'live' or 'dead'
-    dead_reason   TEXT
+    dead_reason   TEXT,
+    sparse        TEXT,                           -- JSON {token_id: weight}; learned scorer only
+    centre_dot    REAL                            -- question vector . scorer mean vector; learned scorer only
 );
 CREATE TABLE IF NOT EXISTS entry_deps (
     entry_id INTEGER NOT NULL,
@@ -107,12 +109,15 @@ class Store:
     def _vec(embedding):
         return np.ascontiguousarray(embedding, dtype=np.float32).reshape(-1)
 
-    def add(self, partition, req):
+    def add(self, partition, req, centre_dot=None):
+        sparse = getattr(req, "sparse", None)
         cur = self.db.execute(
             "INSERT INTO entries (partition_key, tenant_id, access_scopes, question, answer, "
-            "time_class, valid_until) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            "time_class, valid_until, sparse, centre_dot) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (partition, req.tenant_id, json.dumps(sorted(req.access_scopes)), req.question,
-             req.answer, req.time_class, req.valid_until))
+             req.answer, req.time_class, req.valid_until,
+             None if sparse is None else json.dumps({str(k): float(v) for k, v in sparse.items()}),
+             centre_dot))
         entry_id = cur.lastrowid
         self.db.executemany("INSERT INTO entry_deps VALUES (?, ?, ?)",
                             [(entry_id, d.doc_id, d.version) for d in req.dependencies])
@@ -130,6 +135,7 @@ class Store:
     def get(self, entry_id):
         e = dict(self.db.execute("SELECT * FROM entries WHERE id = ?", (entry_id,)).fetchone())
         e["access_scopes"] = json.loads(e["access_scopes"])
+        e["sparse"] = None if e["sparse"] is None else {int(k): v for k, v in json.loads(e["sparse"]).items()}
         e["dependencies"] = [Dependency(r["doc_id"], r["version"]) for r in self.db.execute(
             "SELECT doc_id, version FROM entry_deps WHERE entry_id = ?", (entry_id,))]
         return e

@@ -9,6 +9,14 @@ prefilter:
   cosine_threshold: 0.85   # PLACEHOLDER, tuned in Step 8
   top_k: 5
 
+match:
+  scorer: cosine           # cosine = one threshold on prefilter.cosine_threshold (original)
+                           # learned = score the top_k candidates with a trained scorer (run_bench --mode learned)
+  model: configs/scorers/learned_all.json   # made by scripts/train_scorer.py
+  cap: 0.05                # use the Learn-then-Test threshold stored in the model for this wrong-hit cap
+  threshold: null          # set a number to override the stored threshold
+  margin: null             # optional: miss when a candidate with a different answer scores within this margin
+
 judge:
   model: Qwen/Qwen2.5-1.5B-Instruct
   threshold: 0.5           # PLACEHOLDER, calibrated in Step 7

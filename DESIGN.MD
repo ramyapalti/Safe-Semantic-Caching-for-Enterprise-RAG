@@ -15,6 +15,8 @@ limit on wrong answers.
 | Embeddings (BGE-M3) | safecache/embed.py | Step 3 |
 | Storage (FAISS + SQLite) | safecache/store.py | Step 3 |
 | Benchmark runner | scripts/run_bench.py | Step 3 |
+| Learned match scorer (replaces one cosine threshold) | safecache/scorer.py, scripts/train_scorer.py | Step 8 |
+| BGE-M3 dense + sparse in one pass | safecache/m3.py, safecache/embed.py (M3Embedder) | Step 8 |
 | Time classifier | safecache/gates.py | Step 6 |
 | Judge | safecache/judge.py | Step 7 |
 
@@ -46,6 +48,10 @@ limit on wrong answers.
 | 2026-11-02 | Database starts empty each run (in memory); set store.db_path to a file to inspect it | Each benchmark run should be independent |
 | 2026-11-02 | Wrong hit = served answer differs from the expected answer for that qid | Simple, automatic, no labeling needed |
 | 2026-11-02 | Reported latency includes embedding the question | The real hit path has to embed too |
+| 2026-11-29 | Match decision can use a learned scorer (`match.scorer: learned`); cosine stays the default | One cosine threshold cannot separate paraphrases from look-alikes (38 of 40 pairs). A logistic regression on cosine, centred cosine, BGE-M3 sparse weights and month/quarter conflicts serves far more correct hits at the same cap |
+| 2026-11-29 | Thresholds are chosen with Learn then Test (delta 0.1) and stored in the scorer file | Picking the threshold whose measured wrong-hit rate equals the cap went over the cap on new questions in about half of the tests |
+| 2026-11-29 | No ColBERT vectors in the cache | Same accuracy without them; they would add about 85 KB per entry |
+| 2026-11-29 | The cache stores each entry's sparse weights and its dot product with the scorer's mean vector | Enough to compute every feature without reading the candidate's vector back |
 
 ## Open questions for the mentor
 - What miss latency should we use?

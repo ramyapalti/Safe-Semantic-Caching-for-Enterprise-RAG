@@ -75,6 +75,7 @@ def serve(cache, auth, ver, table, req, qid, cfg):
         tenant_id=req.scope.tenant_id,
         access_scopes=sorted(auth.access_scopes(req.scope.user_id)),
         time_class="static",
+        sparse=req.sparse,
     ))
     write_s = time.perf_counter() - t2
 

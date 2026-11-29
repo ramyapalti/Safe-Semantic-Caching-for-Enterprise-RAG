@@ -5,9 +5,11 @@ import numpy as np
 
 from .contract import Ack, Candidate, LookupResult, TIME_CLASSES, WriteResult
 from .device import resolve_device
+from .scorer import LearnedScorer
 from .store import Store
 
 ALL = "all"   # Step 3: one shared partition. Step 4 replaces this with scope partitions.
+SCORERS = ("cosine", "learned")
 
 class SafeCache:
     def __init__(self, cfg, auth, ver, store=None):
@@ -20,6 +22,21 @@ class SafeCache:
             device=resolve_device(cfg.get("runtime", {}).get("device", "auto")),
             dtype=s.get("dtype", "fp32"),
         )
+        # Match decision (config: match). "cosine" is the original single threshold.
+        # "learned" scores the top_k candidates with a trained LearnedScorer.
+        m = cfg.get("match") or {}
+        self.scorer_name = m.get("scorer", "cosine")
+        if self.scorer_name not in SCORERS:
+            raise ValueError(f"match.scorer must be one of {SCORERS}, got {self.scorer_name!r}")
+        self.scorer = self.match_threshold = self.margin = None
+        if self.scorer_name == "learned":
+            self.scorer = LearnedScorer.load(m["model"])
+            t = m.get("threshold")
+            self.match_threshold = float(t) if t is not None else self.scorer.threshold_for(m.get("cap", 0.05))
+            if self.match_threshold is None:   # Learn then Test could not certify this cap: refuse to start
+                raise ValueError(f"scorer {m['model']} has no certified threshold for cap {m.get('cap')}; "
+                                 f"available: {self.scorer.thresholds}")
+            self.margin = m.get("margin")
     # ---------- lookup ----------
     def lookup(self, req):
         try:
@@ -29,9 +46,9 @@ class SafeCache:
                 raise                          # debugging only: show the real error
             return LookupResult(status="MISS", miss_reason="error")   # fail closed: errors never hit
 
-    # _lookup unchanged
-
     def _lookup(self, req):
+        if self.scorer is not None:
+            return self._lookup_learned(req)
         p = self.cfg["prefilter"]
         results = self.store.search(ALL, req.embedding, p["top_k"])
         best_score = results[0][1] if results else None
@@ -48,6 +65,37 @@ class SafeCache:
             )
         return LookupResult("MISS", miss_reason="no_match", best_score=best_score)
 
+    def _lookup_learned(self, req):
+        """Score every live top_k candidate; serve the most likely one if it clears the threshold."""
+        if not req.sparse:
+            raise ValueError("learned scorer needs req.sparse (BGE-M3 token weights)")   # -> MISS 'error'
+        sc = self.scorer
+        results = self.store.search(ALL, req.embedding, self.cfg["prefilter"]["top_k"])
+        best_score = results[0][1] if results else None
+        q = sc.side(req.question, req.embedding, req.sparse)
+        cands = []
+        for entry_id, cos in results:
+            e = self.store.get(entry_id)
+            if e["status"] == "live" and e["sparse"] and e["centre_dot"] is not None:
+                cands.append((e, cos))
+        if not cands:
+            return LookupResult("MISS", miss_reason="no_match", best_score=best_score)
+        rows = [sc.feature_row(cos, q, sc.side(e["question"], e["centre_dot"], e["sparse"])) for e, cos in cands]
+        probs = sc.predict(rows)
+        b = int(np.argmax(probs))
+        if probs[b] < self.match_threshold:
+            return LookupResult("MISS", miss_reason="scorer_reject", best_score=best_score)
+        if self.margin is not None:
+            rivals = [p for (e, _), p in zip(cands, probs) if e["answer"] != cands[b][0]["answer"]]
+            if rivals and probs[b] - max(rivals) < self.margin:
+                return LookupResult("MISS", miss_reason="scorer_reject", best_score=best_score)
+        e, cos = cands[b]
+        return LookupResult(
+            "CANDIDATE",
+            Candidate(e["answer"], e["dependencies"], e["valid_until"], float(probs[b]), e["question"], cosine=cos),
+            best_score=best_score,
+        )
+
     # ---------- write ----------
     def write(self, req):
         try:
@@ -57,8 +105,6 @@ class SafeCache:
                 raise
             return WriteResult(status="REJECTED", reject_reason="error")
 
-    # _write and invalidate unchanged
-
     def _write(self, req):
         emb = np.asarray(req.embedding, dtype=np.float32)
         well_formed = (
@@ -66,6 +112,7 @@ class SafeCache:
             and abs(np.linalg.norm(emb) - 1.0) < 1e-3
             and req.time_class in TIME_CLASSES
             and len(req.dependencies) > 0
+            and (self.scorer is None or bool(req.sparse))   # the learned scorer cannot score an entry without it
         )
         if not well_formed:
             return WriteResult("REJECTED", "invalid_entry")
@@ -74,7 +121,8 @@ class SafeCache:
         if not all(self.auth.scopes_can_read(req.tenant_id, req.access_scopes, d.doc_id)
                    for d in req.dependencies):
             return WriteResult("REJECTED", "access_changed")
-        self.store.add(ALL, req)
+        centre_dot = self.scorer.centre_dot(emb) if self.scorer is not None else None
+        self.store.add(ALL, req, centre_dot=centre_dot)
         return WriteResult("STORED")
 
     # ---------- invalidate ----------

@@ -1,6 +1,7 @@
 """Replay a query stream and save metrics.
 Usage:
   python -m scripts.run_bench --name plain_cosine --mode cosine --threshold 0.85
+  python -m scripts.run_bench --config configs/local.yaml --name learned_5pct --mode learned --cap 0.05
   python -m scripts.run_bench --config configs/h200.yaml --name gpu_bf16 --threshold 0.85 --dtype bf16
 """
 import argparse
@@ -59,8 +60,14 @@ def build_cache(mode, cfg, auth, ver):
     return SafeCache(cfg, auth, ver)
 
 
-def run_stream(name, queries_file, cfg, mode="cosine", embedder=None, seed=None):
+SAFECACHE_MODES = ("cosine", "learned")
+
+
+def run_stream(name, queries_file, cfg, mode="cosine", embedder=None, seed=None, qids=None):
+    """qids: if given, only queries for these question ids are replayed (held-out family tests)."""
     apply_overrides(cfg)
+    if mode in SAFECACHE_MODES:
+        cfg.setdefault("match", {})["scorer"] = mode
     paths = cfg["paths"]
     auth = AuthProvider(paths["acl"])
     ver = VersionProvider(paths["acl"])
@@ -69,13 +76,21 @@ def run_stream(name, queries_file, cfg, mode="cosine", embedder=None, seed=None)
 
     rows = []
     stored_qids = set()
-    for q in read_jsonl(queries_file):
+    queries = read_jsonl(queries_file)
+    if qids is not None:
+        queries = [q for q in queries if q["qid"] in qids]
+    for q in queries:
         reachable = q["qid"] in stored_qids
-        embedding = None
+        embedding = sparse = None
         embed_s = 0.0
         if mode == "cosine":
             t0 = time.perf_counter()
             embedding = embedder.encode([q["question"]])[0]     # returns a CPU array, so the GPU is done
+            embed_s = time.perf_counter() - t0
+        elif mode == "learned":
+            t0 = time.perf_counter()
+            dense, sp = embedder.encode_with_sparse([q["question"]])   # one forward pass for both
+            embedding, sparse = dense[0], sp[0]
             embed_s = time.perf_counter() - t0
 
         user = auth.user(q["user_id"])
@@ -84,6 +99,7 @@ def run_stream(name, queries_file, cfg, mode="cosine", embedder=None, seed=None)
             embedding=embedding,
             scope=Scope(user["tenant_id"], q["user_id"], user["role"], list(user["access_scopes"])),
             request_time=q["time"],
+            sparse=sparse,
         )
         s = serve(cache, auth, ver, table, req, q["qid"], cfg)
         expected = table.answer_for_qid(q["qid"])["answer"]
@@ -160,7 +176,7 @@ def run_stream(name, queries_file, cfg, mode="cosine", embedder=None, seed=None)
         print(f"WARNING {name}: {metrics['cache_errors']} cache lookups/writes raised errors and were "
               f"counted as misses. Re-run with SAFECACHE_RAISE=1 to see them.", flush=True)
 
-    device = resolve_device(cfg["runtime"]["device"]) if mode == "cosine" else "cpu"
+    device = resolve_device(cfg["runtime"]["device"]) if mode in SAFECACHE_MODES else "cpu"
     meta = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
         "git_commit": command_output(["git", "rev-parse", "HEAD"]),
@@ -174,9 +190,13 @@ def run_stream(name, queries_file, cfg, mode="cosine", embedder=None, seed=None)
         "processor": platform.processor(),
         "device": str(getattr(getattr(embedder, "model", None), "device", device)) if embedder else None,
         "embed_source": getattr(embedder, "source", None),
-        "embed_dtype": cfg["runtime"]["dtype"] if mode == "cosine" else None,
-        "store_backend": cfg["store"]["backend"] if mode == "cosine" else None,
-        "store_dtype": cfg["store"]["dtype"] if mode == "cosine" else None,
+        "embed_dtype": cfg["runtime"]["dtype"] if mode in SAFECACHE_MODES else None,
+        "store_backend": cfg["store"]["backend"] if mode in SAFECACHE_MODES else None,
+        "store_dtype": cfg["store"]["dtype"] if mode in SAFECACHE_MODES else None,
+        "match": ({"scorer": "learned", "model": cfg["match"].get("model"), "cap": cfg["match"].get("cap"),
+                   "threshold": cache.match_threshold, "margin": cache.margin,
+                   "model_meta": cache.scorer.meta} if mode == "learned" else None),
+        "qid_filter": sorted(qids) if qids is not None else None,
         "runtime": runtime_info(device),
     }
 
@@ -199,8 +219,13 @@ def main():
     parser.add_argument("--name", required=True)
     parser.add_argument("--config", default="configs/default.yaml")
     parser.add_argument("--queries", default="data/processed/bench.jsonl")
-    parser.add_argument("--mode", choices=["none", "exact", "cosine"], default="cosine")
-    parser.add_argument("--threshold", type=float)
+    parser.add_argument("--mode", choices=["none", "exact", "cosine", "learned"], default="cosine")
+    parser.add_argument("--threshold", type=float,
+                        help="cosine mode: cosine threshold; learned mode: match probability threshold")
+    parser.add_argument("--model", help="learned mode: scorer JSON (default: match.model in the config)")
+    parser.add_argument("--cap", type=float, help="learned mode: wrong-hit cap whose stored threshold to use")
+    parser.add_argument("--margin", type=float, help="learned mode: rival margin (default: none)")
+    parser.add_argument("--qids", help="file with one question id per line; replay only those questions")
     parser.add_argument("--device", help="auto | cuda | cuda:N | cpu (default: from config)")
     parser.add_argument("--dtype", choices=DTYPES, help="embedder precision (default: from config)")
     parser.add_argument("--store", choices=["faiss_cpu", "torch"], help="vector index backend")
@@ -208,15 +233,25 @@ def main():
     args = parser.parse_args()
 
     cfg = apply_overrides(load_config(args.config), args.device, args.dtype, args.store)
-    if args.threshold is not None:
+    match = cfg.setdefault("match", {})
+    if args.mode == "learned":
+        match["scorer"] = "learned"
+        for key, val in (("model", args.model), ("cap", args.cap), ("threshold", args.threshold),
+                         ("margin", args.margin)):
+            if val is not None:
+                match[key] = val
+    elif args.threshold is not None:
         cfg["prefilter"]["cosine_threshold"] = args.threshold
+    qids = None
+    if args.qids:
+        qids = {line.strip() for line in Path(args.qids).read_text(encoding="utf-8").splitlines() if line.strip()}
 
     embedder = None
-    if args.mode == "cosine":
+    if args.mode in SAFECACHE_MODES:
         embedder = make_embedder(cfg, embeddings=args.embeddings)
         embedder.warm_up()
 
-    metrics, out = run_stream(args.name, args.queries, cfg, args.mode, embedder)
+    metrics, out = run_stream(args.name, args.queries, cfg, args.mode, embedder, qids=qids)
     print(json.dumps(metrics, indent=2))
     print(f"saved to {out}")
 
