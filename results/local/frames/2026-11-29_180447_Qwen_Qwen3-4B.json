@@ -1,0 +1,644 @@
+{
+ "model": "Qwen/Qwen3-4B",
+ "prompt_id": "fc2bfd4eeb",
+ "phrasings": 212,
+ "unusable": 0,
+ "paraphrase_pairs": 318,
+ "lookalike_pairs": 640,
+ "topic": {
+  "identical_topic_paraphrase": 0.20754716981132076,
+  "identical_topic_lookalike": 0.2203125,
+  "topic_cosine_paraphrase": 0.7618251699696547,
+  "topic_cosine_lookalike": 0.7508676701225341,
+  "distinct_topics": [
+   "CFR levels",
+   "NFL tender",
+   "USDA grain stocks",
+   "agricultural commodity prices",
+   "agricultural forecasts",
+   "agricultural planning",
+   "agricultural reporting",
+   "agricultural statistics",
+   "agricultural stocks",
+   "agriculture",
+   "ammonia levels",
+   "ammonia prices",
+   "ammonia settlement",
+   "bond payments",
+   "chemical regulations",
+   "climate draft",
+   "commodity contracts",
+   "commodity prices",
+   "commodity pricing",
+   "commodity transactions",
+   "company earnings",
+   "company financials",
+   "company forecasts",
+   "company production plans",
+   "company sales",
+   "company shipments",
+   "company transactions",
+   "contract agreements",
+   "corn prices",
+   "corn storage",
+   "debt service",
+   "debt service payments",
+   "economic factors",
+   "equity financing",
+   "financial agreements",
+   "financial investment",
+   "financial loss",
+   "financial obligations",
+   "financial reports",
+   "financial results"
+  ]
+ },
+ "word_rule": {
+  "any_slot": {
+   "paraphrase_flagged": 0.9622641509433962,
+   "lookalike_flagged": 0.9859375
+  },
+  "by_slot": {
+   "subject": {
+    "paraphrase_flagged": 0.3836477987421384,
+    "lookalike_flagged": 0.659375
+   },
+   "attribute": {
+    "paraphrase_flagged": 0.8459119496855346,
+    "lookalike_flagged": 0.7203125
+   },
+   "time": {
+    "paraphrase_flagged": 0.2861635220125786,
+    "lookalike_flagged": 0.434375
+   },
+   "place": {
+    "paraphrase_flagged": 0.09119496855345911,
+    "lookalike_flagged": 0.0984375
+   },
+   "qualifiers": {
+    "paraphrase_flagged": 0.1540880503144654,
+    "lookalike_flagged": 0.1421875
+   }
+  }
+ },
+ "embedding_rule": {
+  "auc_lookalike_vs_paraphrase": 0.6145833333333334,
+  "cutoffs": [
+   {
+    "cutoff": 0.5,
+    "paraphrase_flagged": 0.39308176100628933,
+    "lookalike_flagged": 0.559375
+   },
+   {
+    "cutoff": 0.6,
+    "paraphrase_flagged": 0.6163522012578616,
+    "lookalike_flagged": 0.7421875
+   },
+   {
+    "cutoff": 0.7,
+    "paraphrase_flagged": 0.8018867924528302,
+    "lookalike_flagged": 0.8921875
+   },
+   {
+    "cutoff": 0.75,
+    "paraphrase_flagged": 0.8742138364779874,
+    "lookalike_flagged": 0.928125
+   },
+   {
+    "cutoff": 0.8,
+    "paraphrase_flagged": 0.9339622641509434,
+    "lookalike_flagged": 0.9578125
+   },
+   {
+    "cutoff": 0.85,
+    "paraphrase_flagged": 0.9716981132075472,
+    "lookalike_flagged": 0.98125
+   },
+   {
+    "cutoff": 0.9,
+    "paraphrase_flagged": 0.9905660377358491,
+    "lookalike_flagged": 0.9984375
+   }
+  ]
+ },
+ "lookalike_examples": [
+  {
+   "a": "[Q-ccde5fa6]",
+   "b": "[Q-0e0bf6fc]",
+   "frame_a": {
+    "topic": "trade deals",
+    "subject": [
+     "[F-a559b8a6]"
+    ],
+    "attribute": [
+     "[F-2097c337]"
+    ],
+    "time": [
+     "[F-bcc95ede]"
+    ],
+    "place": [
+     "[F-2e8ff8c3]"
+    ],
+    "qualifiers": [
+     "[F-808e3a9d]"
+    ]
+   },
+   "frame_b": {
+    "topic": "trade prices",
+    "subject": [
+     "[F-a559b8a6]"
+    ],
+    "attribute": [
+     "[F-21556f5c]"
+    ],
+    "time": [
+     "[F-bcc95ede]"
+    ],
+    "place": [
+     "[F-2e8ff8c3]"
+    ],
+    "qualifiers": [
+     "[F-cb81a978]"
+    ]
+   },
+   "word_conflicts": [],
+   "slot_cosines": {
+    "subject": 0.9999999403953552,
+    "attribute": 0.6103718876838684,
+    "time": 1.0,
+    "place": 1.0,
+    "qualifiers": 0.9365071058273315
+   }
+  },
+  {
+   "a": "[Q-efe832a9]",
+   "b": "[Q-5b20a656]",
+   "frame_a": {
+    "topic": "CFR levels",
+    "subject": [
+     "[F-8e7161db]"
+    ],
+    "attribute": [
+     "[F-b1505be7]"
+    ],
+    "time": [
+     "[F-538beea8]"
+    ],
+    "place": [
+     "[F-71667a18]"
+    ],
+    "qualifiers": []
+   },
+   "frame_b": {
+    "topic": "company financials",
+    "subject": [
+     "[F-eede5042]"
+    ],
+    "attribute": [
+     "[F-298dbbde]"
+    ],
+    "time": [
+     "[F-d6607641]"
+    ],
+    "place": [
+     "[F-71667a18]"
+    ],
+    "qualifiers": []
+   },
+   "word_conflicts": [
+    "subject",
+    "attribute",
+    "time"
+   ],
+   "slot_cosines": {
+    "subject": 0.32844918966293335,
+    "attribute": 0.3161880075931549,
+    "time": 0.6339522004127502,
+    "place": 1.0000001192092896
+   }
+  },
+  {
+   "a": "[Q-f08b1a2b]",
+   "b": "[Q-9812c5f5]",
+   "frame_a": {
+    "topic": "commodity prices",
+    "subject": [
+     "[F-4fba3a51]"
+    ],
+    "attribute": [
+     "[F-2097c337]"
+    ],
+    "time": [
+     "[F-38a2611a]"
+    ],
+    "place": [
+     "[F-71667a18]"
+    ],
+    "qualifiers": []
+   },
+   "frame_b": {
+    "topic": "ammonia levels",
+    "subject": [
+     "[F-71667a18]"
+    ],
+    "attribute": [
+     "[F-c3ba641f]"
+    ],
+    "time": [
+     "[F-6e77a796]"
+    ],
+    "place": [
+     "[F-71667a18]"
+    ],
+    "qualifiers": []
+   },
+   "word_conflicts": [
+    "subject",
+    "attribute"
+   ],
+   "slot_cosines": {
+    "subject": 0.42397940158843994,
+    "attribute": 0.4775446355342865,
+    "time": 0.8699405193328857,
+    "place": 1.0000001192092896
+   }
+  },
+  {
+   "a": "[Q-32962e81]",
+   "b": "[Q-5fe2922d]",
+   "frame_a": {
+    "topic": "agricultural commodity prices",
+    "subject": [
+     "[F-b6167240]"
+    ],
+    "attribute": [
+     "[F-dce7b7e9]"
+    ],
+    "time": [
+     "[F-121d0337]"
+    ],
+    "place": [],
+    "qualifiers": [
+     "[F-7cacb75c]",
+     "[F-46350477]"
+    ]
+   },
+   "frame_b": {
+    "topic": "corn prices",
+    "subject": [
+     "[F-b6167240]"
+    ],
+    "attribute": [
+     "[F-fd0c93ea]"
+    ],
+    "time": [
+     "[F-179d7c3f]"
+    ],
+    "place": [],
+    "qualifiers": [
+     "[F-f4f0e7a0]"
+    ]
+   },
+   "word_conflicts": [
+    "attribute",
+    "time",
+    "qualifiers"
+   ],
+   "slot_cosines": {
+    "subject": 1.0,
+    "attribute": 0.6840429306030273,
+    "time": 0.8032310009002686,
+    "qualifiers": 0.5011450052261353
+   }
+  },
+  {
+   "a": "[Q-49e81720]",
+   "b": "[Q-9cbe16de]",
+   "frame_a": {
+    "topic": "tender details",
+    "subject": [
+     "[F-9d39c31b]"
+    ],
+    "attribute": [
+     "[F-39bdb644]"
+    ],
+    "time": [
+     "[F-38a2611a]"
+    ],
+    "place": [],
+    "qualifiers": [
+     "[F-4d2a56df]"
+    ]
+   },
+   "frame_b": {
+    "topic": "NFL tender",
+    "subject": [
+     "[F-ef523a1e]"
+    ],
+    "attribute": [
+     "[F-39bdb644]"
+    ],
+    "time": [],
+    "place": [],
+    "qualifiers": []
+   },
+   "word_conflicts": [
+    "subject"
+   ],
+   "slot_cosines": {
+    "subject": 0.30469462275505066,
+    "attribute": 0.9999998807907104
+   }
+  },
+  {
+   "a": "[Q-bfbb5b18]",
+   "b": "[Q-598d67fb]",
+   "frame_a": {
+    "topic": "tender deadlines",
+    "subject": [
+     "[F-77842722]"
+    ],
+    "attribute": [
+     "[F-e23839cd]"
+    ],
+    "time": [
+     "[F-3e748d21]"
+    ],
+    "place": [],
+    "qualifiers": []
+   },
+   "frame_b": {
+    "topic": "tender closing dates",
+    "subject": [
+     "[F-75198815]"
+    ],
+    "attribute": [
+     "[F-39bdb644]"
+    ],
+    "time": [
+     "[F-3e748d21]"
+    ],
+    "place": [],
+    "qualifiers": []
+   },
+   "word_conflicts": [
+    "subject",
+    "attribute"
+   ],
+   "slot_cosines": {
+    "subject": 0.7075096368789673,
+    "attribute": 0.7149851322174072,
+    "time": 0.9999999403953552
+   }
+  },
+  {
+   "a": "[Q-1dae7b75]",
+   "b": "[Q-76399b13]",
+   "frame_a": {
+    "topic": "company earnings",
+    "subject": [
+     "[F-eede5042]"
+    ],
+    "attribute": [
+     "[F-63fe27ce]"
+    ],
+    "time": [
+     "[F-286c5308]"
+    ],
+    "place": [],
+    "qualifiers": []
+   },
+   "frame_b": {
+    "topic": "company earnings",
+    "subject": [
+     "[F-eede5042]"
+    ],
+    "attribute": [
+     "[F-f99e26cc]"
+    ],
+    "time": [
+     "[F-c2b9bdbf]"
+    ],
+    "place": [],
+    "qualifiers": []
+   },
+   "word_conflicts": [
+    "attribute",
+    "time"
+   ],
+   "slot_cosines": {
+    "subject": 0.9999999403953552,
+    "attribute": 0.6096218228340149,
+    "time": 0.783613920211792
+   }
+  },
+  {
+   "a": "[Q-de659297]",
+   "b": "[Q-4c65ca75]",
+   "frame_a": {
+    "topic": "financial transactions",
+    "subject": [
+     "[F-eede5042]",
+     "[F-d10b1005]"
+    ],
+    "attribute": [
+     "[F-e53e2167]"
+    ],
+    "time": [],
+    "place": [],
+    "qualifiers": []
+   },
+   "frame_b": {
+    "topic": "financial investment",
+    "subject": [
+     "[F-e0461c96]"
+    ],
+    "attribute": [
+     "[F-885dc4a9]"
+    ],
+    "time": [],
+    "place": [],
+    "qualifiers": [
+     "[F-89fb5756]"
+    ]
+   },
+   "word_conflicts": [
+    "subject",
+    "attribute"
+   ],
+   "slot_cosines": {
+    "subject": 0.3042760193347931,
+    "attribute": 0.6223049163818359
+   }
+  },
+  {
+   "a": "[Q-5b50fc28]",
+   "b": "[Q-9cbe16de]",
+   "frame_a": {
+    "topic": "tender submissions",
+    "subject": [
+     "[F-7f668913]"
+    ],
+    "attribute": [
+     "[F-3214173c]"
+    ],
+    "time": [],
+    "place": [],
+    "qualifiers": []
+   },
+   "frame_b": {
+    "topic": "NFL tender",
+    "subject": [
+     "[F-ef523a1e]"
+    ],
+    "attribute": [
+     "[F-39bdb644]"
+    ],
+    "time": [],
+    "place": [],
+    "qualifiers": []
+   },
+   "word_conflicts": [
+    "subject",
+    "attribute"
+   ],
+   "slot_cosines": {
+    "subject": 0.33122867345809937,
+    "attribute": 0.6793021559715271
+   }
+  },
+  {
+   "a": "[Q-3351d9c1]",
+   "b": "[Q-cc34e5e8]",
+   "frame_a": {
+    "topic": "trade deals",
+    "subject": [
+     "[F-ff11cc5c]"
+    ],
+    "attribute": [
+     "[F-85d15d5d]"
+    ],
+    "time": [],
+    "place": [
+     "[F-fb4e5d72]"
+    ],
+    "qualifiers": [
+     "[F-b7accd89]"
+    ]
+   },
+   "frame_b": {
+    "topic": "trade transactions",
+    "subject": [
+     "[F-a23a2058]",
+     "[F-d13e13eb]"
+    ],
+    "attribute": [
+     "[F-d806635c]"
+    ],
+    "time": [
+     "[F-a0393902]"
+    ],
+    "place": [],
+    "qualifiers": [
+     "[F-023e4124]"
+    ]
+   },
+   "word_conflicts": [
+    "subject",
+    "qualifiers"
+   ],
+   "slot_cosines": {
+    "subject": 0.31274521350860596,
+    "attribute": 0.7774231433868408,
+    "qualifiers": 0.6637383699417114
+   }
+  },
+  {
+   "a": "[Q-2ee5db27]",
+   "b": "[Q-3956733b]",
+   "frame_a": {
+    "topic": "commodity contracts",
+    "subject": [
+     "[F-f6ff778c]"
+    ],
+    "attribute": [
+     "[F-646ca5cd]"
+    ],
+    "time": [
+     "[F-331dea7d]"
+    ],
+    "place": [
+     "[F-37497aa5]"
+    ],
+    "qualifiers": []
+   },
+   "frame_b": {
+    "topic": "trade agreements",
+    "subject": [
+     "[F-2fb98dce]"
+    ],
+    "attribute": [
+     "[F-69d64d87]"
+    ],
+    "time": [
+     "[F-bf1d604f]"
+    ],
+    "place": [],
+    "qualifiers": []
+   },
+   "word_conflicts": [
+    "subject",
+    "attribute",
+    "time"
+   ],
+   "slot_cosines": {
+    "subject": 0.5937191843986511,
+    "attribute": 0.47636231780052185,
+    "time": 0.6117134094238281
+   }
+  },
+  {
+   "a": "[Q-39bf0e12]",
+   "b": "[Q-82658565]",
+   "frame_a": {
+    "topic": "USDA grain stocks",
+    "subject": [
+     "[F-e13a17f5]"
+    ],
+    "attribute": [
+     "[F-89368e1d]"
+    ],
+    "time": [
+     "[F-f9651032]"
+    ],
+    "place": [],
+    "qualifiers": []
+   },
+   "frame_b": {
+    "topic": "soybean storage",
+    "subject": [
+     "[F-46350477]"
+    ],
+    "attribute": [
+     "[F-0f8e8255]"
+    ],
+    "time": [
+     "[F-f9651032]"
+    ],
+    "place": [],
+    "qualifiers": [
+     "[F-5f93aea1]"
+    ]
+   },
+   "word_conflicts": [
+    "subject",
+    "attribute"
+   ],
+   "slot_cosines": {
+    "subject": 0.5205091238021851,
+    "attribute": 0.6705645322799683,
+    "time": 1.0
+   }
+  }
+ ]
+}
