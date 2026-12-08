@@ -1,0 +1,17 @@
+encoding on CPU (fp32 reference)...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 61083.61it/s]
+encoding on cuda:0 (fp32)...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 25597.38it/s]
+encoding on cuda:0 (tf32)...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 43114.07it/s]
+encoding on cuda:0 (bf16)...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 35677.95it/s]
+encoding on cuda:0 (fp16)...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 43632.55it/s]
+
+212 phrasings, reference = cpu_fp32
+  cuda_fp32  min same-text cos 1.000000 | max pair drift 6.56e-07 | pairs flipped at 0.80/0.85/0.90: 0/0/0
+  cuda_tf32  min same-text cos 1.000000 | max pair drift 2.34e-04 | pairs flipped at 0.80/0.85/0.90: 0/0/0
+  cuda_bf16  min same-text cos 0.999877 | max pair drift 3.21e-03 | pairs flipped at 0.80/0.85/0.90: 1/1/0
+  cuda_fp16  min same-text cos 0.999999 | max pair drift 4.11e-04 | pairs flipped at 0.80/0.85/0.90: 0/0/0
+wrote results/h200/embeddings/

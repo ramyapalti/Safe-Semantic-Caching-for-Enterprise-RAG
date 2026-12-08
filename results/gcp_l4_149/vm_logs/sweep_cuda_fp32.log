@@ -1,0 +1,68 @@
+53 questions -> 212 queries written to data/processed/bench_seed0.jsonl
+53 questions -> 212 queries written to data/processed/bench_seed1.jsonl
+53 questions -> 212 queries written to data/processed/bench_seed2.jsonl
+53 questions -> 212 queries written to data/processed/bench_seed3.jsonl
+53 questions -> 212 queries written to data/processed/bench_seed4.jsonl
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 48768.08it/s]
+[cuda:0] none_s0: hit_rate 0.000, wrong_hits 0
+[cuda:0] exact_s0: hit_rate 0.000, wrong_hits 0
+[cuda:0] cosine_t0.70_s0: hit_rate 0.778, wrong_hits 76
+[cuda:0] cosine_t0.75_s0: hit_rate 0.712, wrong_hits 61
+[cuda:0] cosine_t0.80_s0: hit_rate 0.637, wrong_hits 57
+[cuda:0] cosine_t0.85_s0: hit_rate 0.476, wrong_hits 49
+[cuda:0] cosine_t0.90_s0: hit_rate 0.283, wrong_hits 29
+[cuda:0] cosine_t0.92_s0: hit_rate 0.212, wrong_hits 18
+[cuda:0] cosine_t0.95_s0: hit_rate 0.118, wrong_hits 12
+[cuda:0] cosine_t0.98_s0: hit_rate 0.000, wrong_hits 0
+[cuda:0] none_s1: hit_rate 0.000, wrong_hits 0
+[cuda:0] exact_s1: hit_rate 0.000, wrong_hits 0
+[cuda:0] cosine_t0.70_s1: hit_rate 0.783, wrong_hits 79
+[cuda:0] cosine_t0.75_s1: hit_rate 0.717, wrong_hits 67
+[cuda:0] cosine_t0.80_s1: hit_rate 0.656, wrong_hits 63
+[cuda:0] cosine_t0.85_s1: hit_rate 0.505, wrong_hits 49
+[cuda:0] cosine_t0.90_s1: hit_rate 0.288, wrong_hits 33
+[cuda:0] cosine_t0.92_s1: hit_rate 0.212, wrong_hits 23
+[cuda:0] cosine_t0.95_s1: hit_rate 0.118, wrong_hits 12
+[cuda:0] cosine_t0.98_s1: hit_rate 0.000, wrong_hits 0
+[cuda:0] none_s2: hit_rate 0.000, wrong_hits 0
+[cuda:0] exact_s2: hit_rate 0.000, wrong_hits 0
+[cuda:0] cosine_t0.70_s2: hit_rate 0.792, wrong_hits 84
+[cuda:0] cosine_t0.75_s2: hit_rate 0.726, wrong_hits 67
+[cuda:0] cosine_t0.80_s2: hit_rate 0.627, wrong_hits 56
+[cuda:0] cosine_t0.85_s2: hit_rate 0.486, wrong_hits 50
+[cuda:0] cosine_t0.90_s2: hit_rate 0.302, wrong_hits 33
+[cuda:0] cosine_t0.92_s2: hit_rate 0.226, wrong_hits 21
+[cuda:0] cosine_t0.95_s2: hit_rate 0.123, wrong_hits 11
+[cuda:0] cosine_t0.98_s2: hit_rate 0.000, wrong_hits 0
+[cuda:0] none_s3: hit_rate 0.000, wrong_hits 0
+[cuda:0] exact_s3: hit_rate 0.000, wrong_hits 0
+[cuda:0] cosine_t0.70_s3: hit_rate 0.797, wrong_hits 86
+[cuda:0] cosine_t0.75_s3: hit_rate 0.717, wrong_hits 66
+[cuda:0] cosine_t0.80_s3: hit_rate 0.632, wrong_hits 58
+[cuda:0] cosine_t0.85_s3: hit_rate 0.491, wrong_hits 51
+[cuda:0] cosine_t0.90_s3: hit_rate 0.292, wrong_hits 31
+[cuda:0] cosine_t0.92_s3: hit_rate 0.222, wrong_hits 23
+[cuda:0] cosine_t0.95_s3: hit_rate 0.123, wrong_hits 12
+[cuda:0] cosine_t0.98_s3: hit_rate 0.000, wrong_hits 0
+[cuda:0] none_s4: hit_rate 0.000, wrong_hits 0
+[cuda:0] exact_s4: hit_rate 0.000, wrong_hits 0
+[cuda:0] cosine_t0.70_s4: hit_rate 0.797, wrong_hits 82
+[cuda:0] cosine_t0.75_s4: hit_rate 0.741, wrong_hits 77
+[cuda:0] cosine_t0.80_s4: hit_rate 0.642, wrong_hits 65
+[cuda:0] cosine_t0.85_s4: hit_rate 0.500, wrong_hits 56
+[cuda:0] cosine_t0.90_s4: hit_rate 0.302, wrong_hits 35
+[cuda:0] cosine_t0.92_s4: hit_rate 0.231, wrong_hits 26
+[cuda:0] cosine_t0.95_s4: hit_rate 0.123, wrong_hits 12
+[cuda:0] cosine_t0.98_s4: hit_rate 0.000, wrong_hits 0
+mode    threshold  hit_rate  min-max        wrong_hits  saved_at_5s
+cosine  0.7       0.790     0.778-0.797       81.40  3.940
+cosine  0.75      0.723     0.712-0.741       67.60  3.605
+cosine  0.8       0.639     0.627-0.656       59.80  3.185
+cosine  0.85      0.492     0.476-0.505       51.00  2.449
+cosine  0.9       0.293     0.283-0.302       32.20  1.459
+cosine  0.92      0.221     0.212-0.231       22.20  1.095
+cosine  0.95      0.121     0.118-0.123       11.80  0.596
+cosine  0.98      0.000     0.000-0.000        0.00  -0.008
+exact             0.000     0.000-0.000        0.00  -0.000
+none              0.000     0.000-0.000        0.00  -0.000
+saved summary to results/h200/cuda_fp32_torch/2026-11-23_012214_baseline_summary.csv

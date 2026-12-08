@@ -1,0 +1,11 @@
+using results/h200/cuda_fp32_torch/2026-11-23_012214_baseline_summary.csv
+wrote results/h200/cuda_fp32_torch/figures/1_threshold_sweep.png
+wrote results/h200/cuda_fp32_torch/figures/2_precision_vs_coverage.png
+wrote results/h200/cuda_fp32_torch/figures/3_query_outcomes.png
+wrote results/h200/cuda_fp32_torch/figures/4_time_saved.png
+wrote results/h200/cuda_fp32_torch/figures/5_latency_breakdown.png
+wrote results/h200/cuda_fp32_torch/figures/8_hit_score_distribution.png
+wrote results/h200/cuda_fp32_torch/figures/6_similarity_distributions.png
+wrote results/h200/cuda_fp32_torch/figures/7a_heatmap_worst_pair.png
+wrote results/h200/cuda_fp32_torch/figures/7b_heatmap_quarter_vs_ytd.png
+wrote results/h200/cuda_fp32_torch/figures/9_warm_cache_static.png
