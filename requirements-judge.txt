@@ -1,0 +1,11 @@
+# Judge experiments (scripts/eval_judge*.py, judge_parity_spike.py). PyTorch comes from setup_env.sh / vLLM.
+transformers
+accelerate
+bitsandbytes        # hf backend int8 / nf4 (CUDA only)
+scikit-learn
+scipy
+pandas
+tabulate            # DataFrame.to_markdown in eval_judge_quant
+numpy
+pyyaml
+huggingface_hub

@@ -1,0 +1,19 @@
+# GCP VM with 1x NVIDIA L4 (24 GB, Ada). Everything not listed comes from default.yaml.
+# Same file shape as h200.yaml: only the numbers that depend on the GPU live here.
+extends: default.yaml
+
+runtime:
+  device: cuda:0
+  dtype: fp16          # embedder precision
+
+store:
+  backend: torch
+  dtype: fp32
+
+paths:
+  results: results/gcp_l4
+
+judge:
+  backend: vllm        # hf | vllm. scripts take --backend; this records the intended default
+  gpu_memory_utilization: 0.80   # vLLM may take 80% of 24 GB (about 19 GB)
+  max_model_len: 1024            # judge prompts are about 150-250 tokens

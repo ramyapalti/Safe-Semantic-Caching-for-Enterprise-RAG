@@ -1,0 +1,13 @@
+# The team's SHARED H200 node (docs/H200.MD): another user's server holds ~119 GB, only ~24 GB is free.
+# vLLM refuses to start if the share below is more than what is free, and the other server can grow,
+# so keep a margin: 0.11 of ~150 GB is ~16.5 GB. Everything else comes from h200.yaml / default.yaml.
+# Check `nvidia-smi` before every timed run; latency is only clean while the other server is idle.
+extends: h200.yaml
+
+paths:
+  results: results/h200
+
+judge:
+  backend: vllm
+  gpu_memory_utilization: 0.11
+  max_model_len: 1024

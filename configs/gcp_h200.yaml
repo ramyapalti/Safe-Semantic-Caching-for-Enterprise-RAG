@@ -1,0 +1,20 @@
+# GCP VM with NVIDIA H200 (141 GB, Hopper). Everything not listed comes from default.yaml.
+# gpu_memory_utilization is a SHARE of the card. 0.14 of 141 GB is about 20 GB, the same absolute budget
+# the L4 config uses, so L4 and H200 runs are comparable. Raise it only for extra batching experiments.
+extends: default.yaml
+
+runtime:
+  device: cuda:0
+  dtype: fp16
+
+store:
+  backend: torch
+  dtype: fp32
+
+paths:
+  results: results/gcp_h200
+
+judge:
+  backend: vllm
+  gpu_memory_utilization: 0.14
+  max_model_len: 1024

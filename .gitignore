@@ -9,3 +9,5 @@ models/
 data/
 logs/
 results/
+.venv-vllm/
+*.md
