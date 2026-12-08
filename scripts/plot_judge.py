@@ -53,23 +53,31 @@ def envelope(rows):
 
 
 def frontier(runs, out):
-    fig, ax = plt.subplots(figsize=(7, 4.5))
+    """One line per run: colour = backend-quant, line style = model. Legend sits outside so it never hides a line."""
+    fig, ax = plt.subplots(figsize=(10, 5.2))
+    models = list(dict.fromkeys(k[0] for k in runs))
+    kinds = list(dict.fromkeys(k[1].rsplit("-", 1)[0] for k in runs))
+    styles = ["-", "--", ":", "-."]
+    colour = {k: plt.cm.tab10(i % 10) for i, k in enumerate(kinds)}
     first = True
     for key, j in runs.items():
         g = j["grid"]
         if first:
             x, y = envelope([r for r in g if r["lo"] == r["hi"]])
-            ax.step(100 * x, 100 * y, where="post", color="0.4", ls="--", label="scorer alone")
+            ax.step(100 * x, 100 * y, where="post", color="black", lw=2.5, label="scorer alone (no judge)", zorder=5)
             first = False
         x, y = envelope(g)
-        ax.step(100 * x, 100 * y, where="post", label=f"scorer + judge: {label(key)}")
+        ls = styles[models.index(key[0]) % len(styles)]
+        ax.step(100 * x, 100 * y, where="post", color=colour[key[1].rsplit("-", 1)[0]], ls=ls, lw=1.6,
+                label=f"{key[0].split('/')[-1]}  {key[1]}")
     for c in (1, 2, 5):
-        ax.axvline(c, color="0.85", lw=0.8)
+        ax.axvline(c, color="0.85", lw=0.8, zorder=0)
     ax.set_xlim(0, 8)
     ax.set_xlabel("wrong hits, % of all queries")
     ax.set_ylabel("correct hits, % of all queries")
-    ax.set_title("Correct hits at each wrong-hit level (in-sample best policy)")
-    ax.legend(fontsize=8)
+    ax.set_title("Correct hits at each wrong-hit level (scorer + judge; in-sample best policy)")
+    ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0), title="black = scorer alone;\ncolour = precision, style = model",
+              title_fontsize=7)
     fig.tight_layout()
     fig.savefig(out / "frontier.png", dpi=150)
     plt.close(fig)
