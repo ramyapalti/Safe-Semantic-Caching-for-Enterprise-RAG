@@ -3,11 +3,11 @@ PASS  packages: numpy 2.5.5, yaml 6.0.4, torch 2.12.1+cu130, faiss 1.16.1, sente
 PASS  GPU: 1x NVIDIA L4, 23.7 GB, driver 580.178.04, torch 2.12.1+cu130 built for CUDA 13.0
 PASS  GPU free memory: 23.5 of 23.7 GB free (BGE-M3 needs ~3-4 GB; bench_scaling skips sizes that don't fit)
 PASS  other GPU processes: none: the GPU is yours, timings are clean
-PASS  matmul speed: fp32 13.4 TFLOP/s, bf16 78.0 TFLOP/s (H200 alone: roughly 50+ fp32 and 600+ bf16; much lower = shared or throttled)
+PASS  matmul speed: fp32 11.9 TFLOP/s, bf16 69.3 TFLOP/s (H200 alone: roughly 50+ fp32 and 600+ bf16; much lower = shared or throttled)
 PASS  data acl: data/processed/acl.jsonl, 93 rows
 PASS  data miss_answers: data/processed/miss_answers_149.jsonl, 149 rows
 PASS  model: models/bge-m3
-Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 21653.24it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 20318.07it/s]
 PASS  embed: bge-m3 on cuda:0 (fp16): 24.7 ms per call of 2 questions
 PASS  store faiss_cpu: top hit (7, 1.0)
 PASS  store torch: top hit (7, 1.0)

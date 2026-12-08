@@ -1,0 +1,52 @@
+sweep start 2026-12-08T04:42:22+00:00  model=Qwen/Qwen2.5-3B-Instruct  config=configs/gcp_l4_149.yaml  scorer=configs/scorers/learned_149.json  out=results/gcp_l4_149/judge
+name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+NVIDIA L4, 0 MiB, 23034 MiB, 0 %
+PASS  python: 3.12.15
+PASS  packages: numpy 2.5.5, yaml 6.0.4, torch 2.12.1+cu130, faiss 1.16.1, sentence_transformers 6.3.0, pandas 3.1.2, matplotlib 3.11.2
+PASS  GPU: 1x NVIDIA L4, 23.7 GB, driver 580.178.04, torch 2.12.1+cu130 built for CUDA 13.0
+PASS  GPU free memory: 23.5 of 23.7 GB free (BGE-M3 needs ~3-4 GB; bench_scaling skips sizes that don't fit)
+PASS  other GPU processes: none: the GPU is yours, timings are clean
+PASS  matmul speed: fp32 11.9 TFLOP/s, bf16 69.3 TFLOP/s (H200 alone: roughly 50+ fp32 and 600+ bf16; much lower = shared or throttled)
+PASS  data acl: data/processed/acl.jsonl, 93 rows
+PASS  data miss_answers: data/processed/miss_answers_149.jsonl, 149 rows
+PASS  model: models/bge-m3
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 20318.07it/s]
+PASS  embed: bge-m3 on cuda:0 (fp16): 24.7 ms per call of 2 questions
+PASS  store faiss_cpu: top hit (7, 1.0)
+PASS  store torch: top hit (7, 1.0)
+
+all checks passed (WARN lines are informational); report saved to results/gcp_l4_149/env_report.json
+== 0. parity spike: vLLM must match HF before anything else ==
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:26<00:26, 26.18s/it]Fetching 2 files: 100%|██████████| 2/2 [00:40<00:00, 19.42s/it]Fetching 2 files: 100%|██████████| 2/2 [00:40<00:00, 20.43s/it]
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   0%|          | 1/434 [00:10<1:14:34, 10.33s/it]Loading weights:  64%|██████▍   | 279/434 [00:10<00:04, 35.88it/s]Loading weights:  76%|███████▋  | 332/434 [00:15<00:03, 25.78it/s]Loading weights:  82%|████████▏ | 355/434 [00:16<00:03, 23.54it/s]Loading weights:  85%|████████▍ | 368/434 [00:17<00:02, 22.06it/s]Loading weights:  87%|████████▋ | 377/434 [00:18<00:02, 20.01it/s]Loading weights:  89%|████████▉ | 387/434 [00:19<00:02, 20.33it/s]Loading weights:  90%|█████████ | 392/434 [00:19<00:02, 20.11it/s]Loading weights:  92%|█████████▏| 399/434 [00:20<00:02, 17.30it/s]Loading weights:  93%|█████████▎| 402/434 [00:20<00:01, 16.52it/s]Loading weights:  95%|█████████▍| 411/434 [00:20<00:01, 16.63it/s]Loading weights:  95%|█████████▌| 414/434 [00:21<00:01, 15.53it/s]Loading weights:  97%|█████████▋| 423/434 [00:21<00:00, 14.64it/s]Loading weights: 100%|██████████| 434/434 [00:21<00:00, 19.74it/s]
+{
+ "info": {
+  "backend": "hf",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "dtype": "fp16",
+  "quant": "none",
+  "tag": "hf-none-fp16",
+  "prompt_id": "34cc415d76",
+  "weights_mb": 6171.877888
+ },
+ "load_s": 70.79947480699957,
+ "n": 200,
+ "pairs_per_s": 37.80241236453475,
+ "batch1_p50_ms": 45.966900999701465,
+ "batch1_p95_ms": 49.43430984999395,
+ "gpu_used_mb": 10356.0,
+ "missing_logprobs": null
+}
+mean P(Yes): paraphrases 0.293, look-alikes 0.008 (should be clearly higher for paraphrases)
+W1208 04:44:21.344000 33525 .venv-vllm/lib/python3.12/site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 04:44:21.344000 33525 .venv-vllm/lib/python3.12/site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 04:44:21.344000 33525 .venv-vllm/lib/python3.12/site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(MainProcess pid=33525) INFO 12-08 04:44:39 [startup.py:96] non-default args: {'dtype': 'float16', 'max_model_len': 1024, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.8, 'disable_log_stats': True, 'model': 'Qwen/Qwen2.5-3B-Instruct'}
+(MainProcess pid=33525) INFO 12-08 04:44:40 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+sweep start 2026-12-08T06:23:33+00:00  model=Qwen/Qwen2.5-3B-Instruct  config=configs/gcp_l4_149.yaml  scorer=configs/scorers/learned_149.json  out=results/gcp_l4_149/judge
+NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.
+
+sweep start 2026-12-08T06:30:11+00:00  model=Qwen/Qwen2.5-3B-Instruct  config=configs/gcp_l4_149.yaml  scorer=configs/scorers/learned_149.json  out=results/gcp_l4_149/judge
+NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.
+
