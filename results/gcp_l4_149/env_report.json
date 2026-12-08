@@ -22,7 +22,7 @@
     {
       "name": "GPU",
       "status": "PASS",
-      "detail": "1x NVIDIA L4, 23.7 GB, driver 580.178.04, torch 2.12.1+cu130 built for CUDA 13.0"
+      "detail": "1x NVIDIA L4, 23.7 GB, driver 580.196.07, torch 2.12.1+cu130 built for CUDA 13.0"
     },
     {
       "name": "GPU free memory",
@@ -37,7 +37,7 @@
     {
       "name": "matmul speed",
       "status": "PASS",
-      "detail": "fp32 11.9 TFLOP/s, bf16 69.3 TFLOP/s (H200 alone: roughly 50+ fp32 and 600+ bf16; much lower = shared or throttled)"
+      "detail": "fp32 12.6 TFLOP/s, bf16 72.3 TFLOP/s (H200 alone: roughly 50+ fp32 and 600+ bf16; much lower = shared or throttled)"
     },
     {
       "name": "data acl",
@@ -57,7 +57,7 @@
     {
       "name": "embed",
       "status": "PASS",
-      "detail": "bge-m3 on cuda:0 (fp16): 24.7 ms per call of 2 questions"
+      "detail": "bge-m3 on cuda:0 (fp16): 26.4 ms per call of 2 questions"
     },
     {
       "name": "store faiss_cpu",
@@ -71,7 +71,7 @@
     }
   ],
   "python": "3.12.15",
-  "platform": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.35",
+  "platform": "Linux-6.8.0-1074-gcp-x86_64-with-glibc2.35",
   "gpu": {
     "name": "NVIDIA L4",
     "count": 1,
@@ -80,13 +80,13 @@
     "compute_capability": "8.9",
     "torch": "2.12.1+cu130",
     "torch_cuda": "13.0",
-    "driver": "580.178.04"
+    "driver": "580.196.07"
   },
   "other_gpu_processes": [],
   "gpu_utilization_pct": "3",
   "matmul_tflops": {
-    "fp32": 11.9,
-    "bf16": 69.3
+    "fp32": 12.6,
+    "bf16": 72.3
   },
-  "embed_ms_batch2": 24.71
+  "embed_ms_batch2": 26.43
 }
