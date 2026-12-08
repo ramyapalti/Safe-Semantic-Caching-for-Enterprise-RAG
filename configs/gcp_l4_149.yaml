@@ -1,0 +1,8 @@
+# L4 settings on the 149-question set (data/processed/miss_answers_149.jsonl: 149 questions, 460 phrasings, 75 look-alike links).
+# Same GPU settings as gcp_l4.yaml; only the data paths change. Use with --out results/gcp_l4_149/judge.
+extends: gcp_l4.yaml
+
+paths:
+  miss_answers: data/processed/miss_answers_149.jsonl
+  streams: data/processed/bench149_seed{seed}.jsonl
+  results: results/gcp_l4_149
