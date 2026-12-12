@@ -54,6 +54,15 @@ tail -f results/gcp_l4_149/canon_sweep.log
 ```
 The L4 runs one sweep at a time (vLLM takes 80% of the memory). If a vLLM run runs out of memory: `GPU_UTIL=0.70 MAX_LEN=1024 PRECISIONS="vllm:none vllm:fp8" bash scripts/run_canon_sweep.sh`. No 8B on the L4.
 
+## A3b. Pre-quantized weights on vLLM (AWQ / GPTQ), optional, untested
+`vllm:fp8` already quantizes the fp16 checkpoint when it loads. AWQ and GPTQ need a checkpoint that was quantized beforehand, so each run uses a different repo name: run them separately from the main sweep, one `PRECISIONS` per command. Repos that exist on the Hub (checked): `Qwen/Qwen3-4B-AWQ`, `Qwen/Qwen3-8B-AWQ`, `Qwen/Qwen3-0.6B-GPTQ-Int8`, `Qwen/Qwen3-1.7B-GPTQ-Int8`, `Qwen/Qwen2.5-3B-Instruct-AWQ`, `-GPTQ-Int4`, `-GPTQ-Int8`, `Qwen/Qwen2.5-1.5B-Instruct-AWQ`. No Qwen3 AWQ for 0.6B/1.7B and no Qwen3-4B GPTQ-Int8.
+```bash
+MODELS="Qwen/Qwen3-4B-AWQ Qwen/Qwen2.5-3B-Instruct-AWQ" PRECISIONS="vllm:awq" bash scripts/run_canon_sweep.sh
+MODELS="Qwen/Qwen2.5-3B-Instruct-GPTQ-Int4" PRECISIONS="vllm:gptq" bash scripts/run_canon_sweep.sh
+MODELS="Qwen/Qwen3-0.6B-GPTQ-Int8 Qwen/Qwen3-1.7B-GPTQ-Int8 Qwen/Qwen2.5-3B-Instruct-GPTQ-Int8" PRECISIONS="vllm:gptq" bash scripts/run_canon_sweep.sh
+```
+Each repo is a different model name, so its results and judged-pair cache are separate and it shows up as its own entry in the plot. Compare it with the fp16 and fp8 runs of the base model (same scores should be close). Each download is a few GB, so check `df -h /` first.
+
 ## A4. Results, plot, bring back
 ```bash
 ls results/gcp_l4_149/judge_canon/plots/                 # judge_canon.png is written at the end
@@ -105,6 +114,18 @@ nohup env MODELS="Qwen/Qwen3-0.6B Qwen/Qwen3-1.7B Qwen/Qwen3-4B Qwen/Qwen3-8B" b
 tail -f results/gcp_h200_149/canon_sweep.log
 ```
 (`MODELS` default in the script is the L4 list of four; set it as above to add 8B.) Optional latency under real load needs the GPU idle: check `nvidia-smi` shows no other jobs before timing runs.
+
+## B3b. Pre-quantized weights on vLLM (AWQ / GPTQ), optional, untested
+Same idea as A3b: `vllm:fp8` already quantizes at load time, AWQ and GPTQ need a checkpoint quantized beforehand, so each run uses its own repo name and its own `PRECISIONS`. Run after the main sweep (B3), with `CFG=configs/gcp_h200.yaml OUT=results/gcp_h200_149/judge_canon` exported as in B2. On the whole H200 the 8B AWQ also fits. Check `df -h /` first (each repo is a few GB).
+```bash
+# 4-bit AWQ: Qwen3 4B and 8B, Qwen2.5 3B
+MODELS="Qwen/Qwen3-4B-AWQ Qwen/Qwen3-8B-AWQ Qwen/Qwen2.5-3B-Instruct-AWQ" PRECISIONS="vllm:awq" bash scripts/run_canon_sweep.sh
+# GPTQ int4 and int8 (Qwen2.5 3B)
+MODELS="Qwen/Qwen2.5-3B-Instruct-GPTQ-Int4 Qwen/Qwen2.5-3B-Instruct-GPTQ-Int8" PRECISIONS="vllm:gptq" bash scripts/run_canon_sweep.sh
+# optional: GPTQ-Int8 of the small Qwen3 models (weak judges, low priority)
+MODELS="Qwen/Qwen3-0.6B-GPTQ-Int8 Qwen/Qwen3-1.7B-GPTQ-Int8" PRECISIONS="vllm:gptq" bash scripts/run_canon_sweep.sh
+```
+Compare each with the fp16 and fp8 runs of its base model (`Qwen/Qwen3-4B`, `Qwen/Qwen3-8B`, `Qwen/Qwen2.5-3B-Instruct`). Repos that exist (checked): Qwen3-4B-AWQ, Qwen3-8B-AWQ, Qwen3-0.6B/1.7B-GPTQ-Int8, Qwen2.5-3B-Instruct AWQ / GPTQ-Int4 / GPTQ-Int8. There is no Qwen3 AWQ for 0.6B/1.7B and no Qwen3-4B GPTQ-Int8. Latencies from the H200 are not comparable with the L4.
 
 ## B4. Results, plot, bring back
 ```bash
