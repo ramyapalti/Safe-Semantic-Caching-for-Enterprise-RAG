@@ -1,0 +1,9 @@
+# Mac settings on the 149-question set copied from the `pipeline` branch. Everything else: local.yaml / default.yaml.
+# Question file: data/processed/miss_answers_149.jsonl (149 questions, 460 phrasings, 75 look-alike links)
+# Streams: data/processed/bench149_seed{0..4}.jsonl (made with scripts.make_bench --src ... --seed N)
+extends: local.yaml
+
+paths:
+  miss_answers: data/processed/miss_answers_149.jsonl
+  streams: data/processed/bench149_seed{seed}.jsonl
+  results: results/local149/bench

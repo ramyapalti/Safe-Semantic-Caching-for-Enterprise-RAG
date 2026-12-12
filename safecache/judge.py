@@ -25,6 +25,14 @@ USER = ("Question A: {a}\n"
         "attribute is asked for. Different wording is fine if the information asked for is the same. "
         "Answer only Yes or No.")
 
+# Second prompt (from starship204's `pipeline` branch): does the cached ANSWER answer the new question?
+ANS_SYSTEM = "You check whether a saved answer correctly answers a new question."
+ANS_USER = ("Question: {a}\nSaved answer: {b}\n\n"
+            "Is the saved answer a correct and complete answer to this exact question? Check every detail that "
+            "changes the answer: who or what it is about, the time or period, any version, unit, basis or "
+            "condition, and which value is asked for. If the answer is about something else, answer No. "
+            "Answer only Yes or No.")
+
 TORCH_DTYPES = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}
 
 
@@ -55,12 +63,20 @@ class Judge:
         return self.tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True,
                                             enable_thinking=False)
 
+    def prompt_answer(self, question, answer):
+        msgs = [{"role": "system", "content": ANS_SYSTEM},
+                {"role": "user", "content": ANS_USER.format(a=question, b=answer)}]
+        return self.tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True,
+                                            enable_thinking=False)
+
     @torch.inference_mode()
-    def score(self, pairs, batch_size=16):
-        """pairs: list of (new_question, cached_question). Returns P(Yes) for each pair."""
+    def score(self, pairs, batch_size=16, kind="q"):
+        """pairs: list of (new_question, cached_question), or with kind="a" (new_question, cached_answer).
+        Returns P(Yes) for each pair."""
+        make = self.prompt if kind == "q" else self.prompt_answer
         out = []
         for i in range(0, len(pairs), batch_size):
-            texts = [self.prompt(a, b) for a, b in pairs[i:i + batch_size]]
+            texts = [make(a, b) for a, b in pairs[i:i + batch_size]]
             enc = self.tok(texts, return_tensors="pt", padding=True).to(self.device)
             logits = self.model(**enc).logits[:, -1, :].float()
             two = torch.stack([logits[:, self.yes], logits[:, self.no]], dim=-1)
