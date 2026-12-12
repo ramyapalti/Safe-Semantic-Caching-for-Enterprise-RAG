@@ -99,6 +99,9 @@ class JudgeScores:
                     self.cache[f"{kind}\t{p[0]}\t{p[1]}"] = v
                 self.new += len(chunk)
                 self.save()
+                if self.device == "mps":            # release cached GPU memory, or long runs push the Mac into swap
+                    import torch
+                    torch.mps.empty_cache()
                 print(f"    {kind}: {min(s + 256, len(todo))}/{len(todo)} {time.perf_counter() - t0:.0f}s", flush=True)
 
     def save(self):
@@ -219,7 +222,8 @@ def main():
              "Cells: correct hits (wrong hits) as shares of queries, then RAG seconds saved per query net of "
              "judge time, then judge calls per query. bench = 460-query cold-start streams, unlimited cache, "
              "every metric over all queries. zipf = Part 2 workload after the first "
-             f"{args.warmup} queries, policy {args.policy}. Spot checks: borderline hits at {args.audit:.0%}.", ""]
+             f"{args.warmup} queries, policy {args.policy}. Spot checks: {args.audit:.0%} of borderline hits "
+             "(scorer setups) or of all semantic hits (setups without the scorer).", ""]
     for workload in args.workloads:
         s = df[df.workload == workload]
         key = "all" if workload == "bench" else "steady"

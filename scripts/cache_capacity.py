@@ -35,6 +35,7 @@ entry, so the automatic family check learns the look-alike exists. A look-alike 
 wrong entry would otherwise never miss, never be saved, and never be learned.
   random       any semantic hit may be checked
   borderline   only hits whose scorer score is in the lower --audit-margin of the accepted range
+               (setups without the learned scorer fall back to random)
 Spot-checked queries are not hits (RAG ran, nothing was saved in time) and are never wrong.
 In this simulation two answers "differ" exactly when they belong to different questions; a real
 deployment needs an answer comparison (same sources and same figures, or an LLM check).
@@ -221,7 +222,9 @@ def run(d, P, look, stream, cost, gate, policy, capacity, args, seed, audit_rate
     status = {}
     caught = 0
     arng = np.random.default_rng(seed + 1000)
-    border = gate["s"] + args.audit_margin * (1 - gate["s"])
+    if not np.isfinite(gate["s"]):        # no learned scorer, so no "borderline": spot-check at random
+        audit_mode = "random"
+    border = gate["s"] + args.audit_margin * (1 - gate["s"]) if audit_mode == "borderline" else None
     for t, x in enumerate(stream):
         if t and t % args.decay == 0:
             c.decay()
