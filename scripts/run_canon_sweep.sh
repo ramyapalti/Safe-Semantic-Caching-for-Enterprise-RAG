@@ -3,7 +3,7 @@
 #   bash scripts/run_canon_sweep.sh                        # default models and precisions
 # Env: CFG (config), OUT (results folder), MODELS, PRECISIONS ("backend:quant ..."), GPU_UTIL, MAX_LEN
 # L4:   CFG=configs/gcp_l4_149.yaml  OUT=results/gcp_l4_149/judge_canon  bash scripts/run_canon_sweep.sh
-# H200: CFG=configs/gcp_h200.yaml    OUT=results/gcp_h200_149/judge_canon bash scripts/run_canon_sweep.sh
+# H200: CFG=configs/gcp_h200_149.yaml OUT=results/gcp_h200_149/judge_canon bash scripts/run_canon_sweep.sh
 # Same 1555 (query, candidate) pairs for every model and precision. Log: <OUT>/../canon_sweep.log
 set -uo pipefail
 cd "$(dirname "$0")/.."

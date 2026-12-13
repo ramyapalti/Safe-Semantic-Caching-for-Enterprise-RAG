@@ -1,0 +1,8 @@
+# Shared team H200 on the 149-question set. Same GPU share as h200_shared.yaml; only the data paths change.
+# Use with --out results/h200_shared_149/judge_canon.
+extends: h200_shared.yaml
+
+paths:
+  miss_answers: data/processed/miss_answers_149.jsonl
+  streams: data/processed/bench149_seed{seed}.jsonl
+  results: results/h200_shared_149

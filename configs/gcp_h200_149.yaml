@@ -1,0 +1,8 @@
+# H200 (own VM) on the 149-question set (data/processed/miss_answers_149.jsonl: 149 questions, 460 phrasings, 75 look-alike links).
+# Same GPU settings as gcp_h200.yaml; only the data paths change. Use with --out results/gcp_h200_149/judge_canon.
+extends: gcp_h200.yaml
+
+paths:
+  miss_answers: data/processed/miss_answers_149.jsonl
+  streams: data/processed/bench149_seed{seed}.jsonl
+  results: results/gcp_h200_149

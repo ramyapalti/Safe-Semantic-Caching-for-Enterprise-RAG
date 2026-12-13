@@ -3,7 +3,7 @@
 #   bash scripts/run_band_sweep.sh                         # default models and precisions
 # Env: CFG (config), OUT (results folder), MODELS, PRECISIONS ("backend:quant ..."), EDGES, PER_CELL, PER_OTHER, GPU_UTIL, MAX_LEN
 # L4:   CFG=configs/gcp_l4_149.yaml  OUT=results/gcp_l4_149/bands  bash scripts/run_band_sweep.sh
-# H200: CFG=configs/gcp_h200.yaml    OUT=results/gcp_h200_149/bands bash scripts/run_band_sweep.sh
+# H200: CFG=configs/gcp_h200_149.yaml OUT=results/gcp_h200_149/bands bash scripts/run_band_sweep.sh
 # The same sampled pairs are used for every model and precision. Log: <OUT>/../bands_sweep.log
 set -uo pipefail
 cd "$(dirname "$0")/.."
