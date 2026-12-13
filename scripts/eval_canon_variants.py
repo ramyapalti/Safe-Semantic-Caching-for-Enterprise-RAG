@@ -166,6 +166,9 @@ def main():
             ax[ti, k].set_title(f"judge {t}, wrong-hit cap {int(c * 100)}%", fontsize=9)
             ax[ti, k].grid(axis="y", alpha=0.3)
         ax[ti, 0].set_ylabel("held-out correct hits, % of all queries")
+    from matplotlib.ticker import MultipleLocator
+    for a_ in ax.ravel():
+        a_.set_ylim(0, 95); a_.yaxis.set_major_locator(MultipleLocator(5)); a_.yaxis.set_minor_locator(MultipleLocator(1)); a_.grid(which="major", axis="y", alpha=0.4); a_.grid(which="minor", axis="y", alpha=0.12); a_.tick_params(labelleft=True)
     ax[0, 0].legend(fontsize=6.5, ncol=3, loc="upper left")
     fig.suptitle("Judge policy per scorer: band (light), pure veto gate (hatched), blend of judge and scorer score (dark)", fontsize=11)
     fig.tight_layout(rect=(0, 0.05, 1, 0.97))

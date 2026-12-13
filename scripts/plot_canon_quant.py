@@ -41,14 +41,21 @@ def main():
         allv = []
         for k, m in enumerate(models):
             ys = [next((r["correct"] for r in R if r["model"] == m and r["tag"] == t and r["cap"] == cap), np.nan) if cap else auc.get((m, t), np.nan) for t in tags]
-            allv += ys; ax[p].plot(range(len(tags)), ys, marker="o", ms=8 if len(tags) == 1 else 5, color=MCOL[k], lw=1.8, label=m)
+            allv += ys; ax[p].plot(range(len(tags)), ys, color=MCOL[k], lw=1.8, label=m)
+            for i, t in enumerate(tags):  # marker = the policy the best-of-both pick chose (blend / band / mixed over the 5 folds)
+                fam = next((r["family"] for r in R if r["model"] == m and r["tag"] == t and r["cap"] == cap), "") if cap else ""
+                mk = "o" if not cap else "s" if fam == "blend" else "^" if fam == "band" else "D"
+                ax[p].plot([i], [ys[i]], marker=mk, ms=8, color=MCOL[k], ls="")
             for t, v in zip(tags, ys): table.append(dict(model=m, tag=t, metric=f"correct@{cap:g}%" if cap else "auc_vs_lookalike", value=v))
         ax[p].set_xticks(range(len(tags))); ax[p].set_xticklabels([LAB.get(t, t) for t in tags], fontsize=9)
-        ax[p].set_title(f"scorer + judge, correct hits at {cap:g}% wrong cap (held-out)" if cap else "judge AUC, same question vs look-alike")
+        ax[p].set_title(f"scorer + judge (best of blend and band), correct hits at {cap:g}% wrong cap (held-out)" if cap else "judge AUC, same question vs look-alike", fontsize=10)
         ax[p].set_ylabel("correct hits, % of all queries" if cap else "AUC"); fine_ticks(ax[p], allv)
-    ax[0].legend(fontsize=8, loc="best")
-    fig.suptitle("Effect of quantization / precision on judge performance (one line per model)", fontsize=12)
-    fig.tight_layout(rect=(0, 0, 1, 0.96)); fig.savefig(plots_dir(d, a.group) / "quant.png", dpi=150)
+    from matplotlib.lines import Line2D
+    h, l = ax[0].get_legend_handles_labels()
+    h += [Line2D([], [], color="gray", marker=mk, ls="", label=lb) for mk, lb in (("s", "policy picked: blend"), ("^", "policy picked: band"), ("D", "policy picked: mixed over folds"))]
+    fig.legend(handles=h, loc="lower center", ncol=len(h), fontsize=9)
+    fig.suptitle("Effect of quantization / precision on judge performance (one line per model; marker = blend or band, the policy picked for that point)", fontsize=11)
+    fig.tight_layout(rect=(0, 0.04, 1, 0.96)); fig.savefig(plots_dir(d, a.group) / "quant.png", dpi=150)
     with open(out / "quant.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["model", "tag", "metric", "value"]); w.writeheader(); w.writerows(table)
     print("wrote", plots_dir(d, a.group) / "quant.png")
