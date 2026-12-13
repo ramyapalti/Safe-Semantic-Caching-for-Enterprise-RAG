@@ -44,7 +44,7 @@ def candidates(D, canon, queries):
     return q, C[np.argsort(-D[np.ix_(q, C)], 1, kind="stable")[:, :TOP_K]]
 
 
-def policies(S, J, own, q, top):
+def policies(S, J, own, q, top, Ks=KS, taus=TAUS):
     """All (lo, hi, tau, K) as boolean matrices (policies x queries): correct hit, wrong hit; plus judge calls."""
     nq = len(q)
     sc = S[q[:, None], top]
@@ -59,8 +59,8 @@ def policies(S, J, own, q, top):
     meta, C, W, N = [], [], [], []
     for hi in his:
         for lo in grid[grid <= hi]:
-            for K in ((1,) if lo == hi else KS):
-                for tau in ((1.0,) if lo == hi else TAUS):
+            for K in ((1,) if lo == hi else Ks):
+                for tau in ((1.0,) if lo == hi else taus):
                     band = (best >= lo) & (best < hi)
                     hit0 = best >= hi
                     valid = (sc[:, :K] >= lo) & np.isfinite(sc[:, :K])
@@ -77,7 +77,7 @@ def policies(S, J, own, q, top):
     return meta, np.array(C), np.array(W), np.array(N)
 
 
-def evaluate(S, J, own, fam, q, top):
+def evaluate(S, J, own, fam, q, top, caps=CAPS):
     meta, C, W, N = policies(S, J, own, q, top)
     nq = len(q)
     alone = np.array([m[0] == m[1] for m in meta])
@@ -95,7 +95,7 @@ def evaluate(S, J, own, fam, q, top):
     res = {}
     for name, allowed in (("scorer_alone", alone), ("scorer_plus_judge", np.ones(len(meta), bool))):
         res[name] = {"in_sample": {}, "held_out": {}}
-        for cap in CAPS:
+        for cap in caps:
             p = pick(np.ones(nq, bool), cap, allowed)
             res[name]["in_sample"][str(cap)] = {"correct": float(C[p].mean()), "wrong": float(W[p].mean()),
                                                 "judge_calls": float(N[p].mean()),

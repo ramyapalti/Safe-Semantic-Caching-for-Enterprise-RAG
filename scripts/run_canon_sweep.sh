@@ -31,7 +31,6 @@ for M in $MODELS; do
     stage "$M $B/$Q done"
   done
 done
-.venv/bin/python -m scripts.plot_judge_canon --dir "$OUT" || echo "!! plotting failed"
 stage "TOTAL"
 [ -n "$FAILED" ] && echo "!! failed runs:$FAILED"
-echo "log: $LOG  results: $OUT  plots: $OUT/plots"
+echo "log: $LOG  results: $OUT  plots: made on the laptop, see docs/L4_SWEEP_COMMANDS.md Part C"
