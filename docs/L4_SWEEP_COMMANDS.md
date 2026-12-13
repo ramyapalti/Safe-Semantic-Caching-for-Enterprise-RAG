@@ -84,6 +84,23 @@ Files: `results/gcp_l4_149/judge_canon/*_canon.json` (one per run), `cache_*.jso
 
 # PART B: H200 on its own VM (whole card, 141 GB), Qwen3 0.6B / 1.7B / 4B / 8B and Qwen2.5-3B-Instruct
 
+## B0. Fresh VM, before B1 (skip any step that is already done)
+```bash
+# tools (usually already installed; tmux is used in B2)
+sudo apt-get update && sudo apt-get install -y git curl tmux
+
+# get the code
+git clone https://github.com/Sentarian/Safe-Semantic-Caching-for-RAG.git
+cd Safe-Semantic-Caching-for-RAG
+git switch judge
+
+# checks before the 20-40 min setup
+nvidia-smi                 # must list the H200 and a driver version; if this fails, fix the driver first
+df -h /                    # about 200 GB free is comfortable for the whole sweep (weights are a few GB each)
+```
+Needs internet access to PyPI, pytorch.org and the Hugging Face Hub. If the repo is private, git will ask for GitHub credentials. No `HF_TOKEN` is needed for the Qwen models.
+B1 then installs everything else (uv, Python 3.12, PyTorch for the driver's CUDA version, both venvs, BGE-M3); no manual `pip install`.
+
 ## B1. Setup on the H200 VM, once
 ```bash
 cd ~/Safe-Semantic-Caching-for-RAG
