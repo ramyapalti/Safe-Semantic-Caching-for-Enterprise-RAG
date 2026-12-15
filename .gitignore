@@ -11,3 +11,4 @@ logs/
 results/
 .venv-vllm/
 *.md
+configs/_run_*.yaml

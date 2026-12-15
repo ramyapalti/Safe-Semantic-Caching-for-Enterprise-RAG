@@ -126,7 +126,10 @@ def main():
 
     tasks = []
     for seed in args.seeds:
-        queries = str(make_bench(seed, f"data/processed/bench_seed{seed}.jsonl"))
+        # queries = str(make_bench(seed, f"data/processed/bench_seed{seed}.jsonl"))
+        # streams follow the config, so a 149-question config replays bench149_seed{seed}.jsonl
+        stream = cfg["paths"].get("streams", "data/processed/bench_seed{seed}.jsonl").format(seed=seed)
+        queries = str(make_bench(seed, stream, cfg["paths"]["miss_answers"]))
         tasks.append((f"none_s{seed}", queries, cfg, "none", seed, ""))
         tasks.append((f"exact_s{seed}", queries, cfg, "exact", seed, ""))
         for t in args.thresholds:

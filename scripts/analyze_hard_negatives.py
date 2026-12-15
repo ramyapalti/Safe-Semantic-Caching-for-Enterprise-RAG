@@ -107,9 +107,12 @@ def confusions_md(sim, owner, texts, top, best, right):
              "|---|---|---|---|"]
     for i in np.argsort(-best):
         if not right[i]:
-            same = max(sim[i, j] for j in np.where(owner == owner[i])[0] if j != i)
+            # same = max(sim[i, j] for j in np.where(owner == owner[i])[0] if j != i)
+            # questions without paraphrases (149-question set) have no same-question phrasing: show "-"
+            same = max((sim[i, j] for j in np.where(owner == owner[i])[0] if j != i), default=None)
+            same_txt = f"{same:.3f}" if same is not None else "-"
             lines.append(f"| {texts[i]} ({owner[i]}) | {texts[top[i]]} ({owner[top[i]]}) "
-                         f"| {best[i]:.3f} | {same:.3f} |")
+                         f"| {best[i]:.3f} | {same_txt} |")
     return "\n".join(lines)
 
 
