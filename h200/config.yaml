@@ -1,0 +1,7 @@
+# Part 3 on the H200 (h200/part3.py): the 149-question set with the GPU settings of configs/h200.yaml.
+extends: ../configs/h200.yaml
+
+paths:
+  miss_answers: data/processed/miss_answers_149.jsonl
+  streams: data/processed/bench149_seed{seed}.jsonl
+  results: results/h200_part3
