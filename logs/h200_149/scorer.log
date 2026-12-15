@@ -1,0 +1,1441 @@
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 61449.82it/s]
+encoded in 3.6s
+fitting family-grouped logistic regression ...
+Plain cosine (baseline)            correct@wrong<=1%: 0.011  @2%: 0.030  @5%: 0.079  best net +0.01s  held-out@5%: 0.082 correct / 0.051 wrong  (14s)
+Mean-centred cosine                correct@wrong<=1%: 0.013  @2%: 0.028  @5%: 0.077  best net +0.01s  (4s)
+ColBERT late interaction           correct@wrong<=1%: 0.002  @2%: 0.016  @5%: 0.063  best net +0.01s  (4s)
+Sparse weighted Jaccard            correct@wrong<=1%: 0.000  @2%: 0.002  @5%: 0.016  best net +0.00s  (4s)
+M3 hybrid, default weights         correct@wrong<=1%: 0.000  @2%: 0.004  @5%: 0.063  best net +0.00s  (4s)
+Cosine + date/period veto          correct@wrong<=1%: 0.042  @2%: 0.075  @5%: 0.126  best net +0.07s  held-out@5%: 0.138 correct / 0.066 wrong  (14s)
+Cosine + date/period/name veto     correct@wrong<=1%: 0.051  @2%: 0.075  @5%: 0.123  best net +0.08s  (5s)
+Cosine + rival margin 0.03         correct@wrong<=1%: 0.010  @2%: 0.026  @5%: 0.085  best net +0.01s  (5s)
+Learned combiner (CV)              correct@wrong<=1%: 0.018  @2%: 0.102  @5%: 0.209  best net +0.00s  held-out@5%: 0.213 correct / 0.054 wrong  (13s)
+Learned combiner + margin 0.05     correct@wrong<=1%: 0.069  @2%: 0.111  @5%: 0.185  best net +0.08s  held-out@5%: 0.196 correct / 0.056 wrong  (16s)
+Learned, dense + slots only        correct@wrong<=1%: 0.044  @2%: 0.068  @5%: 0.109  best net +0.01s  held-out@5%: 0.114 correct / 0.052 wrong  (13s)
+Learned, no slot features          correct@wrong<=1%: 0.016  @2%: 0.030  @5%: 0.157  best net +0.00s  (4s)
+Learned, no ColBERT (dense + sparse + slots) correct@wrong<=1%: 0.017  @2%: 0.092  @5%: 0.215  best net +0.00s  held-out@5%: 0.221 correct / 0.055 wrong  (13s)
+replay check, plain cosine t=0.85: correct 0.210 wrong 0.170 (H200 pipeline: 0.251 / 0.241)
+timing ...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 51664.08it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 56860.58it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 57646.06it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 43090.28it/s]
+encode_batch1_ms_p50_p95 {
+ "cpu": {
+  "dense_only_sentence_transformers": [
+   29.70553212799132,
+   35.35796629730612
+  ],
+  "dense_sparse_colbert_one_pass": [
+   28.65988598205149,
+   41.393256396986544
+  ]
+ },
+ "cuda:0": {
+  "dense_only_sentence_transformers": [
+   7.877731695771217,
+   9.04501806944608
+  ],
+  "dense_sparse_colbert_one_pass": [
+   6.194570567458868,
+   6.496793078258633
+  ]
+ }
+}
+score_top5_ms_p50_p95 {
+ "dense dot (top-5)": [
+  0.00308966264128685,
+  0.0036591198295354843
+ ],
+ "sparse features (top-5)": [
+  0.07325015030801296,
+  0.09073917753994465
+ ],
+ "ColBERT MaxSim (top-5)": [
+  0.09100092574954033,
+  0.10962781962007283
+ ],
+ "slot conflicts (top-5)": [
+  0.005433801561594009,
+  0.0066604698076844215
+ ],
+ "logistic regression (top-5)": [
+  0.17984234727919102,
+  0.20397689659148455
+ ]
+}
+storage_bytes_per_entry {
+ "dense_fp32": 4096,
+ "colbert_fp32_mean": 83798.81739130434,
+ "colbert_tokens_mean": 20.458695652173912,
+ "sparse_mean_tokens": 15.904347826086957
+}
+lr coefficients (standardised): {'dense': -1.5290000438690186, 'centred': 2.9049999713897705, 'colbert': 1.100000023841858, 'sparse_raw': 0.9279999732971191, 'sparse_wjacc': -1.3040000200271606, 'sparse_unmatched': -0.2800000011920929, 'conflict_time': -0.7689999938011169, 'conflict_ent': -0.3100000023841858, 'len_ratio': 0.06800000369548798}
+separability: {'Plain cosine (baseline)': {'inseparable': 90, 'pairs': 117}, 'Mean-centred cosine': {'inseparable': 87, 'pairs': 117}, 'ColBERT late interaction': {'inseparable': 93, 'pairs': 117}, 'Sparse weighted Jaccard': {'inseparable': 105, 'pairs': 117}, 'M3 hybrid, default weights': {'inseparable': 90, 'pairs': 117}, 'Cosine + date/period veto': {'inseparable': 84, 'pairs': 117}, 'Cosine + date/period/name veto': {'inseparable': 90, 'pairs': 117}, 'Learned combiner (CV)': {'inseparable': 81, 'pairs': 117}, 'Learned, dense + slots only': {'inseparable': 86, 'pairs': 117}, 'Learned, no slot features': {'inseparable': 83, 'pairs': 117}, 'Learned, no ColBERT (dense + sparse + slots)': {'inseparable': 78, 'pairs': 117}}
+wrote results/h200_149/scorers/2026-12-14_022727
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 43783.98it/s]
+encoded in 3.6s
+fitting family-grouped logistic regression ...
+families needed to certify a cap with zero observed wrong hits, delta = 0.1: 2%: 114, 5%: 45, 10%: 22
+
+== Plain cosine
+  cap   2%  naive       held-out correct   3.0%  wrong  2.2% (90th pct  5.6%)  over cap in  48% of splits
+  cap   2%  ltt_query   held-out correct   0.5%  wrong  0.3% (90th pct  2.3%)  over cap in  12% of splits
+  cap   2%  ltt_family  held-out correct   0.0%  wrong  0.0% (90th pct  0.0%)  over cap in   0% of splits  (nothing certified in 40/40)
+  cap   2%  deploy threshold (all data, LTT per query): 0.9837 -> 0.2% correct, 0.0% wrong in sample
+  cap   5%  naive       held-out correct   7.8%  wrong  5.3% (90th pct 10.6%)  over cap in  48% of splits
+  cap   5%  ltt_query   held-out correct   3.6%  wrong  2.6% (90th pct  7.1%)  over cap in  20% of splits
+  cap   5%  ltt_family  held-out correct   0.0%  wrong  0.0% (90th pct  0.0%)  over cap in   0% of splits  (nothing certified in 40/40)
+  cap   5%  deploy threshold (all data, LTT per query): 0.9500 -> 4.7% correct, 2.7% wrong in sample
+  cap  10%  naive       held-out correct  13.1%  wrong 10.0% (90th pct 16.2%)  over cap in  40% of splits
+  cap  10%  ltt_query   held-out correct   9.2%  wrong  6.3% (90th pct 12.5%)  over cap in  18% of splits
+  cap  10%  ltt_family  held-out correct   2.3%  wrong  1.8% (90th pct  4.0%)  over cap in   0% of splits
+  cap  10%  deploy threshold (all data, LTT per query): 0.9154 -> 9.9% correct, 7.0% wrong in sample
+
+== Cosine + month and quarter veto
+  cap   2%  naive       held-out correct   7.7%  wrong  2.3% (90th pct  4.8%)  over cap in  42% of splits
+  cap   2%  ltt_query   held-out correct   2.0%  wrong  0.5% (90th pct  1.6%)  over cap in   2% of splits
+  cap   2%  ltt_family  held-out correct   0.0%  wrong  0.0% (90th pct  0.0%)  over cap in   0% of splits  (nothing certified in 40/40)
+  cap   2%  deploy threshold (all data, LTT per query): 0.9611 -> 2.2% correct, 0.2% wrong in sample
+  cap   5%  naive       held-out correct  12.5%  wrong  4.9% (90th pct  7.8%)  over cap in  48% of splits
+  cap   5%  ltt_query   held-out correct   8.3%  wrong  2.6% (90th pct  5.2%)  over cap in  15% of splits
+  cap   5%  ltt_family  held-out correct   0.0%  wrong  0.0% (90th pct  0.0%)  over cap in   0% of splits  (nothing certified in 40/40)
+  cap   5%  deploy threshold (all data, LTT per query): 0.9208 -> 10.4% correct, 2.8% wrong in sample
+  cap  10%  naive       held-out correct  19.8%  wrong  9.8% (90th pct 13.7%)  over cap in  48% of splits
+  cap  10%  ltt_query   held-out correct  13.6%  wrong  6.1% (90th pct 10.0%)  over cap in  10% of splits
+  cap  10%  ltt_family  held-out correct   6.4%  wrong  1.8% (90th pct  3.9%)  over cap in   0% of splits
+  cap  10%  deploy threshold (all data, LTT per query): 0.8997 -> 13.7% correct, 7.0% wrong in sample
+
+== Learned scorer (no ColBERT)
+  cap   2%  naive       held-out correct   8.5%  wrong  2.3% (90th pct  5.1%)  over cap in  48% of splits
+  cap   2%  ltt_query   held-out correct   1.0%  wrong  0.6% (90th pct  2.4%)  over cap in  15% of splits
+  cap   2%  ltt_family  held-out correct   0.0%  wrong  0.0% (90th pct  0.0%)  over cap in   0% of splits  (nothing certified in 40/40)
+  cap   2%  deploy threshold (all data, LTT per query): 0.9996 -> 0.0% correct, 0.2% wrong in sample
+  cap   5%  naive       held-out correct  20.7%  wrong  5.0% (90th pct  8.8%)  over cap in  48% of splits
+  cap   5%  ltt_query   held-out correct   9.5%  wrong  2.4% (90th pct  5.1%)  over cap in  10% of splits
+  cap   5%  ltt_family  held-out correct   0.0%  wrong  0.0% (90th pct  0.0%)  over cap in   0% of splits  (nothing certified in 40/40)
+  cap   5%  deploy threshold (all data, LTT per query): 0.9922 -> 12.6% correct, 3.0% wrong in sample
+  cap  10%  naive       held-out correct  28.6%  wrong 10.1% (90th pct 15.8%)  over cap in  45% of splits
+  cap  10%  ltt_query   held-out correct  23.1%  wrong  6.1% (90th pct 10.4%)  over cap in  15% of splits
+  cap  10%  ltt_family  held-out correct   5.8%  wrong  1.9% (90th pct  4.6%)  over cap in   0% of splits
+  cap  10%  deploy threshold (all data, LTT per query): 0.9777 -> 24.5% correct, 6.8% wrong in sample
+
+wrote results/h200_149/ltt/2026-12-14_023052
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 57986.45it/s]
+encoded in 3.6s
+saved results/h200_149/scorers/learned_149_h200.json: 149 questions, 18043 pairs
+thresholds (learned): {'0.02': 0.9995699524879456, '0.05': 0.99215525992309, '0.10': 0.9777291417121887}
+thresholds (cosine):  {'0.02': 0.9836925268173218, '0.05': 0.9499586458447613, '0.10': 0.9153807163238525}
+coefficients: {'dense': -0.6029999852180481, 'centred': 2.9560000896453857, 'sparse_raw': 0.8939999938011169, 'sparse_wjacc': -1.1540000438690186, 'sparse_unmatched': -0.20999999344348907, 'conflict_time': -0.7730000019073486, 'conflict_ent': -0.30399999022483826, 'len_ratio': 0.0860000029206276}
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 61417.60it/s]
+encoded in 2.9s
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 43884.74it/s]
+
+== parity: pipeline vs offline replay, all families
+  learned, cap 5% (t=0.9922): pipeline 0.144 correct / 0.031 wrong, offline 0.144 / 0.031, lookup 0.65 ms
+  learned, cap 10% (t=0.9777): pipeline 0.277 correct / 0.077 wrong, offline 0.277 / 0.077, lookup 0.63 ms
+  cosine t=0.85: pipeline 0.210 correct / 0.170 wrong (H200: 0.251 / 0.241), lookup 0.20 ms
+
+== held out: train on half the families, run the pipeline on the other half
+  split 0 side 0 cap   5%: learned 0.091 / 0.027   cosine 0.028 / 0.013   (correct / wrong, held-out questions)
+  split 0 side 0 cap  10%: learned 0.228 / 0.088   cosine 0.082 / 0.076   (correct / wrong, held-out questions)
+  split 0 side 1 cap   5%: learned 0.104 / 0.013   cosine 0.046 / 0.030   (correct / wrong, held-out questions)
+  split 0 side 1 cap  10%: learned 0.213 / 0.059   cosine 0.096 / 0.039   (correct / wrong, held-out questions)
+  split 1 side 0 cap   5%: learned 0.148 / 0.038   cosine 0.017 / 0.004   (correct / wrong, held-out questions)
+  split 1 side 0 cap  10%: learned 0.318 / 0.092   cosine 0.108 / 0.036   (correct / wrong, held-out questions)
+  split 1 side 1 cap   5%: learned 0.070 / 0.023   cosine 0.026 / 0.030   (correct / wrong, held-out questions)
+  split 1 side 1 cap  10%: learned 0.227 / 0.063   cosine 0.048 / 0.070   (correct / wrong, held-out questions)
+  split 2 side 0 cap   5%: learned 0.199 / 0.048   cosine 0.074 / 0.064   (correct / wrong, held-out questions)
+  split 2 side 0 cap  10%: learned 0.359 / 0.125   cosine 0.140 / 0.142   (correct / wrong, held-out questions)
+  split 2 side 1 cap   5%: learned 0.079 / 0.016   cosine 0.009 / 0.000   (correct / wrong, held-out questions)
+  split 2 side 1 cap  10%: learned 0.215 / 0.052   cosine 0.054 / 0.004   (correct / wrong, held-out questions)
+
+== held-out summary (mean over folds; each fold = 5 seeded streams)
+  cap   5% learned  correct  11.5%  wrong  2.7%  over cap in 0/6 folds, serves nothing in 0/6
+  cap   5% cosine   correct   3.3%  wrong  2.4%  over cap in 1/6 folds, serves nothing in 0/6
+  cap  10% learned  correct  26.0%  wrong  8.0%  over cap in 1/6 folds, serves nothing in 0/6
+  cap  10% cosine   correct   8.8%  wrong  6.1%  over cap in 1/6 folds, serves nothing in 0/6
+
+wrote results/h200_149/learned/2026-12-14_023115
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 54522.19it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 0,
+  "hit_rate": 0.0,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 0,
+  "wrong_hits_per_hit": 0.0,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 311,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 459
+  },
+  "write_outcomes": {
+    "STORED": 460
+  },
+  "latency_p50_s": 3.0066075874492526,
+  "latency_p95_s": 3.0072537031723185,
+  "latency_mean_s": 3.0068070697183114,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": -0.006807069718311354,
+  "saved_by_miss_cost_s": {
+    "1": -0.006807069718311338,
+    "2": -0.006807069718311338,
+    "5": -0.006807069718311338,
+    "10": -0.006807069718311338,
+    "30": -0.006807069718311338
+  },
+  "latency_breakdown": {
+    "hit_total": null,
+    "miss_total": {
+      "n": 460,
+      "mean_s": 3.0068070697183114,
+      "p50_s": 3.0066075874492526,
+      "p95_s": 3.0072537031723185,
+      "max_s": 3.0282272794283926
+    },
+    "miss_overhead": {
+      "n": 460,
+      "mean_s": 0.006807069718311338,
+      "p50_s": 0.0066075874492526054,
+      "p95_s": 0.007253703172318637,
+      "max_s": 0.02822727942839265
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006082084394343521,
+      "p50_s": 0.005976932588964701,
+      "p95_s": 0.006542101176455617,
+      "max_s": 0.013195684179663658
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.000724985323967817,
+      "p50_s": 0.0006306159775704145,
+      "p95_s": 0.0007052263477817178,
+      "max_s": 0.021996487863361835
+    },
+    "recheck": null,
+    "write": {
+      "n": 460,
+      "mean_s": 0.00017418975678636976,
+      "p50_s": 0.00016968650743365288,
+      "p95_s": 0.0001883057644590735,
+      "max_s": 0.0005458630621433258
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023555_learned_c0.02_s0.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 39674.20it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 0,
+  "hit_rate": 0.0,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 0,
+  "wrong_hits_per_hit": 0.0,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 311,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 459
+  },
+  "write_outcomes": {
+    "STORED": 460
+  },
+  "latency_p50_s": 3.006802015705034,
+  "latency_p95_s": 3.0074707141378894,
+  "latency_mean_s": 3.0070208711863455,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": -0.007020871186345534,
+  "saved_by_miss_cost_s": {
+    "1": -0.007020871186345492,
+    "2": -0.007020871186345492,
+    "5": -0.007020871186345492,
+    "10": -0.007020871186345492,
+    "30": -0.007020871186345492
+  },
+  "latency_breakdown": {
+    "hit_total": null,
+    "miss_total": {
+      "n": 460,
+      "mean_s": 3.0070208711863455,
+      "p50_s": 3.006802015705034,
+      "p95_s": 3.0074707141378894,
+      "max_s": 3.030851579736918
+    },
+    "miss_overhead": {
+      "n": 460,
+      "mean_s": 0.007020871186345492,
+      "p50_s": 0.006802015705034137,
+      "p95_s": 0.0074707141378894445,
+      "max_s": 0.03085157973691821
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006287955249781194,
+      "p50_s": 0.006162728648632765,
+      "p95_s": 0.006777169578708708,
+      "max_s": 0.013859229162335396
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007329159365642978,
+      "p50_s": 0.0006362702697515488,
+      "p95_s": 0.0007222116226330399,
+      "max_s": 0.02394145494326949
+    },
+    "recheck": null,
+    "write": {
+      "n": 460,
+      "mean_s": 0.00017333995226932608,
+      "p50_s": 0.00017001735977828503,
+      "p95_s": 0.00018895512912422415,
+      "max_s": 0.00035072118043899536
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023604_learned_c0.02_s1.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 40128.53it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 0,
+  "hit_rate": 0.0,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 0,
+  "wrong_hits_per_hit": 0.0,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 311,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 459
+  },
+  "write_outcomes": {
+    "STORED": 460
+  },
+  "latency_p50_s": 3.0067014573141932,
+  "latency_p95_s": 3.0072278200648723,
+  "latency_mean_s": 3.006849822100333,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": -0.006849822100333025,
+  "saved_by_miss_cost_s": {
+    "1": -0.006849822100332898,
+    "2": -0.006849822100332898,
+    "5": -0.006849822100332898,
+    "10": -0.006849822100332898,
+    "30": -0.006849822100332898
+  },
+  "latency_breakdown": {
+    "hit_total": null,
+    "miss_total": {
+      "n": 460,
+      "mean_s": 3.006849822100333,
+      "p50_s": 3.0067014573141932,
+      "p95_s": 3.0072278200648723,
+      "max_s": 3.0284176818095148
+    },
+    "miss_overhead": {
+      "n": 460,
+      "mean_s": 0.006849822100332898,
+      "p50_s": 0.006701457314193249,
+      "p95_s": 0.007227820064872503,
+      "max_s": 0.02841768180951476
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006134672451804837,
+      "p50_s": 0.006067618494853377,
+      "p95_s": 0.006566800130531192,
+      "max_s": 0.014977765269577503
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007151496485280602,
+      "p50_s": 0.0006292045582085848,
+      "p95_s": 0.0006836146581918001,
+      "max_s": 0.02213761769235134
+    },
+    "recheck": null,
+    "write": {
+      "n": 460,
+      "mean_s": 0.0001695074971117403,
+      "p50_s": 0.00016708392649888992,
+      "p95_s": 0.0001833145273849368,
+      "max_s": 0.0003178589977324009
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023614_learned_c0.02_s2.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 63717.96it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 0,
+  "hit_rate": 0.0,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 0,
+  "wrong_hits_per_hit": 0.0,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 311,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 459
+  },
+  "write_outcomes": {
+    "STORED": 460
+  },
+  "latency_p50_s": 3.0067259680945426,
+  "latency_p95_s": 3.00770888638217,
+  "latency_mean_s": 3.007000854159908,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": -0.00700085415990781,
+  "saved_by_miss_cost_s": {
+    "1": -0.007000854159907802,
+    "2": -0.007000854159907802,
+    "5": -0.007000854159907802,
+    "10": -0.007000854159907802,
+    "30": -0.007000854159907802
+  },
+  "latency_breakdown": {
+    "hit_total": null,
+    "miss_total": {
+      "n": 460,
+      "mean_s": 3.007000854159908,
+      "p50_s": 3.0067259680945426,
+      "p95_s": 3.00770888638217,
+      "max_s": 3.028346871957183
+    },
+    "miss_overhead": {
+      "n": 460,
+      "mean_s": 0.007000854159907802,
+      "p50_s": 0.0067259680945426226,
+      "p95_s": 0.007708886382170021,
+      "max_s": 0.028346871957182884
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006266637670848033,
+      "p50_s": 0.006096041528508067,
+      "p95_s": 0.0068645725725218635,
+      "max_s": 0.013951035216450691
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007342164890597696,
+      "p50_s": 0.0006347121670842171,
+      "p95_s": 0.000748282554559409,
+      "max_s": 0.022139751818031073
+    },
+    "recheck": null,
+    "write": {
+      "n": 460,
+      "mean_s": 0.00017473171971252432,
+      "p50_s": 0.0001694946549832821,
+      "p95_s": 0.0001952494028955698,
+      "max_s": 0.0005537457764148712
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023624_learned_c0.02_s3.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 60640.91it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 0,
+  "hit_rate": 0.0,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 0,
+  "wrong_hits_per_hit": 0.0,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 311,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 459
+  },
+  "write_outcomes": {
+    "STORED": 460
+  },
+  "latency_p50_s": 3.0067855294328183,
+  "latency_p95_s": 3.0075250880559907,
+  "latency_mean_s": 3.007036842588011,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": -0.007036842588011183,
+  "saved_by_miss_cost_s": {
+    "1": -0.007036842588011337,
+    "2": -0.007036842588011337,
+    "5": -0.007036842588011337,
+    "10": -0.007036842588011337,
+    "30": -0.007036842588011337
+  },
+  "latency_breakdown": {
+    "hit_total": null,
+    "miss_total": {
+      "n": 460,
+      "mean_s": 3.007036842588011,
+      "p50_s": 3.0067855294328183,
+      "p95_s": 3.0075250880559907,
+      "max_s": 3.0283654676750302
+    },
+    "miss_overhead": {
+      "n": 460,
+      "mean_s": 0.007036842588011337,
+      "p50_s": 0.006785529432818294,
+      "p95_s": 0.007525088055990636,
+      "max_s": 0.02836546767503023
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006307280746936474,
+      "p50_s": 0.006144725484773517,
+      "p95_s": 0.0068021328421309585,
+      "max_s": 0.014589572325348854
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007295618410748632,
+      "p50_s": 0.0006379375699907541,
+      "p95_s": 0.0007350360741838813,
+      "max_s": 0.022051550913602114
+    },
+    "recheck": null,
+    "write": {
+      "n": 460,
+      "mean_s": 0.00017284104074149028,
+      "p50_s": 0.00016899150796234608,
+      "p95_s": 0.0001937429420650005,
+      "max_s": 0.0003371629863977432
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023634_learned_c0.02_s4.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 58401.51it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 81,
+  "hit_rate": 0.17608695652173914,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 15,
+  "wrong_hits_per_hit": 0.18518518518518517,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 232,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 378
+  },
+  "write_outcomes": {
+    "STORED": 379
+  },
+  "latency_p50_s": 3.006574699888006,
+  "latency_p95_s": 3.007046105270274,
+  "latency_mean_s": 2.4784773667261977,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": 0.5215226332738023,
+  "saved_by_miss_cost_s": {
+    "1": 0.16934872023032413,
+    "2": 0.34543567675206327,
+    "5": 0.8736965463172807,
+    "10": 1.7541313289259763,
+    "30": 5.275870459360759
+  },
+  "latency_breakdown": {
+    "hit_total": {
+      "n": 81,
+      "mean_s": 0.006617620104440936,
+      "p50_s": 0.006583888083696365,
+      "p95_s": 0.0068652015179395676,
+      "max_s": 0.007386632263660431
+    },
+    "miss_total": {
+      "n": 379,
+      "mean_s": 3.0067640144210848,
+      "p50_s": 3.0065872110426426,
+      "p95_s": 3.0071173270232974,
+      "max_s": 3.028589124325663
+    },
+    "miss_overhead": {
+      "n": 379,
+      "mean_s": 0.00676401442108494,
+      "p50_s": 0.006587211042642593,
+      "p95_s": 0.007117327023297548,
+      "max_s": 0.02858912432566285
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006028452584438998,
+      "p50_s": 0.005960963666439056,
+      "p95_s": 0.0064424507319927205,
+      "max_s": 0.011529393028467894
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007090037860705153,
+      "p50_s": 0.0006223523523658514,
+      "p95_s": 0.0006772911408916115,
+      "max_s": 0.021971845999360085
+    },
+    "recheck": {
+      "n": 81,
+      "mean_s": 4.429180451013424e-06,
+      "p50_s": 4.291068762540817e-06,
+      "p95_s": 5.7551078498363495e-06,
+      "max_s": 7.296912372112274e-06
+    },
+    "write": {
+      "n": 379,
+      "mean_s": 0.00016985092395646275,
+      "p50_s": 0.0001663551665842533,
+      "p95_s": 0.00018642134964466094,
+      "max_s": 0.00032040709629654884
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023644_learned_c0.05_s0.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 53296.05it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 77,
+  "hit_rate": 0.1673913043478261,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 12,
+  "wrong_hits_per_hit": 0.15584415584415584,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 234,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 382
+  },
+  "write_outcomes": {
+    "STORED": 383
+  },
+  "latency_p50_s": 3.0067339667584747,
+  "latency_p95_s": 3.0072561754379423,
+  "latency_mean_s": 2.5047550411722823,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": 0.4952449588277177,
+  "saved_by_miss_cost_s": {
+    "1": 0.1604623501320653,
+    "2": 0.3278536544798914,
+    "5": 0.8300275675233697,
+    "10": 1.6669840892625,
+    "30": 5.014810176219022
+  },
+  "latency_breakdown": {
+    "hit_total": {
+      "n": 77,
+      "mean_s": 0.006813603912951884,
+      "p50_s": 0.0067433747462928295,
+      "p95_s": 0.007366269081830979,
+      "max_s": 0.008471162989735603
+    },
+    "miss_total": {
+      "n": 383,
+      "mean_s": 3.0069521447466125,
+      "p50_s": 3.006750962231308,
+      "p95_s": 3.007350004836917,
+      "max_s": 3.028442061971873
+    },
+    "miss_overhead": {
+      "n": 383,
+      "mean_s": 0.006952144746612709,
+      "p50_s": 0.006750962231308222,
+      "p95_s": 0.007350004836916923,
+      "max_s": 0.028442061971873045
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.0062096031210587726,
+      "p50_s": 0.006122330902144313,
+      "p95_s": 0.00664983030874282,
+      "max_s": 0.014194944873452187
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007185547531622907,
+      "p50_s": 0.000627030385658145,
+      "p95_s": 0.0007063748082146049,
+      "max_s": 0.022121313028037548
+    },
+    "recheck": {
+      "n": 77,
+      "mean_s": 4.757365042513067e-06,
+      "p50_s": 4.439149051904678e-06,
+      "p95_s": 5.852617323398591e-06,
+      "max_s": 1.7035752534866333e-05
+    },
+    "write": {
+      "n": 383,
+      "mean_s": 0.00017312080806058006,
+      "p50_s": 0.0001671602949500084,
+      "p95_s": 0.00019555804319679735,
+      "max_s": 0.0005221888422966003
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023653_learned_c0.05_s1.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 35089.39it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 81,
+  "hit_rate": 0.17608695652173914,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 13,
+  "wrong_hits_per_hit": 0.16049382716049382,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 230,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 378
+  },
+  "write_outcomes": {
+    "STORED": 379
+  },
+  "latency_p50_s": 3.0067242472432554,
+  "latency_p95_s": 3.0072168136015534,
+  "latency_mean_s": 2.4786587572919774,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": 0.5213412427080226,
+  "saved_by_miss_cost_s": {
+    "1": 0.16916732966454456,
+    "2": 0.34525428618628373,
+    "5": 0.8735151557515011,
+    "10": 1.7539499383601969,
+    "30": 5.275689068794979
+  },
+  "latency_breakdown": {
+    "hit_total": {
+      "n": 81,
+      "mean_s": 0.006859306855426159,
+      "p50_s": 0.006741812918335199,
+      "p95_s": 0.007175464183092117,
+      "max_s": 0.011591382790356874
+    },
+    "miss_total": {
+      "n": 379,
+      "mean_s": 3.006932518467071,
+      "p50_s": 3.006736926268786,
+      "p95_s": 3.0073070355691014,
+      "max_s": 3.0284865121357143
+    },
+    "miss_overhead": {
+      "n": 379,
+      "mean_s": 0.0069325184670711885,
+      "p50_s": 0.006736926268786192,
+      "p95_s": 0.007307035569101571,
+      "max_s": 0.028486512135714293
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006207944808082412,
+      "p50_s": 0.006114480085670948,
+      "p95_s": 0.0065942270448431355,
+      "max_s": 0.011678663082420826
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007109170708724338,
+      "p50_s": 0.0006233288440853357,
+      "p95_s": 0.0006927263690158724,
+      "max_s": 0.02201688475906849
+    },
+    "recheck": {
+      "n": 81,
+      "mean_s": 4.344320867532566e-06,
+      "p50_s": 4.158820956945419e-06,
+      "p95_s": 6.058253347873688e-06,
+      "max_s": 6.2300823628902435e-06
+    },
+    "write": {
+      "n": 379,
+      "mean_s": 0.0001679629598569744,
+      "p50_s": 0.0001648268662393093,
+      "p95_s": 0.0001814975868910551,
+      "max_s": 0.0003360840491950512
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023703_learned_c0.05_s2.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 37413.26it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 83,
+  "hit_rate": 0.18043478260869567,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 17,
+  "wrong_hits_per_hit": 0.20481927710843373,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 229,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 376
+  },
+  "write_outcomes": {
+    "STORED": 377
+  },
+  "latency_p50_s": 3.006689887493849,
+  "latency_p95_s": 3.007613467681222,
+  "latency_mean_s": 2.4656541380383397,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": 0.5343458619616603,
+  "saved_by_miss_cost_s": {
+    "1": 0.1734762967442689,
+    "2": 0.35391107935296456,
+    "5": 0.8952154271790514,
+    "10": 1.7973893402225298,
+    "30": 5.406084992396443
+  },
+  "latency_breakdown": {
+    "hit_total": {
+      "n": 83,
+      "mean_s": 0.0068071606591433645,
+      "p50_s": 0.006708979606628418,
+      "p95_s": 0.007310279365628958,
+      "max_s": 0.008642602246254683
+    },
+    "miss_total": {
+      "n": 377,
+      "mean_s": 3.006991801493176,
+      "p50_s": 3.0067047490738332,
+      "p95_s": 3.007866418175399,
+      "max_s": 3.028418220113963
+    },
+    "miss_overhead": {
+      "n": 377,
+      "mean_s": 0.006991801493176178,
+      "p50_s": 0.006704749073833227,
+      "p95_s": 0.007866418175399301,
+      "max_s": 0.02841822011396289
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006233872517781413,
+      "p50_s": 0.006079175742343068,
+      "p95_s": 0.0069625351345166545,
+      "max_s": 0.013341674115508795
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007237514501194591,
+      "p50_s": 0.0006269768346101046,
+      "p95_s": 0.0007394146174192428,
+      "max_s": 0.022095062769949436
+    },
+    "recheck": {
+      "n": 83,
+      "mean_s": 4.776775926710611e-06,
+      "p50_s": 4.391651600599289e-06,
+      "p95_s": 5.9790909290313695e-06,
+      "max_s": 1.6990117728710175e-05
+    },
+    "write": {
+      "n": 377,
+      "mean_s": 0.00017273252760739477,
+      "p50_s": 0.0001672562211751938,
+      "p95_s": 0.0001984976232051849,
+      "max_s": 0.0004097302444279194
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023713_learned_c0.05_s3.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 27625.71it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 80,
+  "hit_rate": 0.17391304347826086,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 14,
+  "wrong_hits_per_hit": 0.175,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 233,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 379
+  },
+  "write_outcomes": {
+    "STORED": 380
+  },
+  "latency_p50_s": 3.0066838986240327,
+  "latency_p95_s": 3.007349294051528,
+  "latency_mean_s": 2.4851501482852694,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": 0.5148498517147306,
+  "saved_by_miss_cost_s": {
+    "1": 0.16702376475820885,
+    "2": 0.3409368082364697,
+    "5": 0.8626759386712523,
+    "10": 1.7322411560625566,
+    "30": 5.2105020256277745
+  },
+  "latency_breakdown": {
+    "hit_total": {
+      "n": 80,
+      "mean_s": 0.00678433328284882,
+      "p50_s": 0.006693884497508407,
+      "p95_s": 0.007354655233211815,
+      "max_s": 0.00826470972970128
+    },
+    "miss_total": {
+      "n": 380,
+      "mean_s": 3.0069113724963055,
+      "p50_s": 3.0067010945640504,
+      "p95_s": 3.007375296484679,
+      "max_s": 3.0288469344377518
+    },
+    "miss_overhead": {
+      "n": 380,
+      "mean_s": 0.006911372496305327,
+      "p50_s": 0.006701094564050436,
+      "p95_s": 0.0073752964846789835,
+      "max_s": 0.02884693443775177
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006171716650462021,
+      "p50_s": 0.0060730804689228535,
+      "p95_s": 0.006681292969733477,
+      "max_s": 0.014350709039717913
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.000716810802038273,
+      "p50_s": 0.0006278231739997864,
+      "p95_s": 0.0007018763804808258,
+      "max_s": 0.022305908612906933
+    },
+    "recheck": {
+      "n": 80,
+      "mean_s": 4.319788422435522e-06,
+      "p50_s": 4.197470843791962e-06,
+      "p95_s": 5.153566598892212e-06,
+      "max_s": 6.387010216712952e-06
+    },
+    "write": {
+      "n": 380,
+      "mean_s": 0.00016940035367090452,
+      "p50_s": 0.00016580685041844845,
+      "p95_s": 0.00018828080501407385,
+      "max_s": 0.0003455742262303829
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023723_learned_c0.05_s4.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 53911.01it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 163,
+  "hit_rate": 0.35434782608695653,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 31,
+  "wrong_hits_per_hit": 0.1901840490797546,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 152,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 296
+  },
+  "write_outcomes": {
+    "STORED": 297
+  },
+  "latency_p50_s": 3.0066608500201255,
+  "latency_p95_s": 3.007246091030538,
+  "latency_mean_s": 1.9438515045467522,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": 1.0561484954532478,
+  "saved_by_miss_cost_s": {
+    "1": 0.34745284327933484,
+    "2": 0.7018006693662914,
+    "5": 1.764844147627161,
+    "10": 3.536583278061944,
+    "30": 10.623539799801074
+  },
+  "latency_breakdown": {
+    "hit_total": {
+      "n": 163,
+      "mean_s": 0.006810603649041221,
+      "p50_s": 0.006702794227749109,
+      "p95_s": 0.007365171331912279,
+      "max_s": 0.010078232269734144
+    },
+    "miss_total": {
+      "n": 297,
+      "mean_s": 3.006941291908122,
+      "p50_s": 3.0066937278024852,
+      "p95_s": 3.0073441745713354,
+      "max_s": 3.028432787861675
+    },
+    "miss_overhead": {
+      "n": 297,
+      "mean_s": 0.006941291908122072,
+      "p50_s": 0.006693727802485228,
+      "p95_s": 0.007344174571335316,
+      "max_s": 0.028432787861675024
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.00617452774743509,
+      "p50_s": 0.006069810362532735,
+      "p95_s": 0.006640670238994062,
+      "max_s": 0.012566224671900272
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007188206093142862,
+      "p50_s": 0.0006254804320633411,
+      "p95_s": 0.0007013204274699091,
+      "max_s": 0.02207535970956087
+    },
+    "recheck": {
+      "n": 163,
+      "mean_s": 4.6125607439345375e-06,
+      "p50_s": 4.4568441808223724e-06,
+      "p95_s": 5.71301206946373e-06,
+      "max_s": 1.2850388884544373e-05
+    },
+    "write": {
+      "n": 297,
+      "mean_s": 0.00017118790760786847,
+      "p50_s": 0.00016692699864506721,
+      "p95_s": 0.00018603848293423652,
+      "max_s": 0.00038094213232398033
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023733_learned_c0.10_s0.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 36040.98it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 164,
+  "hit_rate": 0.3565217391304348,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 35,
+  "wrong_hits_per_hit": 0.21341463414634146,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 149,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 295
+  },
+  "write_outcomes": {
+    "STORED": 296
+  },
+  "latency_p50_s": 3.0067006815224886,
+  "latency_p95_s": 3.007041344465688,
+  "latency_mean_s": 1.9373506022465374,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": 1.0626493977534626,
+  "saved_by_miss_cost_s": {
+    "1": 0.34960591949259295,
+    "2": 0.7061276586230277,
+    "5": 1.775692876014332,
+    "10": 3.558301571666506,
+    "30": 10.688736354275202
+  },
+  "latency_breakdown": {
+    "hit_total": {
+      "n": 164,
+      "mean_s": 0.006791449151933193,
+      "p50_s": 0.006738558644428849,
+      "p95_s": 0.006974622211419046,
+      "max_s": 0.008824423421174288
+    },
+    "miss_total": {
+      "n": 296,
+      "mean_s": 3.006984727609764,
+      "p50_s": 3.006746348692104,
+      "p95_s": 3.0073130117962137,
+      "max_s": 3.029026012402028
+    },
+    "miss_overhead": {
+      "n": 296,
+      "mean_s": 0.006984727609764181,
+      "p50_s": 0.00674634869210422,
+      "p95_s": 0.0073130117962136865,
+      "max_s": 0.029026012402027845
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006201625666986017,
+      "p50_s": 0.006114037707448006,
+      "p95_s": 0.006516820192337036,
+      "max_s": 0.011926932260394096
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007126099328793909,
+      "p50_s": 0.0006241528317332268,
+      "p95_s": 0.000683868140913546,
+      "max_s": 0.022162217181175947
+    },
+    "recheck": {
+      "n": 164,
+      "mean_s": 4.443033348496367e-06,
+      "p50_s": 4.318542778491974e-06,
+      "p95_s": 5.394848994910716e-06,
+      "max_s": 7.219146937131882e-06
+    },
+    "write": {
+      "n": 296,
+      "mean_s": 0.0001699875684681575,
+      "p50_s": 0.0001661770511418581,
+      "p95_s": 0.0001894987653940916,
+      "max_s": 0.00044309208169579506
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023742_learned_c0.10_s1.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 45719.90it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 162,
+  "hit_rate": 0.3521739130434783,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 34,
+  "wrong_hits_per_hit": 0.20987654320987653,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 150,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 297
+  },
+  "write_outcomes": {
+    "STORED": 298
+  },
+  "latency_p50_s": 3.0067554134875536,
+  "latency_p95_s": 3.0070732304127885,
+  "latency_mean_s": 1.950454375458598,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": 1.049545624541402,
+  "saved_by_miss_cost_s": {
+    "1": 0.3451977984544457,
+    "2": 0.697371711497924,
+    "5": 1.7538934506283588,
+    "10": 3.51476301584575,
+    "30": 10.558241276715314
+  },
+  "latency_breakdown": {
+    "hit_total": {
+      "n": 162,
+      "mean_s": 0.006908394180721155,
+      "p50_s": 0.006791724124923348,
+      "p95_s": 0.007269163709133862,
+      "max_s": 0.013046892825514078
+    },
+    "miss_total": {
+      "n": 298,
+      "mean_s": 3.0070129290391883,
+      "p50_s": 3.006796578876674,
+      "p95_s": 3.0073157924693077,
+      "max_s": 3.0287763588130474
+    },
+    "miss_overhead": {
+      "n": 298,
+      "mean_s": 0.007012929039188479,
+      "p50_s": 0.006796578876674175,
+      "p95_s": 0.00731579246930778,
+      "max_s": 0.02877635881304741
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.0062600798358249925,
+      "p50_s": 0.0061667300760746,
+      "p95_s": 0.006610947800800204,
+      "max_s": 0.013632501941174269
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007143883834309552,
+      "p50_s": 0.0006261635571718216,
+      "p95_s": 0.0006857319269329309,
+      "max_s": 0.022337221074849367
+    },
+    "recheck": {
+      "n": 162,
+      "mean_s": 4.674877143568463e-06,
+      "p50_s": 4.557427018880844e-06,
+      "p95_s": 5.548680201172828e-06,
+      "max_s": 8.96397978067398e-06
+    },
+    "write": {
+      "n": 298,
+      "mean_s": 0.00017073186701976214,
+      "p50_s": 0.00016743899323046207,
+      "p95_s": 0.00018528781365603205,
+      "max_s": 0.00035208091139793396
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023752_learned_c0.10_s2.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 41184.65it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 165,
+  "hit_rate": 0.358695652173913,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 41,
+  "wrong_hits_per_hit": 0.24848484848484848,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 149,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 294
+  },
+  "write_outcomes": {
+    "STORED": 295
+  },
+  "latency_p50_s": 3.0067186569795012,
+  "latency_p95_s": 3.00725029821042,
+  "latency_mean_s": 1.9308966617079695,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": 1.0691033382920305,
+  "saved_by_miss_cost_s": {
+    "1": 0.3517120339442044,
+    "2": 0.7104076861181174,
+    "5": 1.7864946426398567,
+    "10": 3.5799729035094217,
+    "30": 10.753885946987682
+  },
+  "latency_breakdown": {
+    "hit_total": {
+      "n": 165,
+      "mean_s": 0.006937856650487943,
+      "p50_s": 0.006772288121283054,
+      "p95_s": 0.007353085279464721,
+      "max_s": 0.014651570934802294
+    },
+    "miss_total": {
+      "n": 295,
+      "mean_s": 3.0070092136892725,
+      "p50_s": 3.0067638475447893,
+      "p95_s": 3.007393308216706,
+      "max_s": 3.028308458160609
+    },
+    "miss_overhead": {
+      "n": 295,
+      "mean_s": 0.007009213689272687,
+      "p50_s": 0.006763847544789314,
+      "p95_s": 0.007393308216705918,
+      "max_s": 0.028308458160609007
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006265066667338428,
+      "p50_s": 0.006143705919384956,
+      "p95_s": 0.006694277096539736,
+      "max_s": 0.013589507900178432
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007169086293762793,
+      "p50_s": 0.0006233914755284786,
+      "p95_s": 0.0006921602180227636,
+      "max_s": 0.02204101486131549
+    },
+    "recheck": {
+      "n": 165,
+      "mean_s": 4.580298043561705e-06,
+      "p50_s": 4.3371692299842834e-06,
+      "p95_s": 5.922187119722366e-06,
+      "max_s": 1.3045966625213623e-05
+    },
+    "write": {
+      "n": 295,
+      "mean_s": 0.00017122108710266776,
+      "p50_s": 0.00016681011766195297,
+      "p95_s": 0.00019024889916181565,
+      "max_s": 0.00040303217247128487
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023802_learned_c0.10_s3.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 50927.67it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 160,
+  "hit_rate": 0.34782608695652173,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 35,
+  "wrong_hits_per_hit": 0.21875,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 154,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 299
+  },
+  "write_outcomes": {
+    "STORED": 300
+  },
+  "latency_p50_s": 3.0067651679273695,
+  "latency_p95_s": 3.007248812634498,
+  "latency_mean_s": 1.9635815927738567,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": 1.0364184072261433,
+  "saved_by_miss_cost_s": {
+    "1": 0.34076623331309985,
+    "2": 0.6885923202696216,
+    "5": 1.7320705811391868,
+    "10": 3.471201015921795,
+    "30": 10.42772275505223
+  },
+  "latency_breakdown": {
+    "hit_total": {
+      "n": 160,
+      "mean_s": 0.007023565089912154,
+      "p50_s": 0.006796866888180375,
+      "p95_s": 0.007531541469506918,
+      "max_s": 0.015078098978847265
+    },
+    "miss_total": {
+      "n": 300,
+      "mean_s": 3.0070792075386272,
+      "p50_s": 3.00680558453314,
+      "p95_s": 3.0073939916910604,
+      "max_s": 3.0298861428163946
+    },
+    "miss_overhead": {
+      "n": 300,
+      "mean_s": 0.007079207538627088,
+      "p50_s": 0.006805584533140063,
+      "p95_s": 0.007393991691060364,
+      "max_s": 0.029886142816394567
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006329312824401195,
+      "p50_s": 0.006180552300065756,
+      "p95_s": 0.006749554118141531,
+      "max_s": 0.01457034982740879
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007289339302350645,
+      "p50_s": 0.0006244471296668053,
+      "p95_s": 0.0007080370094627139,
+      "max_s": 0.023106094915419817
+    },
+    "recheck": {
+      "n": 160,
+      "mean_s": 4.619805258698761e-06,
+      "p50_s": 4.339497536420822e-06,
+      "p95_s": 5.93361910432577e-06,
+      "max_s": 1.3834331184625626e-05
+    },
+    "write": {
+      "n": 300,
+      "mean_s": 0.0001707824816306432,
+      "p50_s": 0.00016695703379809856,
+      "p95_s": 0.00019099810160696506,
+      "max_s": 0.0003378116525709629
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149/2026-12-14_023812_learned_c0.10_s4.json
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 56872.41it/s]
+encoded in 3.6s
+cache = 149 canonical questions, queries = 311 paraphrases
+learned LR: trained in 0s
+learned +ColBERT: trained in 0s
+learned no-slot-feat: trained in 0s
+learned dense-only feats: trained in 0s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 10558.16it/s]
+cross-encoder cross-encoder/quora-distilroberta-base: 1s
+recall@5 of the dense top-5 (candidate ceiling): 0.981
+scorer                       cap1% held-out (in-sample) cap2% held-out (in-sample) cap5% held-out (in-sample)
+cosine                        19.9/1.6 ( 19.9)   29.3/2.9 ( 25.7)   56.3/5.1 ( 58.2)
+centred cosine                18.3/1.6 ( 18.3)   28.0/3.2 ( 22.8)   52.1/4.8 ( 54.3)
+ColBERT                       14.1/1.0 ( 14.1)   19.0/2.9 ( 17.4)   39.9/4.8 ( 39.2)
+sparse (wJaccard)              8.4/1.9 (  6.8)   12.2/4.2 (  9.0)   20.3/6.4 ( 21.2)
+cosine+slots                  29.6/1.6 ( 26.0)   49.8/2.3 ( 51.1)   69.5/5.1 ( 69.1)
+ColBERT+slots                 17.7/1.6 ( 16.7)   34.4/2.6 ( 32.5)   50.5/5.1 ( 50.2)
+learned LR                     9.3/1.9 (  7.1)   17.7/1.9 ( 16.1)   44.1/4.8 ( 44.7)
+learned +ColBERT              11.3/1.9 ( 10.9)   17.0/2.3 ( 21.2)   43.1/4.5 ( 46.6)
+learned no-slot-feat           9.0/1.9 (  8.7)   12.2/1.9 ( 13.2)   34.7/5.1 ( 30.5)
+learned dense-only feats      32.5/1.3 ( 33.1)   37.3/1.6 ( 37.0)   64.0/5.1 ( 65.3)
+learned LR+slots              18.3/1.0 ( 31.8)   43.7/2.3 ( 43.1)   65.3/4.8 ( 65.9)
+learned +ColBERT+slots        27.0/1.0 ( 29.9)   43.4/1.9 ( 47.9)   65.0/5.1 ( 68.8)
+cross-encoder                 10.3/1.3 ( 10.3)   19.0/1.9 ( 18.3)   37.9/6.1 ( 34.4)
+cross-encoder+slots           10.9/1.0 ( 15.4)   27.3/2.9 ( 28.0)   46.3/5.8 ( 48.2)
+wrote results/h200_149/scorers_canon
+wrote ['scorers_bars.png', 'scorers_cosine.png', 'scorers_frontier.png'] to results/h200_149/scorers_canon/plots
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 44406.40it/s]
+encoded in 3.6s
+slot check on 460^2/2 pairs: 0.1s; slots reject 76.1% of all pairs
+cosine: 34s
+cosine+slots: 37s
+learned: 34s
+learned+slots: 37s
+# Scorer comparison (configs/_run_h200_149.yaml)
+
+Stream ceiling 67.6%, warm ceiling 98.7%. Cells: correct % / wrong %, shares of all queries. Held-out = threshold chosen on other families.
+
+## stream, held-out
+
+| scorer | cap 1% | cap 2% | cap 5% |
+|---|---|---|---|
+| cosine | 1.9 / 1.3 | 3.4 / 2.2 | 8.1 / 5.5 |
+| cosine+slots | 13.5 / 1.7 | 15.7 / 2.8 | 25.0 / 5.5 |
+| learned | 3.5 / 1.6 | 9.7 / 2.7 | 20.3 / 5.4 |
+| learned+slots | 10.0 / 1.4 | 19.8 / 2.6 | 33.0 / 5.0 |
+
+## stream, in-sample
+
+| scorer | cap 1% | cap 2% | cap 5% |
+|---|---|---|---|
+| cosine | 1.1 / 0.7 | 3.0 / 1.7 | 7.9 / 4.9 |
+| cosine+slots | 12.5 / 0.8 | 13.7 / 1.7 | 25.8 / 5.0 |
+| learned | 1.7 / 0.9 | 9.2 / 1.8 | 21.5 / 5.0 |
+| learned+slots | 9.9 / 1.0 | 20.1 / 1.9 | 33.0 / 4.8 |
+
+## warm, held-out
+
+| scorer | cap 1% | cap 2% | cap 5% |
+|---|---|---|---|
+| cosine | 1.3 / 0.9 | 2.4 / 2.2 | 7.6 / 5.4 |
+| cosine+slots | 22.4 / 0.9 | 24.6 / 2.2 | 42.0 / 5.2 |
+| learned | 4.6 / 1.5 | 15.0 / 2.8 | 35.0 / 4.8 |
+| learned+slots | 11.7 / 1.1 | 24.8 / 2.0 | 54.3 / 5.2 |
+
+## warm, in-sample
+
+| scorer | cap 1% | cap 2% | cap 5% |
+|---|---|---|---|
+| cosine | 2.2 / 0.9 | 2.8 / 1.7 | 8.3 / 4.8 |
+| cosine+slots | 23.7 / 0.9 | 25.7 / 2.0 | 42.8 / 5.0 |
+| learned | 1.5 / 0.9 | 7.4 / 1.5 | 36.3 / 5.0 |
+| learned+slots | 7.8 / 0.9 | 27.2 / 2.0 | 53.5 / 5.0 |
+
+wrote results/h200_149/scorer_compare

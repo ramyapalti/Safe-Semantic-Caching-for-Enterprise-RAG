@@ -1,0 +1,21 @@
+peaks: {"matmul_fp32_tflops": 51.286138685248886, "matmul_bf16_tflops": 800.5549953127676, "copy_bandwidth_gbs": 4202.703691155876}
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 36404.20it/s]
+/home/rkarmakar/safecache/.venv/lib/python3.12/site-packages/torch/profiler/profiler.py:272: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+USDT:2026-12-14 02:24:19 530459:530459 ActivityProfilerController.cpp:415] profiler_start
+USDT:2026-12-14 02:24:19 530459:530459 ActivityProfilerController.cpp:455] profiler_stop
+embed fp32: p50 embed 7.66 ms, lookup 0.231 ms, hits 103/200
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 59303.28it/s]
+USDT:2026-12-14 02:24:30 530459:530459 ActivityProfilerController.cpp:415] profiler_start
+USDT:2026-12-14 02:24:30 530459:530459 ActivityProfilerController.cpp:455] profiler_stop
+embed bf16: p50 embed 8.87 ms, lookup 0.257 ms, hits 103/200
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 196/338 [00:00<00:00, 1925.39it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2020.30it/s]
+USDT:2026-12-14 02:24:38 530459:530459 ActivityProfilerController.cpp:415] profiler_start
+USDT:2026-12-14 02:24:38 530459:530459 ActivityProfilerController.cpp:455] profiler_stop
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   1%|          | 3/338 [00:00<00:12, 26.74it/s]Loading weights:   5%|▌         | 17/338 [00:00<00:03, 84.85it/s]Loading weights:  12%|█▏        | 40/338 [00:00<00:02, 138.42it/s]Loading weights:  19%|█▊        | 63/338 [00:00<00:01, 160.53it/s]Loading weights:  23%|██▎       | 79/338 [00:00<00:01, 133.10it/s]Loading weights:  30%|██▉       | 100/338 [00:00<00:01, 147.47it/s]Loading weights:  34%|███▍      | 116/338 [00:00<00:01, 145.35it/s]Loading weights:  39%|███▉      | 131/338 [00:00<00:01, 144.23it/s]Loading weights:  44%|████▍     | 148/338 [00:01<00:01, 147.53it/s]Loading weights:  49%|████▉     | 165/338 [00:01<00:01, 151.31it/s]Loading weights:  54%|█████▍    | 183/338 [00:01<00:00, 157.41it/s]Loading weights:  59%|█████▉    | 199/338 [00:01<00:01, 137.27it/s]Loading weights:  65%|██████▍   | 219/338 [00:01<00:00, 150.02it/s]Loading weights:  70%|██████▉   | 235/338 [00:01<00:00, 137.35it/s]Loading weights:  75%|███████▌  | 255/338 [00:01<00:00, 148.04it/s]Loading weights:  80%|████████  | 271/338 [00:01<00:00, 134.91it/s]Loading weights:  86%|████████▌ | 291/338 [00:02<00:00, 147.84it/s]Loading weights:  91%|█████████ | 307/338 [00:02<00:00, 143.43it/s]Loading weights:  97%|█████████▋| 327/338 [00:02<00:00, 150.56it/s]Loading weights: 100%|██████████| 338/338 [00:02<00:00, 144.55it/s]
+USDT:2026-12-14 02:24:51 530459:530459 ActivityProfilerController.cpp:415] profiler_start
+USDT:2026-12-14 02:24:52 530459:530459 ActivityProfilerController.cpp:455] profiler_stop
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   9%|▊         | 29/338 [00:00<00:01, 278.19it/s]Loading weights:  33%|███▎      | 113/338 [00:00<00:00, 598.87it/s]Loading weights:  58%|█████▊    | 196/338 [00:00<00:00, 692.85it/s]Loading weights:  80%|███████▉  | 269/338 [00:00<00:00, 700.23it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 690.56it/s]
+USDT:2026-12-14 02:25:03 530459:530459 ActivityProfilerController.cpp:415] profiler_start
+USDT:2026-12-14 02:25:04 530459:530459 ActivityProfilerController.cpp:455] profiler_stop
+wrote results/h200_149/profile

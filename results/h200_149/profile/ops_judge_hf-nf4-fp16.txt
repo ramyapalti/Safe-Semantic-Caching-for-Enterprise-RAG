@@ -1,0 +1,36 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                       judge_forward_b1         0.00%       0.000us         0.00%       0.000us       0.000us     195.283ms       577.62%     195.283ms      39.057ms             5  
+                                       judge_forward_b1        28.23%      56.190ms        99.99%     199.047ms      39.809ms       0.000us         0.00%      33.817ms       6.763ms             5  
+                                bitsandbytes::gemm_4bit        13.01%      25.892ms        39.19%      78.018ms      79.610us      10.291ms        30.44%      20.712ms      21.134us           980  
+                                           aten::linear         1.08%       2.157ms        14.30%      28.474ms      28.907us       0.000us         0.00%       9.310ms       9.452us           985  
+void kDequantizeBlockwise<__half, 512, 64, 8, 2>(flo...         0.00%       0.000us         0.00%       0.000us       0.000us       8.042ms        23.79%       8.042ms       8.206us           980  
+                                           aten::matmul         0.79%       1.582ms         7.89%      15.702ms      27.791us       0.000us         0.00%       7.110ms      12.584us           565  
+                                               aten::mm         5.05%      10.060ms         6.70%      13.335ms      23.601us       7.110ms        21.03%       7.110ms      12.584us           565  
+                                              aten::mul         3.21%       6.396ms         5.74%      11.425ms       8.891us       3.518ms        10.40%       3.518ms       2.737us          1285  
+                                              aten::add         4.96%       9.874ms         8.57%      17.053ms       9.319us       3.314ms         9.80%       3.314ms       1.811us          1830  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       2.350ms         6.95%       2.350ms       2.782us           845  
+void kDequantizeBlockwise<float, 512, 64, 8, 0>(floa...         0.00%       0.000us         0.00%       0.000us       0.000us       2.249ms         6.65%       2.249ms       2.295us           980  
+                                            aten::addmm         3.29%       6.558ms         4.21%       8.383ms      19.958us       2.200ms         6.51%       2.200ms       5.238us           420  
+                nvjet_sm90_hsh_224x64_64x5_4x1_v_bz_TNN         0.00%       0.000us         0.00%       0.000us       0.000us       2.057ms         6.08%       2.057ms      12.245us           168  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       1.849ms         5.47%       1.849ms       1.887us           980  
+         nvjet_sm90_hsh_64x96_64x10_4x2_h_bz_splitK_TNT         0.00%       0.000us         0.00%       0.000us       0.000us       1.785ms         5.28%       1.785ms      12.750us           140  
+                                             aten::mean         1.20%       2.389ms         1.82%       3.616ms      12.689us       1.521ms         4.50%       1.521ms       5.337us           285  
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us       1.521ms         4.50%       1.521ms       5.337us           285  
+                                              aten::cat         1.60%       3.189ms         2.86%       5.693ms       9.988us       1.489ms         4.40%       1.489ms       2.613us           570  
+void at::native::(anonymous namespace)::CatArrayBatc...         0.00%       0.000us         0.00%       0.000us       0.000us       1.476ms         4.36%       1.476ms       2.635us           560  
+                nvjet_sm90_hsh_192x88_64x6_4x2_h_bz_TNT         0.00%       0.000us         0.00%       0.000us       0.000us       1.357ms         4.01%       1.357ms      12.113us           112  
+                                               aten::to         0.63%       1.257ms         5.78%      11.506ms       3.218us       0.000us         0.00%       1.278ms       0.358us          3575  
+                                         aten::_to_copy         0.79%       1.568ms         5.15%      10.249ms      11.452us       0.000us         0.00%       1.278ms       1.428us           895  
+                                            aten::copy_         1.42%       2.819ms         3.27%       6.514ms       7.278us       1.277ms         3.78%       1.278ms       1.428us           895  
+                     aten::scaled_dot_product_attention         0.62%       1.228ms         4.62%       9.193ms      65.666us       0.000us         0.00%       1.194ms       8.530us           140  
+              aten::_scaled_dot_product_cudnn_attention         0.18%     356.697us         4.00%       7.965ms      56.896us       0.000us         0.00%       1.194ms       8.530us           140  
+                         aten::_cudnn_attention_forward         2.26%       4.503ms         3.82%       7.609ms      54.348us       1.186ms         3.51%       1.194ms       8.530us           140  
+cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wg...         0.00%       0.000us         0.00%       0.000us       0.000us       1.084ms         3.21%       1.084ms       7.743us           140  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us     841.158us         2.49%     841.158us       2.851us           295  
+            nvjet_sm90_hsh_64x8_64x16_2x4_h_bz_bias_TNT         0.00%       0.000us         0.00%       0.000us       0.000us     836.095us         2.47%     836.095us       4.977us           168  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     712.225us         2.11%     712.225us       2.544us           280  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 199.059ms
+Self CUDA time total: 33.808ms

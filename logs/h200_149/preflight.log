@@ -1,0 +1,117 @@
+Mon Dec 14 02:20:58 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.173.02             Driver Version: 580.173.02     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H200                    On  |   00000000:83:00.0 Off |                    0 |
+| N/A   31C    P0             80W /  700W |       0MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Package                Version
+---------------------- ------------
+accelerate             1.16.0
+annotated-doc          0.0.7
+annotated-types        0.8.0
+anyio                  4.16.0
+bitsandbytes           0.51.0
+click                  8.5.1
+cloudpickle            3.1.3
+contourpy              1.4.0
+cuda-bindings          13.4.4
+cuda-pathfinder        1.8.4
+cuda-toolkit           13.0.2
+cycler                 0.12.1
+faiss-cpu              1.16.0
+filelock               4.2.4
+fonttools              4.68.0
+fsspec                 2026.9.0
+h11                    0.16.0
+hf-xet                 1.8.0
+httpcore2              2.16.2
+httpx2                 2.16.2
+huggingface-hub        2.4.0
+idna                   3.20
+jinja2                 3.1.6
+joblib                 1.6.0
+kiwisolver             1.5.1
+markdown-it-py         4.3.0
+markupsafe             3.0.3
+matplotlib             3.11.2
+mdurl                  0.1.2
+mpmath                 1.3.0
+narwhals               2.29.0
+networkx               3.7
+numpy                  2.5.5
+nvidia-cublas          13.1.1.3
+nvidia-cuda-cupti      13.0.85
+nvidia-cuda-nvrtc      13.0.88
+nvidia-cuda-runtime    13.0.96
+nvidia-cudnn-cu13      9.20.0.48
+nvidia-cufft           12.0.0.61
+nvidia-cufile          1.15.1.6
+nvidia-curand          10.4.0.35
+nvidia-cusolver        12.0.4.66
+nvidia-cusparse        12.6.3.3
+nvidia-cusparselt-cu13 0.8.1
+nvidia-nccl-cu13       2.29.7
+nvidia-nvjitlink       13.0.88
+nvidia-nvshmem-cu13    3.4.5
+nvidia-nvtx            13.0.85
+packaging              26.3
+pandas                 3.1.1
+pillow                 13.0.0
+psutil                 7.2.2
+pydantic               2.14.4
+pydantic-core          2.50.5
+pygments               2.21.0
+pyparsing              3.3.3
+python-dateutil        4.0.0
+pyyaml                 6.0.4
+regex                  2026.11.19
+rich                   15.0.0
+safetensors            0.8.0
+scikit-learn           1.9.1
+scipy                  1.18.1
+sentence-transformers  6.3.0
+setuptools             78.1.0
+shellingham            1.5.4
+sympy                  1.14.0
+tabulate               0.10.0
+threadpoolctl          3.8.0
+tokenizers             0.23.3
+torch                  2.12.1+cu130
+tqdm                   4.70.1
+transformers           5.24.0
+triton                 3.7.1
+truststore             0.10.5
+typer                  0.29.2
+typing-extensions      4.16.0
+typing-inspection      0.4.5
+tzdata                 2026.6
+PASS  python: 3.12.16
+PASS  packages: numpy 2.5.5, yaml 6.0.4, torch 2.12.1+cu130, faiss 1.16.0, sentence_transformers 6.3.0, pandas 3.1.1, matplotlib 3.11.2
+PASS  GPU: 1x NVIDIA H200, 150.1 GB, driver 580.173.02, torch 2.12.1+cu130 built for CUDA 13.0
+PASS  GPU free memory: 149.6 of 150.1 GB free (BGE-M3 needs ~3-4 GB; bench_scaling skips sizes that don't fit)
+PASS  other GPU processes: none: the GPU is yours, timings are clean
+PASS  matmul speed: fp32 51.4 TFLOP/s, bf16 797.3 TFLOP/s (H200 alone: roughly 50+ fp32 and 600+ bf16; much lower = shared or throttled)
+PASS  data acl: data/processed/acl.jsonl, 93 rows
+PASS  data miss_answers: data/processed/miss_answers_149.jsonl, 149 rows
+PASS  model: models/bge-m3
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 48998.29it/s]
+PASS  embed: bge-m3 on cuda:0 (fp32): 10.6 ms per call of 2 questions
+PASS  store faiss_cpu: top hit (7, 1.0)
+PASS  store torch: top hit (7, 1.0000001192092896)
+
+all checks passed (WARN lines are informational); report saved to results/h200_149/env_report.json
+/home/rkarmakar/safecache/.venv/bin/python: No module named pytest
