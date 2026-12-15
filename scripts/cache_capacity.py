@@ -134,6 +134,10 @@ class Cache:
         """Hook for a last check (scripts/end_to_end.py adds the judge). May add to self.overhead_s."""
         return True
 
+    def rule_audit(self, x, j):
+        """Hook for the rule-based spot check (scripts/end_to_end.py, needs judge scores)."""
+        return False
+
     # ---- policy bookkeeping
     def _ent_cost(self, j):
         return self.cost[self.d["own"][j]]
@@ -222,7 +226,7 @@ def run(d, P, look, stream, cost, gate, policy, capacity, args, seed, audit_rate
     status = {}
     caught = 0
     arng = np.random.default_rng(seed + 1000)
-    if not np.isfinite(gate["s"]):        # no learned scorer, so no "borderline": spot-check at random
+    if not np.isfinite(gate["s"]) and audit_mode == "borderline":   # no learned scorer: spot-check at random
         audit_mode = "random"
     border = gate["s"] + args.audit_margin * (1 - gate["s"]) if audit_mode == "borderline" else None
     for t, x in enumerate(stream):
@@ -230,7 +234,8 @@ def run(d, P, look, stream, cost, gate, policy, capacity, args, seed, audit_rate
             c.decay()
         j, exact = c.lookup(x)
         if j is not None and not exact and audit_rate > 0 and \
-                (audit_mode == "random" or P[x, j] < border) and arng.random() < audit_rate:
+                (audit_mode == "random" or (audit_mode == "borderline" and P[x, j] < border) or
+                 (audit_mode == "rule" and c.rule_audit(x, j))) and arng.random() < audit_rate:
             hit_kind[t] = 4
             if own[j] != own[x]:              # fresh answer differs: save the question as its own entry
                 caught += 1

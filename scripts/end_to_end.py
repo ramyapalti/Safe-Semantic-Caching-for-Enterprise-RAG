@@ -120,6 +120,44 @@ def judged_cache_class(judges, answer_of, own, txt):
             self.judge_calls += 1
             self.overhead_s += (js.ms or {}).get(prompt, 0.0) / 1000
             return js.score(txt[x], txt[j], answer_of[own[j]], prompt) >= thr
+
+        def rule_audit(self, x, j):
+            """Rule-based spot check of a judge hit (--rule-kind):
+              lonely  the judge is sure (score > rule_hi) but the hit stands alone: at least rule_need of the
+                      top rule_top cached candidates by cosine (above the cosine floor) score below rule_lo;
+                      missing candidates count as below
+              low     the judge is unsure: score < rule_low
+              rival   a cached candidate with a different answer in the top k scores >= rule_rival
+              low_or_rival  either of the two
+            Judging candidates the lookup skipped costs judge time."""
+            spec = self.g.get("judge")
+            if not spec:
+                return False
+            model, prompt, _ = spec
+            js, a = judges[model], self.a
+            sc = lambda k: js.score(txt[x], txt[k], answer_of[own[k]], prompt)
+            s_j = sc(j)
+            idx = np.flatnonzero(self.alive)
+            sims = self.S[x, idx]
+            ranked = [idx[r] for r in np.argsort(-sims) if sims[r] >= self.g["t"]]
+
+            def extra(k):                         # a judge call the lookup did not make
+                self.judge_calls += 1
+                self.overhead_s += (js.ms or {}).get(prompt, 0.0) / 1000
+                return sc(k)
+
+            kind = a.rule_kind
+            if kind in ("low", "low_or_rival") and s_j < a.rule_low:
+                return True
+            if kind in ("rival", "low_or_rival"):
+                return any(extra(k) >= a.rule_rival for k in ranked[: a.k] if k != j and own[k] != own[j])
+            if kind == "lonely":
+                if s_j <= a.rule_hi:
+                    return False
+                top = ranked[: a.rule_top]
+                low = a.rule_top - len(top) + sum((s_j if k == j else extra(k)) < a.rule_lo for k in top)
+                return low >= a.rule_need
+            return False
     return JudgedCache
 
 
@@ -157,6 +195,16 @@ def main():
     ap.add_argument("--min-w", type=float, default=0.05)
     ap.add_argument("--warmup", type=int, default=1000)
     ap.add_argument("--audit-margin", type=float, default=0.5)
+    ap.add_argument("--audit-mode", default="borderline", choices=["borderline", "random", "rule"],
+                    help="rule: spot-check sure-but-lonely judge hits (--rule-*), every time it fires")
+    ap.add_argument("--rule-hi", type=float, default=0.9)
+    ap.add_argument("--rule-lo", type=float, default=0.5)
+    ap.add_argument("--rule-top", type=int, default=3)
+    ap.add_argument("--rule-need", type=int, default=2)
+    ap.add_argument("--rule-kind", default="lonely", choices=["lonely", "low", "rival", "low_or_rival"])
+    ap.add_argument("--rule-low", type=float, default=0.01)
+    ap.add_argument("--rule-rival", type=float, default=0.1)
+    ap.add_argument("--tag", default="", help="suffix for the spot-check rows in summary.md")
     args = ap.parse_args()
 
     setups = dict(SETUPS)
@@ -201,13 +249,13 @@ def main():
         for (seed, stream, cost, cap), name in itertools.product(jobs, args.setups):
             gate = setups[name]
             policy = "unlimited" if cap is None else args.policy
-            for rate in (0.0, args.audit):
+            for rate in (0.0, 1.0 if args.audit_mode == "rule" else args.audit):
                 t0 = time.perf_counter()
-                r = run(d, P, look, stream, cost, gate, policy, cap, wargs, seed, rate, "borderline", cls)
+                r = run(d, P, look, stream, cost, gate, policy, cap, wargs, seed, rate, args.audit_mode, cls)
                 own = d["own"][stream]
                 reach = float(np.mean([q in set(own[:k]) for k, q in enumerate(own)])) if cap is None else None
                 rows.append({"workload": workload, "setup": name, "seed": seed, "capacity": str(cap or "unlimited"),
-                             "policy": policy, "spot_check": rate, "best_possible": reach, **r})
+                             "policy": policy, "spot_check": rate, "audit_mode": args.audit_mode if rate else "none", "best_possible": reach, **r})
                 key = "all" if workload == "bench" else "steady"
                 print(f"{workload:5} {name:28} seed {seed} cap {str(cap):>9} spot {rate:<4} correct "
                       f"{r[key + '_correct']:.3f} wrong {r[key + '_wrong']:.3f} saved "
@@ -231,7 +279,8 @@ def main():
         m["cell"] = [f"{c:.1%} ({w:.1%}) {v:.2f}s j{jc:.2f}" for c, w, v, jc in
                      zip(m[f"{key}_correct"], m[f"{key}_wrong"], m[f"{key}_saved_s_per_query"],
                          m["judge_calls_per_query"])]
-        m["row"] = m["setup"] + np.where(m.spot_check > 0, " + spot checks", "")
+        label = f"{args.audit_mode}: {args.rule_kind}" if args.audit_mode == "rule" else args.audit_mode
+        m["row"] = m["setup"] + np.where(m.spot_check > 0, f" + spot checks ({label}{args.tag})", "")
         piv = m.pivot(index="row", columns="capacity", values="cell").reindex(list(dict.fromkeys(m["row"])))
         if workload == "bench":
             lines += [f"## bench (best possible {s['best_possible'].mean():.1%})", "", md_table(piv), ""]
