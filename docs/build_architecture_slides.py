@@ -208,9 +208,9 @@ chips(s1, x + 1.0, TOP + 1.22, [("Cosine top 5", 1.05), ("Slot rules", 0.85), ("
 table(s1, x + 0.15, TOP + 1.78, [1.5, 0.92, 0.92, 0.71], [
     ["Setup", "Test A", "Test B", "Judge ms / query"],
     ["Cosine only", "7.4% (5.0%)", "n/a", "0"],
-    ["Baseline: cosine + judge", "83.7% (5.9%)", "59.5% (1.3%)", "256"],
+    ["Baseline: cosine + judge", "83.7% (5.9%)", "59.5% (1.3%)", "37"],
     [("Ours: + slot rules", {"bold": True}), ("87.6% (4.8%)", {"bold": True}), ("83.3% (4.5%)", {"bold": True}),
-     ("126", {"bold": True})],
+     ("18", {"bold": True})],
     ["Upper bound: true look-alike labels + judge", "94.3% (1.3%)", "n/a", "n/a"],
 ], size=10, row_h=0.4, fills={2: GREY_LT, 3: TEAL_LT})
 box(s1, x + 0.15, TOP + 3.92, w - 0.3, 0.55, WHITE, radius=0.08)
@@ -219,9 +219,9 @@ text(s1, x + 0.28, TOP + 3.94, w - 0.5, 0.52,
        "and in test B half the judge calls (2.46 against 5.0 per query).", {})]], size=11, anchor=MSO_ANCHOR.MIDDLE)
 text(s1, x + 0.18, TOP + 4.6, w - 0.36, 0.9, [
     "Test A: every other phrasing cached, 460 queries (Shubham, starship204). Test B: the 149 originals cached, "
-    "311 paraphrase queries, NVIDIA L4 (Ramya). The tests differ in what is cached, the prompt and the threshold "
-    "grid: compare within a column. Judge ms = calls per query x 51 ms time to first token (Qwen3-4B, vLLM fp16, "
-    "L4). End-to-end latency: TBD, needs the company's RAG time."],
+    "311 paraphrase queries (Ramya, Rishabh). Compare within a column: the tests differ in what is cached, the "
+    "prompt and the thresholds. Judge ms = calls per query x 7.45 ms per call (Qwen3-4B, vLLM fp16, NVIDIA H200). "
+    "A cache hit takes 7.9 ms. End-to-end latency: TBD, needs the company's RAG time."],
     size=9, color=MUTED)
 
 # Part 3 -------------------------------------------------------------
@@ -265,8 +265,9 @@ s1.notes_slide.notes_text_frame.text = (
     "Sources. Part 1: data/processed/miss_answers_149.jsonl; company numbers come from the main team's run of "
     "dt/test_questions_149.csv. Part 2, test A: results/local/warm/2026-12-12_141604 (warm-cache-ablation), "
     "matches starship204's diagnostic.py on pipeline. Test B: judge branch, "
-    "results/gcp_l4_149/judge_canon/summary/variants.md (vLLM fp16, cosine+slots blend vs judge only) and "
-    "latency.csv. Part 3: results/local/end_to_end/2026-12-12_170137 (bench and zipf rows); rule spot checks: results/local/end_to_end/2026-12-15_125535 (sure but alone) and 2026-12-15_125606 (unsure, score < 0.01). Ours = starship204's "
+    "results/h200_149/judge_canon/summary/variants.md on h200_testing_1512 (vLLM fp16, cosine+slots blend vs "
+    "judge only; same numbers as the L4 run). H200 latency: results/h200_149/report/tables/canon_h200_vs_l4.csv "
+    "(Qwen3-4B vLLM fp16 batch-1 p50 7.45 ms) and profile_timings.csv (hit path 7.9 ms = embed 7.7 + lookup 0.2).  Part 3: results/local/end_to_end/2026-12-12_170137 (bench and zipf rows); rule spot checks: results/local/end_to_end/2026-12-15_125535 (sure but alone) and 2026-12-15_125606 (unsure, score < 0.01). Ours = starship204's "
     "setup: cosine >= 0.6 top 5, slot rules, Qwen3-4B judge-min, P(Yes) >= 1e-8. Slot rules are written for this "
     "corpus; without them the 4B judge gets 51.7% (5.7%) on the cold streams.")
 
@@ -279,36 +280,37 @@ G = {"color": MUTED}
 rows = [
     ["#", "Experiment", "Who, branch", "Setup", "Main result"],
     ["1", "Cosine threshold only", "Shubham, h200", "53 q, 212-query streams, empty start",
-     "No threshold works: 0.70 gives 40.6% correct but 38.4% wrong; 0.95 gives 6.5% correct, 5.6% wrong"],
+     "No threshold works: 0.70 gives 40.6% (38.4% wrong); 0.95 gives 6.5% (5.6%)"],
     ["2", "Learned scorer, Learn-then-Test", "Shubham, scoring-experiments", "53 q, warm cache",
-     "37.2% correct at the 5% limit (cosine 3.2%); on held-out families the limit broke in 3 of 6 splits"],
+     "37.2% at the 5% limit (cosine 3.2%); the limit broke in 3 of 6 held-out splits"],
     ["3", "First judge tests", "Shubham, scoring-experiments", "53 q, warm cache",
-     "Qwen3-4B 44.0%, Qwen3-0.6B 34.1% at 5%; frames failed; paired comparison was as good but 15x slower"],
-    ["4", "Judge models and quantization", "Ramya, judge-gpu-runs", "149 q, streams, L4, held out",
-     "Qwen2.5-3B 27 to 29% at 5%; int8 and 4-bit gave no clear gain"],
+     "Qwen3-4B 44.0%, Qwen3-0.6B 34.1% at 5%; paired prompt as good but 15x slower"],
+    ["4", "Judge models and quantization", "Ramya, Rishabh; H200", "149 q, streams, held out",
+     "Qwen2.5-1.5B 31.6%, Qwen2.5-3B 27.4% at 5%; int8, 4-bit no gain; vLLM 6 to 7 ms"],
     ["5", "Slot rules + 4B judge (min prompt)", "starship204, pipeline", "149 q, warm cache and streams",
-     "Warm 87.6% (4.8%); streams 55.4% (3.6%). The 89% 8B figure cannot be checked (files not saved)"],
-    ["6", "Judge sweep: 4 models x 5 precisions", "Ramya, judge", "149 originals cached, 311 queries, L4",
-     "4B 83.3% (4.5%) at 5%, 75.6% (1.9%) at 2%; 3B 80%, 1.7B 77%, 0.6B 73%. Precision barely matters; "
-     "vLLM is fastest (4B 34 to 51 ms per call)"],
+     "Warm 87.6% (4.8%), same on the H200; streams 55.4% (3.6%); 8B files not saved"],
+    ["6", "Judge sweep: 5 models x 5 precisions", "Ramya, Rishabh; H200", "149 originals cached, 311 queries",
+     "8B 89.7% (5.1%) at 5%, 86.5% (1.9%) at 2%; 4B 83.3% (4.5%), 75.9% (1.9%). Precision barely matters; "
+     "vLLM 7 to 9 ms per call, HF int8 125 ms"],
     ["7", "Which checks to combine (grid)", "Shubham, warm-cache-ablation", "149 q, warm cache, 3 judge sizes",
-     "No judge: cosine 7.4%, + slots 40.9%, + scorer and family check 59.8%. With 4B judge 83 to 88%. The judge "
-     "does most of the work"],
+     "No judge: cosine 7.4%, + slots 40.9%, + scorer 59.8%; with the 4B judge 83 to 88%"],
     ["8", "Empty cache at the start", "Shubham, warm-cache-ablation", "460-query streams, 3 seeds",
-     "Ours 55.4% (3.6%), judge alone 51.7% (5.7%), best without a judge 30.4% (4.4%); best possible 67.6%"],
+     "Ours 55.4% (3.6%), judge alone 51.7% (5.7%), no judge 30.4% (4.4%); best 67.6%"],
     ["9", "Limited cache space", "Shubham, warm-cache-ablation", "5,000 queries, cache holds 10 to 50%",
-     "Group-aware GDSF beats first-in-first-out by 7 to 13 points; save every miss, even a second phrasing"],
-    ["10", "Spot checks", "Shubham, warm-cache-ablation", "Run RAG again on some hits, save if different",
-     "Random 2%: wrong 4.3% to 1.7%. Checking hits the judge is unsure of (score < 0.01): wrong 3.6% to 1.1%, "
-     "12 points fewer hits; checking sure-but-alone hits: 23 points fewer, few catches"],
+     "Group-aware GDSF beats first-in-first-out by 7 to 13 points; save every miss"],
+    ["10", "Spot checks", "Shubham, warm-cache-ablation", "Rerun RAG on some hits",
+     "Random 2%: wrong 4.3% to 1.7%. Judge unsure (score < 0.01): wrong 3.6% to 1.1%, 12 points fewer "
+     "hits. Sure but alone: 23 points fewer, few catches"],
     ["11", "Generated paraphrases", "Shubham, warm-cache-ablation", "Qwen3-4B, 626 of 745 kept",
      "Cache policy ranking unchanged; the paraphrases still need a human review"],
-    ["12", "Pending", "starship204, Ramya", "pipeline, judge",
-     ("Follow-up and H200 experiment code is in git with no results yet; H200 judge runs not started",
+    ["12", "Safety and scale", "Rishabh; H200", "Stale docs, access rules, 1M entries",
+     "No stale or unauthorized answer served; lookup over 1M entries 0.7 to 1.1 ms"],
+    ["13", "Pending", "Rishabh; H200", "sv-main h200/ folder",
+     ("Part 3 on the H200 (empty start, limited space, spot checks) ready to run",
       {"color": AMBER})],
 ]
 fills = {i: (CARD if i % 2 == 0 else WHITE) for i in range(1, len(rows))}
-table(s2, 0.5, 1.3, [0.38, 2.3, 2.15, 2.45, 5.05], rows, size=10, row_h=0.36, fills=fills,
+table(s2, 0.5, 1.3, [0.38, 2.3, 2.15, 2.45, 5.05], rows, size=10, row_h=0.34, fills=fills,
       aligns=[PP_ALIGN.CENTER] + [PP_ALIGN.LEFT] * 4)
 
 box(s2, 0.5, 6.5, 12.33, 0.48, TEAL_LT, radius=0.1)
@@ -320,9 +322,10 @@ text(s2, 0.68, 6.51, 12.0, 0.46,
 
 s2.notes_slide.notes_text_frame.text = (
     "Row sources: 1 h200 results/h200/cuda_fp32_torch baseline_summary.csv; 2-3 scoring-experiments (Nov 29); "
-    "4 judge results/gcp_l4_149/heldout_summary.md; 5 pipeline results.zip; 6 judge results/gcp_l4_149/judge_canon/"
-    "summary; 7-11 warm-cache-ablation docs/warm_cache_and_capacity.md and results/local (laptop only); "
-    "12 pipeline scripts/experiments.py and scripts/h200_experiments.py, judge docs/L4_SWEEP_COMMANDS.md.")
+    "4 h200_testing_1512 results/h200_149/report/REPORT.md section 6; 5 pipeline results.zip, H200 check in "
+    "REPORT.md section 11; 6 results/h200_149/judge_canon/summary (top_settings.md); 7-11 warm-cache-ablation "
+    "docs/warm_cache_and_capacity.md and results/local (laptop only); 12 REPORT.md sections 4 and 8a; "
+    "13 sv-main h200/README.md. The L4 runs (judge branch, results/gcp_l4_149) gave the same quality.")
 
 prs.save(OUT)
 print("saved", OUT)
