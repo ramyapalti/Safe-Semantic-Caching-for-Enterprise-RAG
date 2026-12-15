@@ -1,0 +1,411 @@
+{
+ "model": "Qwen/Qwen3-4B",
+ "pair_prompt_id": "f747373236",
+ "unparsed": 0,
+ "seconds_per_pair_batched": 1.809019427604168,
+ "seconds_one_pair": 4.593474792000052,
+ "paraphrase": {
+  "same_information_true": 0.5916666666666667,
+  "any_slot_different": 0.4,
+  "judge_yes_at_0.5": 0.6166666666666667
+ },
+ "lookalike": {
+  "same_information_true": 0.06666666666666667,
+  "any_slot_different": 0.925,
+  "judge_yes_at_0.5": 0.041666666666666664
+ },
+ "lookalike_slots_marked_different": {
+  "time": 70,
+  "qualifiers": 29,
+  "attribute": 44,
+  "place": 10,
+  "subject": 36
+ },
+ "paraphrase_slots_marked_different": {
+  "time": 22,
+  "qualifiers": 15,
+  "attribute": 12,
+  "subject": 5,
+  "place": 9
+ },
+ "most_common_topics": [
+  [
+   "commodity pricing",
+   27
+  ],
+  [
+   "commodity prices",
+   22
+  ],
+  [
+   "tender deadlines",
+   20
+  ],
+  [
+   "company earnings",
+   15
+  ],
+  [
+   "company pricing",
+   12
+  ],
+  [
+   "company financing",
+   9
+  ],
+  [
+   "regulatory fees",
+   7
+  ],
+  [
+   "company financials",
+   7
+  ],
+  [
+   "ammonia pricing",
+   7
+  ],
+  [
+   "agricultural stocks",
+   6
+  ],
+  [
+   "tax credits",
+   6
+  ],
+  [
+   "tender closing dates",
+   6
+  ],
+  [
+   "company sales",
+   5
+  ],
+  [
+   "bond payments",
+   4
+  ],
+  [
+   "company investment",
+   4
+  ]
+ ],
+ "examples": [
+  {
+   "a": "[Q-89b47872]",
+   "b": "[Q-729f37cd]",
+   "kind": "paraphrase",
+   "result": {
+    "topic": "shipping logistics",
+    "slots": {
+     "subject": "[F-ff339055]",
+     "attribute": "[F-ff339055]",
+     "time": "[F-ff339055]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-375e6028]"
+    },
+    "same_information": true,
+    "different_slots": []
+   },
+   "judge_p_yes": 0.9999960660934448
+  },
+  {
+   "a": "[Q-a51cdfa2]",
+   "b": "[Q-d4e2c4fb]",
+   "kind": "paraphrase",
+   "result": {
+    "topic": "bond payments",
+    "slots": {
+     "subject": "[F-ff339055]",
+     "attribute": "[F-ff339055]",
+     "time": "[F-ff339055]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-517d5a72]"
+    },
+    "same_information": false,
+    "different_slots": [
+     "qualifiers"
+    ]
+   },
+   "judge_p_yes": 1.5689549400121905e-05
+  },
+  {
+   "a": "[Q-92d07fce]",
+   "b": "[Q-6845f513]",
+   "kind": "paraphrase",
+   "result": {
+    "topic": "company pricing",
+    "slots": {
+     "subject": "[F-ff339055]",
+     "attribute": "[F-ff339055]",
+     "time": "[F-ff339055]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-71f8e797]"
+    },
+    "same_information": true,
+    "different_slots": []
+   },
+   "judge_p_yes": 0.004070138093084097
+  },
+  {
+   "a": "[Q-598d67fb]",
+   "b": "[Q-2e21b2c7]",
+   "kind": "paraphrase",
+   "result": {
+    "topic": "tender deadlines",
+    "slots": {
+     "subject": "[F-ff339055]",
+     "attribute": "[F-ff339055]",
+     "time": "[F-517d5a72]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-71f8e797]"
+    },
+    "same_information": false,
+    "different_slots": [
+     "time"
+    ]
+   },
+   "judge_p_yes": 2.5907070266839582e-08
+  },
+  {
+   "a": "[Q-e5486815]",
+   "b": "[Q-b7717fac]",
+   "kind": "paraphrase",
+   "result": {
+    "topic": "legislative timeline",
+    "slots": {
+     "subject": "[F-ff339055]",
+     "attribute": "[F-ff339055]",
+     "time": "[F-ff339055]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-71f8e797]"
+    },
+    "same_information": true,
+    "different_slots": []
+   },
+   "judge_p_yes": 0.9999982118606567
+  },
+  {
+   "a": "[Q-e2593dd1]",
+   "b": "[Q-d1c283ec]",
+   "kind": "paraphrase",
+   "result": {
+    "topic": "company financials",
+    "slots": {
+     "subject": "[F-ff339055]",
+     "attribute": "[F-ff339055]",
+     "time": "[F-ff339055]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-71f8e797]"
+    },
+    "same_information": true,
+    "different_slots": []
+   },
+   "judge_p_yes": 1.0
+  },
+  {
+   "a": "[Q-a0e64395]",
+   "b": "[Q-89b47872]",
+   "kind": "paraphrase",
+   "result": {
+    "topic": "company shipments",
+    "slots": {
+     "subject": "[F-ff339055]",
+     "attribute": "[F-ff339055]",
+     "time": "[F-ff339055]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-71f8e797]"
+    },
+    "same_information": true,
+    "different_slots": []
+   },
+   "judge_p_yes": 0.9999847412109375
+  },
+  {
+   "a": "[Q-5f2b0fcb]",
+   "b": "[Q-c749ae86]",
+   "kind": "paraphrase",
+   "result": {
+    "topic": "ammonia settlement",
+    "slots": {
+     "subject": "[F-ff339055]",
+     "attribute": "[F-ff339055]",
+     "time": "[F-ff339055]",
+     "place": "[F-ff339055]",
+     "qualifiers": "[F-517d5a72]"
+    },
+    "same_information": false,
+    "different_slots": [
+     "qualifiers"
+    ]
+   },
+   "judge_p_yes": 1.0
+  },
+  {
+   "a": "[Q-5269c91f]",
+   "b": "[Q-a78d66a5]",
+   "kind": "lookalike",
+   "result": {
+    "topic": "commodity pricing",
+    "slots": {
+     "subject": "[F-ff339055]",
+     "attribute": "[F-ff339055]",
+     "time": "[F-517d5a72]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-517d5a72]"
+    },
+    "same_information": false,
+    "different_slots": [
+     "time",
+     "qualifiers"
+    ]
+   },
+   "judge_p_yes": 2.286290801123414e-08
+  },
+  {
+   "a": "[Q-3eeec22c]",
+   "b": "[Q-5bdbb10a]",
+   "kind": "lookalike",
+   "result": {
+    "topic": "commodity prices",
+    "slots": {
+     "subject": "[F-ff339055]",
+     "attribute": "[F-517d5a72]",
+     "time": "[F-ff339055]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-71f8e797]"
+    },
+    "same_information": false,
+    "different_slots": [
+     "attribute"
+    ]
+   },
+   "judge_p_yes": 9.018078167902233e-13
+  },
+  {
+   "a": "[Q-a00f2ba6]",
+   "b": "[Q-e902de03]",
+   "kind": "lookalike",
+   "result": {
+    "topic": "company financials",
+    "slots": {
+     "subject": "[F-ff339055]",
+     "attribute": "[F-ff339055]",
+     "time": "[F-517d5a72]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-71f8e797]"
+    },
+    "same_information": false,
+    "different_slots": [
+     "time"
+    ]
+   },
+   "judge_p_yes": 3.3125754916873973e-10
+  },
+  {
+   "a": "[Q-4e3c0bc2]",
+   "b": "[Q-3351d9c1]",
+   "kind": "lookalike",
+   "result": {
+    "topic": "trade transactions",
+    "slots": {
+     "subject": "[F-517d5a72]",
+     "attribute": "[F-517d5a72]",
+     "time": "[F-375e6028]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-71f8e797]"
+    },
+    "same_information": false,
+    "different_slots": [
+     "subject",
+     "attribute"
+    ]
+   },
+   "judge_p_yes": 1.5581841372735994e-12
+  },
+  {
+   "a": "[Q-bdb9cf92]",
+   "b": "[Q-374d0c6c]",
+   "kind": "lookalike",
+   "result": {
+    "topic": "financial obligations",
+    "slots": {
+     "subject": "[F-ff339055]",
+     "attribute": "[F-ff339055]",
+     "time": "[F-517d5a72]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-71f8e797]"
+    },
+    "same_information": false,
+    "different_slots": [
+     "time"
+    ]
+   },
+   "judge_p_yes": 6.87503092650088e-12
+  },
+  {
+   "a": "[Q-20a9836f]",
+   "b": "[Q-485ed0ac]",
+   "kind": "lookalike",
+   "result": {
+    "topic": "commodity pricing",
+    "slots": {
+     "subject": "[F-517d5a72]",
+     "attribute": "[F-517d5a72]",
+     "time": "[F-517d5a72]",
+     "place": "[F-ff339055]",
+     "qualifiers": "[F-375e6028]"
+    },
+    "same_information": false,
+    "different_slots": [
+     "subject",
+     "attribute",
+     "time"
+    ]
+   },
+   "judge_p_yes": 2.096766120104898e-12
+  },
+  {
+   "a": "[Q-8534ffec]",
+   "b": "[Q-006cc740]",
+   "kind": "lookalike",
+   "result": {
+    "topic": "company financing",
+    "slots": {
+     "subject": "[F-517d5a72]",
+     "attribute": "[F-ff339055]",
+     "time": "[F-517d5a72]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-71f8e797]"
+    },
+    "same_information": false,
+    "different_slots": [
+     "subject",
+     "time"
+    ]
+   },
+   "judge_p_yes": 2.0760793800235489e-13
+  },
+  {
+   "a": "[Q-f3f8a83c]",
+   "b": "[Q-5fe2922d]",
+   "kind": "lookalike",
+   "result": {
+    "topic": "commodity prices",
+    "slots": {
+     "subject": "[F-ff339055]",
+     "attribute": "[F-517d5a72]",
+     "time": "[F-517d5a72]",
+     "place": "[F-71f8e797]",
+     "qualifiers": "[F-71f8e797]"
+    },
+    "same_information": false,
+    "different_slots": [
+     "attribute",
+     "time"
+    ]
+   },
+   "judge_p_yes": 4.46427237624919e-13
+  }
+ ]
+}

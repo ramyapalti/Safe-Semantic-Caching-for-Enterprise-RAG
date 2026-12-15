@@ -36,6 +36,14 @@ USER = ("Question A: {a}\n"
         "attribute is asked for. Different wording is fine if the information asked for is the same. "
         "Answer only Yes or No.")
 
+# Second prompt (from starship204's `pipeline` branch): does the cached ANSWER answer the new question?
+ANS_SYSTEM = "You check whether a saved answer correctly answers a new question."
+ANS_USER = ("Question: {a}\nSaved answer: {b}\n\n"
+            "Is the saved answer a correct and complete answer to this exact question? Check every detail that "
+            "changes the answer: who or what it is about, the time or period, any version, unit, basis or "
+            "condition, and which value is asked for. If the answer is about something else, answer No. "
+            "Answer only Yes or No.")
+
 TORCH_DTYPES = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}
 VLLM_DTYPES = {"fp32": "float32", "fp16": "float16", "bf16": "bfloat16"}
 HF_QUANT = ("none", "int8", "nf4", "ckpt")
@@ -98,6 +106,12 @@ class _JudgeBase:
         return self.tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True,
                                             enable_thinking=False)
 
+    def prompt_answer(self, question, answer):
+        msgs = [{"role": "system", "content": ANS_SYSTEM},
+                {"role": "user", "content": ANS_USER.format(a=question, b=answer)}]
+        return self.tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True,
+                                            enable_thinking=False)
+
     def timed_score_one(self, a, b):
         """Batch of one, as on the request path. Returns (P(Yes), seconds)."""
         t0 = time.perf_counter()
@@ -141,11 +155,13 @@ class Judge(_JudgeBase):
         return self.model.get_memory_footprint() / 1e6
 
     @torch.inference_mode()
-    def score(self, pairs, batch_size=16):
-        """pairs: list of (new_question, cached_question). Returns P(Yes) for each pair."""
+    def score(self, pairs, batch_size=16, kind="q"):
+        """pairs: list of (new_question, cached_question), or with kind="a" (new_question, cached_answer).
+        Returns P(Yes) for each pair."""
+        make = self.prompt if kind == "q" else self.prompt_answer
         out = []
         for i in range(0, len(pairs), batch_size):
-            texts = [self.prompt(a, b) for a, b in pairs[i:i + batch_size]]
+            texts = [make(a, b) for a, b in pairs[i:i + batch_size]]
             enc = self.tok(texts, return_tensors="pt", padding=True).to(self.device)
             logits = self.model(**enc).logits[:, -1, :].float()
             two = torch.stack([logits[:, self.yes], logits[:, self.no]], dim=-1)
@@ -176,9 +192,11 @@ class VLLMJudge(_JudgeBase):
                        gpu_memory_utilization=gpu_memory_utilization, max_model_len=max_model_len,
                        enable_prefix_caching=enable_prefix_caching, seed=0)
 
-    def score(self, pairs, batch_size=None):
-        """batch_size is ignored: vLLM schedules the whole list itself (continuous batching)."""
-        outs = self.llm.generate([self.prompt(a, b) for a, b in pairs], self.sp, use_tqdm=False)
+    def score(self, pairs, batch_size=None, kind="q"):
+        """batch_size is ignored: vLLM schedules the whole list itself (continuous batching).
+        kind="a" scores (new_question, cached_answer) pairs with the answer prompt, as in the HF backend."""
+        make = self.prompt if kind == "q" else self.prompt_answer
+        outs = self.llm.generate([make(a, b) for a, b in pairs], self.sp, use_tqdm=False)
         probs = []
         for o in outs:
             lp = o.outputs[0].logprobs[0]
