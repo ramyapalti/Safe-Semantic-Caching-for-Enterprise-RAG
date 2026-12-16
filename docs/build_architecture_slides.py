@@ -221,7 +221,7 @@ text(s1, x + 0.18, TOP + 4.6, w - 0.36, 0.9, [
     "Test A: every other phrasing cached, 460 queries (Shubham, starship204). Test B: the 149 originals cached, "
     "311 paraphrase queries (Ramya, Rishabh). Compare within a column: the tests differ in what is cached, the "
     "prompt and the thresholds. Judge ms = calls per query x 7.45 ms per call (Qwen3-4B, vLLM fp16, NVIDIA H200). "
-    "A cache hit takes 7.9 ms. End-to-end latency: TBD, needs the company's RAG time."],
+    "Lookup (embed + search) takes 7.9 ms; judge time comes on top. End-to-end latency: TBD, needs the company's RAG time."],
     size=9, color=MUTED)
 
 # Part 3 -------------------------------------------------------------
@@ -237,26 +237,29 @@ text(s1, x + 0.18, TOP + 1.18, w - 0.36, 0.3,
        ("(460-query streams)", {"color": MUTED})]], size=10)
 table(s1, x + 0.15, TOP + 1.46, [2.73, 1.3], [
     ["Setup (best possible: 67.6%)", "Correct (wrong)"],
-    ["Baseline: cosine + judge", "51.7% (5.7%)"],
-    [("Ours", {"bold": True}), ("55.4% (3.6%)", {"bold": True})],
-    ["  + check 2% of hits at random", "54.1% (3.5%)"],
-    ["  + check if judge is sure but alone", "32.2% (3.4%)"],
-    [("  + check if judge is unsure", {"color": TEAL, "bold": True}), ("43.3% (1.1%)", {"color": TEAL, "bold": True})],
-], size=10, row_h=0.26, fills={1: GREY_LT, 2: TEAL_LT})
-text(s1, x + 0.18, TOP + 3.08, w - 0.36, 0.3,
+    ["Baseline: cosine + judge", "51.8% (5.6%)"],
+    [("Ours", {"bold": True}), ("55.4% (3.7%)", {"bold": True})],
+    ["  + check 2% of hits at random", "54.1% (3.6%)"],
+    ["  + check if judge is sure but alone", "32.4% (3.5%)"],
+    [("  + check if judge is unsure", {"color": TEAL, "bold": True}), ("43.1% (1.1%)", {"color": TEAL, "bold": True})],
+], size=10, row_h=0.24, fills={1: GREY_LT, 2: TEAL_LT})
+text(s1, x + 0.18, TOP + 2.96, w - 0.36, 0.3,
      [[("Warm cache, limited space ", {"bold": True}),
        ("(5,000 queries)", {"color": MUTED})]], size=10)
-table(s1, x + 0.15, TOP + 3.36, [1.72, 0.77, 0.77, 0.77], [
+table(s1, x + 0.15, TOP + 3.24, [1.72, 0.77, 0.77, 0.77], [
     ["Cache holds", "10%", "25%", "50%"],
-    ["Baseline: cosine + judge", "49.0 (0.7)", "64.0 (1.4)", "77.3 (2.5)"],
+    ["Baseline: cosine + judge", "49.0 (0.6)", "64.0 (1.3)", "77.3 (2.4)"],
     [("Ours", {"bold": True}), ("49.9 (0.5)", {"bold": True}), ("65.3 (0.9)", {"bold": True}),
-     ("78.6 (1.7)", {"bold": True})],
-    ["  + random 2%", "49.3 (0.5)", "64.5 (0.9)", "77.7 (1.5)"],
-    ["  + sure but alone", "35.2 (0.5)", "46.8 (0.9)", "57.3 (1.5)"],
-    [("  + judge unsure", {"color": TEAL, "bold": True}), ("45.9 (0.0)", {"color": TEAL, "bold": True}),
-     ("59.0 (0.1)", {"color": TEAL, "bold": True}), ("71.1 (0.5)", {"color": TEAL, "bold": True})],
-], size=10, row_h=0.26, fills={1: GREY_LT, 2: TEAL_LT})
-text(s1, x + 0.18, TOP + 4.97, w - 0.36, 0.57, [
+     ("78.7 (1.6)", {"bold": True})],
+    ["  + random 2%", "49.3 (0.5)", "64.5 (0.9)", "77.8 (1.4)"],
+    ["  + sure but alone", "35.2 (0.5)", "47.0 (0.9)", "57.6 (1.4)"],
+    [("  + judge unsure", {"color": TEAL, "bold": True}), ("44.1 (0.0)", {"color": TEAL, "bold": True}),
+     ("57.9 (0.1)", {"color": TEAL, "bold": True}), ("69.9 (0.5)", {"color": TEAL, "bold": True})],
+], size=10, row_h=0.24, fills={1: GREY_LT, 2: TEAL_LT})
+text(s1, x + 0.18, TOP + 4.74, w - 0.36, 0.8, [
+    [("H200, vLLM fp16, one query at a time: a hit takes 29 ms p50 (51 ms p95), 22 ms of it the judge; "
+      "a miss adds 8 ms p50 (76 ms p95) before RAG.",
+      {"color": INK, "space_after": 2})],
     "Cache size: share of the 149 questions. All rows evict by group-aware GDSF. A check runs RAG and saves the "
     "new answer if it differs. Sure but alone: score > 0.9 and 2 of the top 3 below 0.5. Unsure: score < 0.01."],
     size=9, color=MUTED)
@@ -267,7 +270,13 @@ s1.notes_slide.notes_text_frame.text = (
     "matches starship204's diagnostic.py on pipeline. Test B: judge branch, "
     "results/h200_149/judge_canon/summary/variants.md on h200_testing_1512 (vLLM fp16, cosine+slots blend vs "
     "judge only; same numbers as the L4 run). H200 latency: results/h200_149/report/tables/canon_h200_vs_l4.csv "
-    "(Qwen3-4B vLLM fp16 batch-1 p50 7.45 ms) and profile_timings.csv (hit path 7.9 ms = embed 7.7 + lookup 0.2).  Part 3: results/local/end_to_end/2026-12-12_170137 (bench and zipf rows); rule spot checks: results/local/end_to_end/2026-12-15_125535 (sure but alone) and 2026-12-15_125606 (unsure, score < 0.01). Ours = starship204's "
+    "(Qwen3-4B vLLM fp16 batch-1 p50 7.45 ms) and profile_timings.csv (hit path 7.9 ms = embed 7.7 + lookup 0.2).  Part 3: Rishabh's H200 run of sv-main h200/run_all.sh (code 87816dd), branch h200_testing_1512, "
+    "results/h200_part3/2026-12-16_004827_vllm-fp16: accuracy from replay_summary.md, latency from live_summary.md "
+    "(bench, ours, no check) and timing.csv. The HF bf16 run (2026-12-15_233245_hf-bf16) gives the same accuracy "
+    "and about twice the latency (hit 57 ms p50, judge 50 ms per candidate). H200 judge scores match the laptop "
+    "(Spearman 0.998, at most 0.3% of decisions flip at any threshold). Laptop numbers, for comparison: "
+    "results/local/end_to_end/2026-12-12_170137, 2026-12-15_125535 and 2026-12-15_125606; the unsure rule gave "
+    "45.9/59.0/71.1 there, 1 to 2 points above the H200, because a few scores sit near 0.01. Ours = starship204's "
     "setup: cosine >= 0.6 top 5, slot rules, Qwen3-4B judge-min, P(Yes) >= 1e-8. Slot rules are written for this "
     "corpus; without them the 4B judge gets 51.7% (5.7%) on the cold streams.")
 
@@ -305,9 +314,9 @@ rows = [
      "Cache policy ranking unchanged; the paraphrases still need a human review"],
     ["12", "Safety and scale", "Rishabh; H200", "Stale docs, access rules, 1M entries",
      "No stale or unauthorized answer served; lookup over 1M entries 0.7 to 1.1 ms"],
-    ["13", "Pending", "Rishabh; H200", "sv-main h200/ folder",
-     ("Part 3 on the H200 (empty start, limited space, spot checks) ready to run",
-      {"color": AMBER})],
+    ["13", "Rows 8 to 10 rerun on the H200", "Rishabh; H200", "sv-main h200/, vLLM fp16 and HF bf16",
+     "Same accuracy as the laptop (scores agree, rank corr. 0.998). vLLM: hit 29 ms p50, judge 23 ms per "
+     "candidate, miss adds 8 ms; HF about 2x slower"],
 ]
 fills = {i: (CARD if i % 2 == 0 else WHITE) for i in range(1, len(rows))}
 table(s2, 0.5, 1.3, [0.38, 2.3, 2.15, 2.45, 5.05], rows, size=10, row_h=0.34, fills=fills,
@@ -325,7 +334,7 @@ s2.notes_slide.notes_text_frame.text = (
     "4 h200_testing_1512 results/h200_149/report/REPORT.md section 6; 5 pipeline results.zip, H200 check in "
     "REPORT.md section 11; 6 results/h200_149/judge_canon/summary (top_settings.md); 7-11 warm-cache-ablation "
     "docs/warm_cache_and_capacity.md and results/local (laptop only); 12 REPORT.md sections 4 and 8a; "
-    "13 sv-main h200/README.md. The L4 runs (judge branch, results/gcp_l4_149) gave the same quality.")
+    "13 h200_testing_1512 results/h200_part3 (2026-12-16_004827_vllm-fp16 and 2026-12-15_233245_hf-bf16). The L4 runs (judge branch, results/gcp_l4_149) gave the same quality.")
 
 prs.save(OUT)
 print("saved", OUT)
