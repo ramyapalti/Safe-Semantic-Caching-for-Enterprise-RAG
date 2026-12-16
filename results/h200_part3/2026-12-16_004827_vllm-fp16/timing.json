@@ -1,0 +1,85 @@
+{
+  "gpu_before": {
+    "time": "2026-12-16T00:49:56",
+    "gpu": "NVIDIA H200, 580.173.02, 2961, 143771, 1",
+    "processes": "777282, python, 2952",
+    "name": "NVIDIA H200",
+    "driver": "580.173.02",
+    "mem_used_mb": 2961.0,
+    "mem_total_mb": 143771.0,
+    "util_pct": 1.0
+  },
+  "samples": 300,
+  "embed_dense_batch1": {
+    "n": 300,
+    "mean_ms": 6.364,
+    "p50_ms": 6.201,
+    "p95_ms": 6.749,
+    "p99_ms": 10.427
+  },
+  "search_top5_460": {
+    "n": 300,
+    "mean_ms": 0.06,
+    "p50_ms": 0.059,
+    "p95_ms": 0.062,
+    "p99_ms": 0.067
+  },
+  "search_top5_10000": {
+    "n": 300,
+    "mean_ms": 0.091,
+    "p50_ms": 0.092,
+    "p95_ms": 0.1,
+    "p99_ms": 0.103
+  },
+  "search_top5_100000": {
+    "n": 300,
+    "mean_ms": 0.203,
+    "p50_ms": 0.202,
+    "p95_ms": 0.209,
+    "p99_ms": 0.212
+  },
+  "judge_q_one_pass": {
+    "n": 300,
+    "mean_ms": 7.996,
+    "p50_ms": 7.859,
+    "p95_ms": 8.859,
+    "p99_ms": 11.639
+  },
+  "judge_q_both_orders_batch2": {
+    "n": 300,
+    "mean_ms": 14.969,
+    "p50_ms": 14.768,
+    "p95_ms": 16.485,
+    "p99_ms": 17.863
+  },
+  "judge_a_one_pass": {
+    "n": 300,
+    "mean_ms": 8.142,
+    "p50_ms": 7.995,
+    "p95_ms": 9.089,
+    "p99_ms": 13.877
+  },
+  "judge_min_per_candidate": {
+    "n": 300,
+    "mean_ms": 23.111,
+    "p50_ms": 22.762,
+    "p95_ms": 25.346,
+    "p99_ms": 33.497
+  },
+  "ms_per_candidate": {
+    "q": 14.768,
+    "a": 7.995,
+    "min": 22.762
+  },
+  "gpu_after": {
+    "time": "2026-12-16T00:50:32",
+    "gpu": "NVIDIA H200, 580.173.02, 15361, 143771, 54",
+    "processes": "777282, python, 744\n777659, VLLM::EngineCore, 14602",
+    "name": "NVIDIA H200",
+    "driver": "580.173.02",
+    "mem_used_mb": 15361.0,
+    "mem_total_mb": 143771.0,
+    "util_pct": 54.0
+  },
+  "torch_max_allocated_mb": 3172.540928
+}

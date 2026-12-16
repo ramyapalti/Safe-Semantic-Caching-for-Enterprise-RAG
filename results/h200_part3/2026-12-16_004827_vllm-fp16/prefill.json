@@ -1,0 +1,15 @@
+{
+  "prompts": 12969,
+  "per_second": 469.6208357775832,
+  "batch_size": 32,
+  "gpu": {
+    "time": "2026-12-16T00:49:53",
+    "gpu": "NVIDIA H200, 580.173.02, 19535, 143771, 100",
+    "processes": "777282, python, 2952\n777410, VLLM::EngineCore, 16568",
+    "name": "NVIDIA H200",
+    "driver": "580.173.02",
+    "mem_used_mb": 19535.0,
+    "mem_total_mb": 143771.0,
+    "util_pct": 100.0
+  }
+}
