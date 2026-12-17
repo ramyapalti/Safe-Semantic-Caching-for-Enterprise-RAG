@@ -44,6 +44,7 @@ PIPE="${PIPE:-$HOME/safecache-pipeline}"
 PY="${PY:-$MAIN/.venv/bin/python}"
 VPY="${VPY:-$MAIN/.venv-vllm/bin/python}"
 BASE_CFG="${BASE_CFG:-h200_shared_149.yaml}"   # what the per-run config extends (tests point this elsewhere)
+export PYTHONPATH="$MAIN/src:$MAIN${PYTHONPATH:+:$PYTHONPATH}"   # safecache lives in src/
 export HF_HOME="${HF_HOME:-$MAIN/.hf}" VLLM_CACHE_ROOT="${VLLM_CACHE_ROOT:-$MAIN/.cache/vllm}"
 export VLLM_WORKER_MULTIPROC_METHOD=spawn TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1
 

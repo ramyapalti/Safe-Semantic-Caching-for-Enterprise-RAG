@@ -34,7 +34,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]   # repo root (scripts/) and src/ (safecache)
 os.chdir(ROOT)
 os.environ.setdefault("HF_HOME", str(ROOT / ".hf"))
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
