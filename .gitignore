@@ -1,14 +1,35 @@
+# environments and caches
 .venv/
+.venv-vllm/
 .hf/
 .uv-cache/
+.cache/
 __pycache__/
 *.pyc
 .pytest_cache/
+*.egg-info/
+.DS_Store
 *.db
+
+# models are downloaded by the setup scripts (see README)
 models/
-data/
-logs/
-results/
-.venv-vllm/
-*.md
+
+# data: only data/processed/ (the benchmark) is in git; the raw corpus is external
+data/*
+!data/processed/
+
+# per-run configs written by jobs/run_all.sh
 configs/_run_*.yaml
+
+# logs: only the final H200 run logs are kept (already tracked)
+logs/*
+!logs/h200_149/
+
+# results are committed, except heavy or duplicate artefacts
+results/**/*.tar.gz
+results/**/profile/traces/*int8*
+results/local*/
+results/**/.DS_Store
+
+# course material, not part of the repo
+docs/submission/
