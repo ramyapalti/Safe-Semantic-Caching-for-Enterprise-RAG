@@ -4,21 +4,26 @@ from pathlib import Path
 import numpy as np
 from safecache.config import load_config
 from scripts.eval_canon_variants import FOLDS
-from scripts.eval_judge_canon import build_scorers, candidates
+from scripts import scorer_registry as R
+from scripts.eval_judge_canon import candidates
 from scripts.eval_scorers import load_setup, pick_device
 
 CACHE_RE = re.compile(r"cache_(.+?)_((?:hf|vllm)-[a-z0-9]+-[a-z0-9]+)_([0-9a-f]{10})\.json")
 
 
 class Setup:
-    def __init__(self, config, scorer="cosine+slots"):
-        st = load_setup(pick_device("cpu"), load_config(config))
+    """Canonical-cache setup for ONE scorer family (scripts/scorer_registry.py) and top-k dense candidates.
+    k <= 5 reuses judge caches written with k = 5 (top-3 is the first 3 of the cosine-sorted top-5).
+    Pass st= (from load_setup) to share one encoding across several Setups."""
+    def __init__(self, config, scorer="cosine+slots", top_k=5, st=None):
+        st = st or load_setup(pick_device("cpu"), load_config(config))
+        self.scorer, self.top_k = scorer, top_k
         self.own, self.texts, fam_of, D = st["owner"], st["texts"], st["fam_of"], st["F"]["dense"]
         fam = np.array([fam_of[x] for x in self.own]); first = {}
         for i, x in enumerate(self.own): first.setdefault(x, i)
         canon = sorted(first.values()); cs = set(canon)
-        self.q, self.top = candidates(D, canon, [i for i in range(len(self.own)) if i not in cs])
-        self.S = build_scorers(st)[scorer]
+        self.q, self.top = candidates(D, canon, [i for i in range(len(self.own)) if i not in cs], top_k)
+        self.S = R.build(st, [scorer], verbose=False)[scorer]
         self.Sc = self.S[self.q[:, None], self.top]; self.fin = np.isfinite(self.Sc)
         self.right = self.own[self.top] == self.own[self.q][:, None]
         roots = np.unique(fam[self.q]); np.random.default_rng(0).shuffle(roots)

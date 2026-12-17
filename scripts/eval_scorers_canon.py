@@ -2,12 +2,16 @@
 
 Protocol: the cache holds the canonical question of EVERY question (149 on the big set). Each paraphrase is a query and must
 hit its own canonical question. The look-alike questions are in the cache too, so they are the wrong answers to avoid.
-Ceiling 100% in principle; the real limit is whether the right canonical is among the dense top-5 candidates (reported as recall@5).
-Candidates = dense top-5 canonicals; the scorer picks the best of them; serve if score >= threshold. Rates are shares of ALL queries.
-Held-out = threshold chosen on other look-alike families (5 folds), in-sample = chosen on the same queries (optimistic).
+Ceiling 100% in principle; the real limit is whether the right canonical is among the dense top-k candidates (reported as recall@k).
+Candidates = dense top-k canonicals (k = --top-k, default 5); the scorer picks the best of them; serve if score >= threshold.
+Rates are shares of ALL queries. Held-out = threshold chosen on other look-alike families (5 folds), in-sample = chosen on the
+same queries (optimistic).
 
-  python -m scripts.eval_scorers_canon --config configs/local_149.yaml --device cpu
-Output: <results parent>/scorers_canon/summary.json  (then: python -m scripts.plot_scorers --dir <that folder>)
+  python -m scripts.eval_scorers_canon --config configs/local_149.yaml --device cpu                    # all 14 scorer families
+  python -m scripts.eval_scorers_canon --scorers cosine --top-k 3 --out results/h200_149/warm/w0_cosine_top3   # warm baseline
+  python -m scripts.eval_scorers_canon --select-top 2 --out results/h200_149/warm/w1_families          # + top_scorers.json
+Scorer names and selectors: scripts/scorer_registry.py.
+Output: <out>/summary.json (default <results parent>/scorers_canon), then: python -m scripts.plot_scorers --dir <out>
 """
 import argparse
 import json
@@ -18,17 +22,17 @@ import numpy as np
 
 from safecache.config import load_config
 from safecache.verify import CrossEncoderScorer
-from scripts.eval_scorer_compare import slot_ok_matrix
-from scripts.eval_scorers import LR_FEATURES, LR_NO_COLBERT, LR_NO_M3, LR_NO_SLOTS, learned_scores, load_setup, pick_device
+from scripts import scorer_registry as R
+from scripts.eval_scorers import load_setup, pick_device
 
 TOP_K, FOLDS, CAPS = 5, 5, (0.01, 0.02, 0.05)
 
 
-def canon_eval(S, D, own, fam, canon, queries):
-    """S, D: n x n over all phrasings. Cache = `canon` indices, queries = `queries` indices."""
+def canon_eval(S, D, own, fam, canon, queries, k=TOP_K):
+    """S, D: n x n over all phrasings. Cache = `canon` indices, queries = `queries` indices, k candidates per query."""
     q = np.asarray(queries)
     C = np.asarray(canon)
-    top = C[np.argsort(-D[np.ix_(q, C)], 1, kind="stable")[:, :TOP_K]]       # nq x k, phrasing indices
+    top = C[np.argsort(-D[np.ix_(q, C)], 1, kind="stable")[:, :k]]           # nq x k, phrasing indices
     sc = S[q[:, None], top]
     b = sc.argmax(1)
     best = sc[np.arange(len(q)), b]
@@ -48,7 +52,7 @@ def canon_eval(S, D, own, fam, canon, queries):
               if ((best >= t) & ~right & mask).sum() / mask.sum() <= cap]
         return max(ok)[1]
 
-    res = {"queries": n, "recall_at_5": recall, "curve": curve, "in_sample": {}, "held_out": {}}
+    res = {"queries": n, "top_k": k, f"recall_at_{k}": recall, "recall": recall, "curve": curve, "in_sample": {}, "held_out": {}}
     for cap in CAPS:
         t = pick(np.ones(n, bool), cap)
         res["in_sample"][str(cap)] = {"correct": float(((best >= t) & right).mean()), "wrong": float(((best >= t) & ~right).mean())}
@@ -62,11 +66,11 @@ def canon_eval(S, D, own, fam, canon, queries):
     return res
 
 
-def ce_matrix(texts, D, canon, queries, device, name):
-    """Cross-encoder score only for the pairs it would be asked about (dense top-5 canonicals of each query)."""
+def ce_matrix(texts, D, canon, queries, device, name, k=TOP_K):
+    """Cross-encoder score only for the pairs it would be asked about (dense top-k canonicals of each query)."""
     ce = CrossEncoderScorer(name, device=device)
     q, C = np.asarray(queries), np.asarray(canon)
-    top = C[np.argsort(-D[np.ix_(q, C)], 1, kind="stable")[:, :TOP_K]]
+    top = C[np.argsort(-D[np.ix_(q, C)], 1, kind="stable")[:, :k]]
     pairs = [(texts[i], texts[j]) for i, row in zip(q, top) for j in row]
     s = ce.scores(pairs)
     S = np.full(D.shape, -np.inf, dtype=np.float32)
@@ -82,7 +86,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/local_149.yaml")
     ap.add_argument("--device", default="cpu")
-    ap.add_argument("--ce", default="cross-encoder/quora-distilroberta-base", help="cross-encoder to include, or 'none'")
+    ap.add_argument("--ce", default=R.DEFAULT_CE, help="cross-encoder model for the cross-encoder scorers, or 'none'")
+    ap.add_argument("--scorers", default="all", help="scorer names, comma separated, or all | shortlist | @file.json "
+                                                     "(see scripts/scorer_registry.py)")
+    ap.add_argument("--top-k", type=int, default=TOP_K, help="dense candidates per query (default 5)")
+    ap.add_argument("--select-top", type=int, default=0, help="also write top_scorers.json with the N best scorers")
+    ap.add_argument("--select-cap", type=float, default=0.02, help="rank scorers by held-out correct hits at this wrong-hit cap")
     ap.add_argument("--out")
     a = ap.parse_args()
     cfg = load_config(a.config)
@@ -90,43 +99,15 @@ def main():
     own, texts, fam_of, F = st["owner"], st["texts"], st["fam_of"], st["F"]
     fam = np.array([fam_of[q] for q in own])
     D = F["dense"]
-    first = {}
-    for i, q in enumerate(own):
-        first.setdefault(q, i)                       # canonical = the row's main question (first phrasing)
-    canon = sorted(first.values())
-    cset = set(canon)
-    queries = [i for i in range(len(own)) if i not in cset]
-    print(f"cache = {len(canon)} canonical questions, queries = {len(queries)} paraphrases")
-    ok = slot_ok_matrix(texts)
-    neg = np.float32(-np.inf)
-
-    def slot(S):
-        return np.where(ok, S, neg)
-
-    base = {"cosine": D, "centred cosine": F["centred"], "ColBERT": F["colbert"], "sparse (wJaccard)": F["sparse_wjacc"]}
-    S = dict(base)
-    S["cosine+slots"] = slot(D)
-    S["ColBERT+slots"] = slot(F["colbert"])
-    learned = {}
-    for name, feats in (("learned LR", LR_NO_COLBERT), ("learned +ColBERT", LR_FEATURES),
-                        ("learned no-slot-feat", LR_NO_SLOTS), ("learned dense-only feats", LR_NO_M3)):
-        t0 = time.perf_counter()
-        learned[name], coef = learned_scores(F, own, fam_of, feats)
-        S[name] = learned[name]
-        print(f"{name}: trained in {time.perf_counter() - t0:.0f}s")
-    S["learned LR+slots"] = slot(learned["learned LR"])
-    S["learned +ColBERT+slots"] = slot(learned["learned +ColBERT"])
-    if a.ce != "none":
-        try:
-            t0 = time.perf_counter()
-            ce = ce_matrix(texts, D, canon, queries, a.device, a.ce)
-            S["cross-encoder"], S["cross-encoder+slots"] = ce, slot(ce)
-            print(f"cross-encoder {a.ce}: {time.perf_counter() - t0:.0f}s")
-        except Exception as e:                       # offline or model missing: skip it, keep the rest
-            print("!! cross-encoder skipped:", repr(e)[:200])
-    out = {"config": a.config, "cache": len(canon), "queries": len(queries), "scorers": {}}
+    canon, queries = R.split_canonical(own)          # canonical = the row's main question (first phrasing)
+    print(f"cache = {len(canon)} canonical questions, queries = {len(queries)} paraphrases, top-{a.top_k} candidates")
+    names = R.resolve(a.scorers)
+    if a.ce == "none":
+        names = [n for n in names if not R.canonical(n).startswith("cross-encoder")]
+    S = R.build(st, names, ce_model=a.ce, device=a.device, canon=canon, queries=queries, k=a.top_k)
+    out = {"config": a.config, "cache": len(canon), "queries": len(queries), "top_k": a.top_k, "scorers": {}}
     for name, M in S.items():
-        out["scorers"][name] = canon_eval(M, D, own, fam, canon, queries)
+        out["scorers"][name] = canon_eval(M, D, own, fam, canon, queries, k=a.top_k)
     # cosine of each query to its own canonical, to look-alike canonicals, and to the hardest other canonical
     qi, Ci = np.asarray(queries), np.asarray(canon)
     own_c, la_c, oth_c = [], [], []
@@ -141,7 +122,17 @@ def main():
     root = Path(a.out) if a.out else Path(cfg["paths"]["results"]).parent / "scorers_canon"
     root.mkdir(parents=True, exist_ok=True)
     (root / "summary.json").write_text(json.dumps(out), encoding="utf-8")
-    print(f"recall@5 of the dense top-5 (candidate ceiling): {next(iter(out['scorers'].values()))['recall_at_5']:.3f}")
+    print(f"recall@{a.top_k} of the dense top-{a.top_k} (candidate ceiling): {next(iter(out['scorers'].values()))['recall']:.3f}")
+    if a.select_top:
+        if a.select_cap not in CAPS:
+            raise SystemExit(f"--select-cap must be one of {CAPS}")
+        rank = sorted(out["scorers"], key=lambda n: -out["scorers"][n]["held_out"][str(a.select_cap)]["correct"])
+        top = rank[:a.select_top]
+        (root / "top_scorers.json").write_text(json.dumps(
+            {"top": top, "ranked_by": f"held-out correct at {100 * a.select_cap:g}% wrong", "top_k": a.top_k,
+             "correct": {n: out["scorers"][n]["held_out"][str(a.select_cap)]["correct"] for n in rank}}, indent=1),
+            encoding="utf-8")
+        print(f"top {a.select_top} scorers at {100 * a.select_cap:g}% wrong (held-out):", top, "->", root / "top_scorers.json")
     print(f"{'scorer':28s} " + " ".join(f"cap{int(c*100)}% held-out (in-sample)" for c in CAPS))
     for name, r in out["scorers"].items():
         print(f"{name:28s} " + "  ".join(f"{100*r['held_out'][str(c)]['correct']:5.1f}/{100*r['held_out'][str(c)]['wrong']:.1f} ({100*r['in_sample'][str(c)]['correct']:5.1f})" for c in CAPS))

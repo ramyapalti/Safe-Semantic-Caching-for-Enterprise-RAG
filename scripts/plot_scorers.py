@@ -25,7 +25,9 @@ def main():
     out = d / "plots"
     out.mkdir(exist_ok=True)
     names = sorted(S, key=lambda n: -S[n]["held_out"]["0.05"]["correct"])
-    recall = next(iter(S.values()))["recall_at_5"]
+    first = next(iter(S.values()))
+    k = first.get("top_k", j.get("top_k", 5))
+    recall = first.get("recall", first.get("recall_at_5"))     # older summaries only have recall_at_5
 
     fig, ax = plt.subplots(figsize=(13, 5.5))
     w = 0.26
@@ -36,7 +38,7 @@ def main():
         ax.scatter(x, [100 * S[n]["in_sample"][c]["correct"] for n in names], marker="_", s=120, color="black", zorder=3,
                    label="in-sample (optimistic)" if k == 0 else None)
     ax.axhline(100 * recall, color="gray", ls="--", lw=1)
-    ax.text(len(names) - 0.5, 100 * recall + 1, f"top-5 candidates contain the right question: {100*recall:.0f}%", ha="right", fontsize=8, color="gray")
+    ax.text(len(names) - 0.5, 100 * recall + 1, f"top-{k} candidates contain the right question: {100*recall:.0f}%", ha="right", fontsize=8, color="gray")
     ax.set_xticks(np.arange(len(names)), names, rotation=35, ha="right", fontsize=8)
     ax.set_ylabel("correct hits, % of all queries")
     ax.set_title(f"Scorers before the judge: cache = {j['cache']} canonical questions, {j['queries']} paraphrase queries (held-out thresholds)")

@@ -1,9 +1,10 @@
 """Judge on top of the shortlisted scorers, canonical-cache protocol (cache = the canonical question of every question,
 queries = the paraphrases; see scripts/eval_scorers_canon.py).
 
-Scorers (the shortlist): "cosine+slots", "learned dense-only" (dense, centred, conflict_time, conflict_ent, len_ratio),
-"learned LR+slots" (our 8-feature logistic regression, then the slot rule).
-Policy per query: top-5 dense canonicals, ordered by scorer score s (slot-rejected = -inf, never judged):
+Scorers (default: the shortlist): "cosine+slots", "learned dense-only" (dense, centred, conflict_time, conflict_ent, len_ratio),
+"learned LR+slots" (our 8-feature logistic regression, then the slot rule). --scorers takes any family from
+scripts/scorer_registry.py (for example "cosine" for cosine top-k + judge, or @top_scorers.json from eval_scorers_canon).
+Policy per query: top-k dense canonicals (--top-k, default 5), ordered by scorer score s (slot-rejected = -inf, never judged):
   s_best >= hi          serve the best candidate (scorer is sure)
   lo <= s_best < hi     ask the judge about the best K candidates with s >= lo; serve the one with the highest P(Yes) if >= tau
   s_best < lo           miss
@@ -11,6 +12,9 @@ Policy per query: top-5 dense canonicals, ordered by scorer score s (slot-reject
 (lo, hi, tau, K) are picked on 4/5 of the look-alike families and applied to the other 1/5 ("held-out", honest); "in-sample" = picked
 on the same queries. Rates are shares of ALL queries. judge_calls = judge forward passes per query.
   python -m scripts.eval_judge_canon --config configs/local_149.yaml --device auto --model Qwen/Qwen2.5-1.5B-Instruct
+  python -m scripts.eval_judge_canon ... --scorers "cosine,cosine+slots" --top-k 3
+The judged pairs are cached in --out (cache_*.json), keyed by text: a top-3 run reuses the scores of a top-5 run.
+To replay saved judge scores on CPU without a GPU, use scripts/canon_heldout.py (it takes --scorers and --top-k too).
 """
 import argparse
 import json
@@ -22,26 +26,20 @@ from sklearn.metrics import roc_auc_score
 
 from safecache.config import load_config
 from scripts.eval_judge import add_judge_args, build_judge, judge_scores, measure_latency
-from scripts.eval_scorer_compare import slot_ok_matrix
-from scripts.eval_scorers import LR_NO_COLBERT, LR_NO_M3, learned_scores, load_setup, pick_device
+from scripts import scorer_registry as R
+from scripts.eval_scorers import load_setup, pick_device
 
 TOP_K, FOLDS, CAPS, KS, TAUS = 5, 5, (0.01, 0.02, 0.05), (1, 3), (0.1, 0.2, 0.3, 0.5, 0.7, 0.9)
-SCORERS = ["cosine+slots", "learned dense-only", "learned LR+slots"]
+SCORERS = list(R.SHORTLIST)          # default; any name from scripts/scorer_registry.py works
 
 
-def build_scorers(st):
-    own, texts, fam_of, F = st["owner"], st["texts"], st["fam_of"], st["F"]
-    ok = slot_ok_matrix(texts)
-    neg = np.float32(-np.inf)
-    dense_only, _ = learned_scores(F, own, fam_of, LR_NO_M3)
-    lr, _ = learned_scores(F, own, fam_of, LR_NO_COLBERT)
-    return {"cosine+slots": np.where(ok, F["dense"], neg), "learned dense-only": dense_only,
-            "learned LR+slots": np.where(ok, lr, neg)}
+def build_scorers(st, names=None):
+    """Score matrices for `names` (default: the shortlist). Kept for the scripts that import it."""
+    return R.build(st, names or SCORERS)
 
 
-def candidates(D, canon, queries):
-    q, C = np.asarray(queries), np.asarray(canon)
-    return q, C[np.argsort(-D[np.ix_(q, C)], 1, kind="stable")[:, :TOP_K]]
+def candidates(D, canon, queries, k=TOP_K):
+    return R.candidates(D, canon, queries, k)
 
 
 def policies(S, J, own, q, top, Ks=KS, taus=TAUS):
@@ -114,6 +112,9 @@ def evaluate(S, J, own, fam, q, top, caps=CAPS):
 def main():
     ap = argparse.ArgumentParser()
     add_judge_args(ap)
+    ap.add_argument("--scorers", default="shortlist", help="scorer families to put in front of the judge: names, comma "
+                                                           "separated, or all | shortlist | @file.json")
+    ap.add_argument("--top-k", type=int, default=TOP_K, help="dense candidates per query (default 5)")
     a = ap.parse_args()
     out_dir = Path(a.out)
     device = pick_device(a.device)
@@ -121,13 +122,10 @@ def main():
     st = load_setup(device, cfg)
     own, texts, fam_of = st["owner"], st["texts"], st["fam_of"]
     fam = np.array([fam_of[x] for x in own])
-    first = {}
-    for i, x in enumerate(own):
-        first.setdefault(x, i)
-    canon = sorted(first.values())
-    queries = [i for i in range(len(own)) if i not in set(canon)]
-    scorers = build_scorers(st)
-    q, top = candidates(st["F"]["dense"], canon, queries)
+    canon, queries = R.split_canonical(own)
+    names = R.resolve(a.scorers, default="shortlist")
+    scorers = R.build(st, names, device=a.device, canon=canon, queries=queries, k=a.top_k)
+    q, top = candidates(st["F"]["dense"], canon, queries, a.top_k)
     need = sorted({(int(i), int(j)) for i, row in zip(q, top) for j in row})
     import torch
     if device == "mps":
@@ -149,7 +147,7 @@ def main():
                "auc_cosine_vs_lookalike": float(roc_auc_score(y[keep], st["F"]["dense"][ii, jj][keep]))}
     print("judge quality:", json.dumps({k: round(v, 3) if isinstance(v, float) else v for k, v in quality.items()}))
     res = {}
-    for name in SCORERS:
+    for name in scorers:
         res[name] = evaluate(scorers[name], J, own, fam, q, top)
         for kind in ("scorer_alone", "scorer_plus_judge"):
             h = res[name][kind]["held_out"]
@@ -159,7 +157,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     f = out_dir / f"{datetime.now():%Y-%m-%d_%H%M%S}_{a.model.replace('/', '_')}_{judge.tag}_canon.json"
     f.write_text(json.dumps({"judge": judge.info(), "device": device, "runtime": runtime_info(device), "config": a.config,
-                             "cache": len(canon), "queries": len(queries), "latency": latency, "quality": quality,
+                             "cache": len(canon), "queries": len(queries), "top_k": a.top_k, "latency": latency, "quality": quality,
                              "scoring_speed": speed, "scorers": res}, indent=1), encoding="utf-8")
     print("wrote", f)
 
