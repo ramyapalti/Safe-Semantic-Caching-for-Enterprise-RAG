@@ -17,7 +17,9 @@ deactivate
 echo ">> 2/3 vLLM env (.venv-vllm)"
 [ -d .venv-vllm ] || uv venv --python "${PYTHON_VERSION:-3.12}" .venv-vllm
 source .venv-vllm/bin/activate
-uv pip install vllm
+# uv pip install vllm
+# VLLM_VERSION=0.34.0 pins the version the L4 runs used; unset installs the newest
+uv pip install "vllm${VLLM_VERSION:+==$VLLM_VERSION}"
 uv pip install scikit-learn scipy pandas tabulate pyyaml numpy huggingface_hub
 python - <<'PY'
 import torch, vllm

@@ -1,0 +1,16 @@
+{
+ "a": "hf-none-fp16",
+ "b": "vllm-none-fp16",
+ "max_abs_diff": 0.007800415331129962,
+ "mean_abs_diff": 0.0008547636922713995,
+ "flips@0.5": 0.0,
+ "spearman": 0.9998976205118083,
+ "missing_logprobs_b": 0,
+ "PASS": true
+}
+n               hf-none-fp16: 200    vllm-none-fp16: 200
+load_s          hf-none-fp16: 2.3570492872968316    vllm-none-fp16: 22.01569235464558
+pairs_per_s     hf-none-fp16: 315.1586022059957    vllm-none-fp16: 900.2672426453355
+batch1_p50_ms   hf-none-fp16: 15.847835456952453    vllm-none-fp16: 6.465883459895849
+batch1_p95_ms   hf-none-fp16: 46.965198265388594    vllm-none-fp16: 7.290307781659065
+gpu_used_mb     hf-none-fp16: 7785.0    vllm-none-fp16: 16539.0

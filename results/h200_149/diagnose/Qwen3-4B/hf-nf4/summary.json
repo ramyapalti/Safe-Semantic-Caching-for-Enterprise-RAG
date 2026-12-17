@@ -1,0 +1,213 @@
+{
+  "queries": 460,
+  "k": 5,
+  "cap": 0.05,
+  "upper_bound": 0.987,
+  "cosine": {
+    "correct": 0.0696,
+    "wrong": 0.0478,
+    "threshold": 0.955
+  },
+  "cosine+slots": {
+    "correct": 0.4043,
+    "wrong": 0.0457,
+    "threshold": 0.87
+  },
+  "gap_at_threshold": {
+    "paraphrase scored below threshold": 0.5154,
+    "hit": 0.4097,
+    "wrong answer served first": 0.0463,
+    "paraphrase not in top-k": 0.022,
+    "slot rule rejected paraphrase": 0.0066
+  },
+  "oracle": [
+    {
+      "threshold": 0.5,
+      "cosine+oracle": 0.9609,
+      "cosine+slots+oracle": 0.9391,
+      "slot_passing_candidates_per_query": 3.0739
+    },
+    {
+      "threshold": 0.6,
+      "cosine+oracle": 0.9478,
+      "cosine+slots+oracle": 0.9261,
+      "slot_passing_candidates_per_query": 2.9978
+    },
+    {
+      "threshold": 0.7,
+      "cosine+oracle": 0.9217,
+      "cosine+slots+oracle": 0.9022,
+      "slot_passing_candidates_per_query": 2.6761
+    },
+    {
+      "threshold": 0.8,
+      "cosine+oracle": 0.7435,
+      "cosine+slots+oracle": 0.7261,
+      "slot_passing_candidates_per_query": 1.6935
+    },
+    {
+      "threshold": 0.87,
+      "cosine+oracle": 0.4326,
+      "cosine+slots+oracle": 0.4239,
+      "slot_passing_candidates_per_query": 0.863
+    }
+  ],
+  "missed": {
+    "n": 234,
+    "sib_cos_bins": {
+      "(-1.0, 0.5]": 0,
+      "(0.5, 0.6]": 6,
+      "(0.6, 0.7]": 12,
+      "(0.7, 0.8]": 80,
+      "(0.8, 0.9]": 136,
+      "(0.9, 1.0]": 0
+    },
+    "share_first_slot_pass_is_sib": 0.8248
+  },
+  "judge_setup": {
+    "backend": "hf",
+    "model": "Qwen/Qwen3-4B",
+    "dtype": "fp16",
+    "quant": "nf4",
+    "tag": "hf-nf4-fp16",
+    "prompt_id": "34cc415d76",
+    "weights_mb": 2594.962944
+  },
+  "pairs": {
+    "n": 1379,
+    "must_accept": 865,
+    "must_accept_missed": 438,
+    "must_reject": 514,
+    "must_reject_lookalike": 333
+  },
+  "verifiers": {
+    "cos": {
+      "auroc_all": 0.6905,
+      "auroc_missed_vs_lookalike": 0.3916,
+      "correct_at_cap": 0.4174,
+      "wrong": 0.05,
+      "cos_threshold": 0.6,
+      "verifier_threshold": 0.8674865682919821,
+      "cv_correct": 0.413,
+      "cv_wrong": 0.05,
+      "cv_thresholds": [
+        [
+          0.6,
+          0.8746449947357178
+        ],
+        [
+          0.85,
+          0.6014264822006226
+        ],
+        [
+          0.6,
+          0.8746449947357178
+        ],
+        [
+          0.6,
+          0.8674865682919821
+        ],
+        [
+          0.85,
+          0.6014264822006226
+        ]
+      ]
+    },
+    "judge": {
+      "auroc_all": 0.9396,
+      "auroc_missed_vs_lookalike": 0.8809,
+      "correct_at_cap": 0.8522,
+      "wrong": 0.05,
+      "cos_threshold": 0.6,
+      "verifier_threshold": 1.3033003801177223e-08,
+      "cv_correct": 0.8435,
+      "cv_wrong": 0.0543,
+      "cv_thresholds": [
+        [
+          0.61,
+          4.584888225328536e-08
+        ],
+        [
+          0.6,
+          1.4467022675564678e-07
+        ],
+        [
+          0.6,
+          2.8895362399102503e-10
+        ],
+        [
+          0.6,
+          1.3033003801177223e-08
+        ],
+        [
+          0.6,
+          1.4467022675564678e-07
+        ]
+      ]
+    },
+    "judge_a": {
+      "auroc_all": 0.9299,
+      "auroc_missed_vs_lookalike": 0.9018,
+      "correct_at_cap": 0.8109,
+      "wrong": 0.05,
+      "cos_threshold": 0.68,
+      "verifier_threshold": 0.08756384998559952,
+      "cv_correct": 0.8043,
+      "cv_wrong": 0.0565,
+      "cv_thresholds": [
+        [
+          0.7,
+          0.7606506943702698
+        ],
+        [
+          0.61,
+          0.08756384998559952
+        ],
+        [
+          0.6,
+          0.0002073403564281763
+        ],
+        [
+          0.61,
+          0.7606506943702698
+        ],
+        [
+          0.68,
+          0.7606506943702698
+        ]
+      ]
+    },
+    "judge_min": {
+      "auroc_all": 0.9497,
+      "auroc_missed_vs_lookalike": 0.9033,
+      "correct_at_cap": 0.8609,
+      "wrong": 0.05,
+      "cos_threshold": 0.6,
+      "verifier_threshold": 5.5617174199440456e-09,
+      "cv_correct": 0.8391,
+      "cv_wrong": 0.0543,
+      "cv_thresholds": [
+        [
+          0.6,
+          2.0466242527106238e-08
+        ],
+        [
+          0.6,
+          2.0466242527106238e-08
+        ],
+        [
+          0.6,
+          5.274612611555951e-11
+        ],
+        [
+          0.6,
+          5.5617174199440456e-09
+        ],
+        [
+          0.6,
+          6.752943164656255e-08
+        ]
+      ]
+    }
+  }
+}

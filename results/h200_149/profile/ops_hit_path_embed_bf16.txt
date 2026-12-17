@@ -1,0 +1,36 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                  embed         0.00%       0.000us         0.00%       0.000us       0.000us     185.555ms       787.96%     185.555ms       9.278ms            20  
+                                                  query         0.55%       1.273ms       100.00%     232.594ms      11.630ms       0.000us         0.00%      23.549ms       1.177ms            20  
+                                                  embed        42.21%      98.192ms        96.45%     224.342ms      11.217ms       0.000us         0.00%      23.226ms       1.161ms            20  
+                                           aten::linear         3.18%       7.407ms        25.16%      58.519ms      20.179us       0.000us         0.00%      14.969ms       5.162us          2900  
+                                            aten::addmm        13.43%      31.228ms        19.00%      44.204ms      15.243us      14.969ms        63.56%      14.969ms       5.162us          2900  
+            nvjet_sm90_tst_64x8_64x16_2x4_h_bz_bias_TNT         0.00%       0.000us         0.00%       0.000us       0.000us       6.778ms        28.78%       6.778ms       4.413us          1536  
+                                                 lookup         0.00%       0.000us         0.00%       0.000us       0.000us       3.616ms        15.36%       3.616ms     180.807us            20  
+                                       aten::layer_norm         0.54%       1.247ms         7.56%      17.577ms      17.935us       0.000us         0.00%       3.145ms       3.209us           980  
+                                aten::native_layer_norm         2.55%       5.933ms         7.02%      16.329ms      16.663us       3.145ms        13.36%       3.145ms       3.209us           980  
+void at::native::(anonymous namespace)::vectorized_l...         0.00%       0.000us         0.00%       0.000us       0.000us       3.145ms        13.36%       3.145ms       3.209us           980  
+                     aten::scaled_dot_product_attention         1.05%       2.433ms         8.34%      19.407ms      40.432us       0.000us         0.00%       2.398ms       4.996us           480  
+              aten::_scaled_dot_product_cudnn_attention         0.37%     862.984us         7.30%      16.974ms      35.363us       0.000us         0.00%       2.398ms       4.996us           480  
+                         aten::_cudnn_attention_forward         3.75%       8.716ms         6.93%      16.111ms      33.565us       2.398ms        10.18%       2.398ms       4.996us           480  
+    nvjet_sm90_tst_64x16_64x16_4x2_h_bz_splitK_bias_TNT         0.00%       0.000us         0.00%       0.000us       0.000us       2.126ms         9.03%       2.126ms       5.537us           384  
+cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wg...         0.00%       0.000us         0.00%       0.000us       0.000us       2.026ms         8.60%       2.026ms       4.220us           480  
+           nvjet_sm90_tst_64x16_64x16_1x2_h_bz_bias_TNT         0.00%       0.000us         0.00%       0.000us       0.000us       2.012ms         8.55%       2.012ms       5.590us           360  
+            nvjet_sm90_tst_64x8_64x16_4x2_h_bz_bias_TNT         0.00%       0.000us         0.00%       0.000us       0.000us       1.714ms         7.28%       1.714ms       4.464us           384  
+                                              aten::add         2.33%       5.415ms         4.04%       9.396ms       9.034us       1.096ms         4.66%       1.096ms       1.054us          1040  
+void at::native::vectorized_elementwise_kernel<8, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.061ms         4.50%       1.061ms       1.061us          1000  
+void cublasLt::splitKreduce_kernel<32, 16, int, floa...         0.00%       0.000us         0.00%       0.000us       0.000us       1.007ms         4.28%       1.007ms       2.099us           480  
+                                             aten::gelu         1.06%       2.466ms         1.85%       4.299ms       8.955us     653.808us         2.78%     653.808us       1.362us           480  
+void at::native::vectorized_elementwise_kernel<8, at...         0.00%       0.000us         0.00%       0.000us       0.000us     653.808us         2.78%     653.808us       1.362us           480  
+            nvjet_sm90_tst_64x8_64x16_1x2_h_bz_bias_TNT         0.00%       0.000us         0.00%       0.000us       0.000us     398.466us         1.69%     398.466us       5.534us            72  
+                                        Memset (Device)         0.00%       0.000us         0.00%       0.000us       0.000us     372.554us         1.58%     372.554us       0.776us           480  
+                                               aten::to         0.13%     311.840us         3.11%       7.231ms      17.217us       0.000us         0.00%     325.510us       0.775us           420  
+                                         aten::_to_copy         0.27%     632.184us         2.97%       6.919ms      26.613us       0.000us         0.00%     325.510us       1.252us           260  
+                                            aten::copy_         0.62%       1.431ms         2.31%       5.367ms      20.642us     325.510us         1.38%     325.510us       1.252us           260  
+                                                 lookup         0.96%       2.242ms         2.64%       6.140ms     307.022us       0.000us         0.00%     322.404us      16.120us            20  
+     nvjet_sm90_tst_64x8_64x16_4x2_h_bz_splitK_bias_TNT         0.00%       0.000us         0.00%       0.000us       0.000us     253.760us         1.08%     253.760us       5.287us            48  
+                                             aten::topk         0.14%     336.167us         0.31%     724.692us      36.235us     190.531us         0.81%     190.531us       9.527us            20  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 232.606ms
+Self CUDA time total: 23.549ms

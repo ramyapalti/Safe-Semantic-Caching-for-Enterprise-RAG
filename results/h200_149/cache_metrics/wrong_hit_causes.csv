@@ -1,0 +1,3 @@
+method,setting,wrong_hits,same_lookalike_family,type:financial,type:untyped,type:price
+cosine,cosine_t0.95,61,61,4.0,44,13
+learned,learned_c0.05,71,71,0.0,63,8

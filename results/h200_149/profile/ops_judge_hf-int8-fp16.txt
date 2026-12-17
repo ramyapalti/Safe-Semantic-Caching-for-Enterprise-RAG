@@ -1,0 +1,36 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                       judge_forward_b1         0.00%       0.000us         0.00%       0.000us       0.000us     662.319ms       918.12%     662.319ms     132.464ms             5  
+                                       judge_forward_b1         8.75%      58.290ms       100.00%     666.068ms     133.214ms       0.000us         0.00%      72.178ms      14.436ms             5  
+                                           MatMul8bitLt         5.51%      36.729ms        80.75%     537.884ms     548.862us       0.000us         0.00%      59.335ms      60.546us           980  
+                     bitsandbytes::int8_mixed_scaled_mm         4.85%      32.272ms        33.11%     220.523ms     225.023us       0.000us         0.00%      31.258ms      31.896us           980  
+                    bitsandbytes::int8_vectorwise_quant         7.71%      51.382ms        41.73%     277.972ms     283.645us       3.184ms         4.41%      28.077ms      28.650us           980  
+                           bitsandbytes::int8_scaled_mm         1.88%      12.517ms        11.77%      78.384ms      79.983us       0.000us         0.00%      12.718ms      12.978us           980  
+                                              aten::any         3.33%      22.209ms         5.58%      37.142ms      20.001us      12.060ms        16.72%      12.060ms       6.494us          1857  
+                       bitsandbytes::int8_linear_matmul         5.17%      34.405ms         6.41%      42.674ms      43.545us       9.820ms        13.61%       9.840ms      10.041us           980  
+                                              aten::mul         2.72%      18.134ms         4.67%      31.084ms      10.228us       8.156ms        11.31%       8.156ms       2.684us          3039  
+                                            aten::index         2.42%      16.137ms         4.20%      27.958ms      15.939us       7.624ms        10.57%       7.624ms       4.346us          1754  
+void cutlass::Kernel2<cutlass_80_tensorop_i16832gemm...         0.00%       0.000us         0.00%       0.000us       0.000us       6.229ms         8.63%       6.229ms       8.899us           700  
+void at::native::reduce_kernel<128, 4, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us       5.930ms         8.22%       5.930ms       6.762us           877  
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us       5.377ms         7.45%       5.377ms       5.486us           980  
+                                         aten::argwhere         0.16%       1.076ms         9.32%      62.107ms      70.817us       0.000us         0.00%       5.322ms       6.069us           877  
+                                          aten::nonzero         3.64%      24.236ms         9.16%      61.030ms      69.590us       5.317ms         7.37%       5.322ms       6.069us           877  
+                                            aten::addmm         3.69%      24.561ms         5.71%      38.060ms      43.398us       5.227ms         7.25%       5.227ms       5.960us           877  
+                  bitsandbytes::int8_vectorwise_dequant         1.48%       9.829ms         4.39%      29.224ms      33.322us       0.000us         0.00%       4.714ms       5.375us           877  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       4.617ms         6.40%       4.617ms       5.265us           877  
+void cutlass::Kernel2<cutlass_80_tensorop_i16832gemm...         0.00%       0.000us         0.00%       0.000us       0.000us       3.590ms         4.98%       3.590ms      12.823us           280  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       3.566ms         4.94%       3.566ms       4.156us           858  
+                                       aten::index_put_         0.33%       2.174ms         7.68%      51.171ms      52.215us       0.000us         0.00%       3.325ms       3.393us           980  
+                                 aten::_index_put_impl_         1.86%      12.362ms         7.36%      48.997ms      49.997us       2.543ms         3.53%       3.325ms       3.393us           980  
+void kInt8VectorQuant<__half, 1024, 1>(__half*, sign...         0.00%       0.000us         0.00%       0.000us       0.000us       3.184ms         4.41%       3.184ms       3.249us           980  
+                                               aten::to         0.53%       3.559ms         8.06%      53.707ms      10.716us       0.000us         0.00%       3.011ms       0.601us          5012  
+                                         aten::_to_copy         0.90%       5.964ms         7.53%      50.147ms      18.222us       0.000us         0.00%       3.011ms       1.094us          2752  
+                                            aten::copy_         1.93%      12.886ms         5.47%      36.407ms      13.229us       3.011ms         4.17%       3.011ms       1.094us          2752  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       3.006ms         4.17%       3.006ms       3.428us           877  
+                          bitsandbytes::int8_mm_dequant         2.12%      14.140ms         3.48%      23.193ms      23.666us       2.878ms         3.99%       2.878ms       2.936us           980  
+void kdequant_mm_int32_fp16<4, 512>(int*, float*, fl...         0.00%       0.000us         0.00%       0.000us       0.000us       2.878ms         3.99%       2.878ms       2.936us           980  
+                                              aten::abs         1.16%       7.698ms         4.42%      29.462ms      15.032us       1.393ms         1.93%       2.787ms       1.422us          1960  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 666.080ms
+Self CUDA time total: 72.139ms

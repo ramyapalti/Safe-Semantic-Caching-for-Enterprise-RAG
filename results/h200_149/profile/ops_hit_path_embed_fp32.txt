@@ -1,0 +1,36 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                  embed         0.00%       0.000us         0.00%       0.000us       0.000us     188.018ms       345.17%     188.018ms       9.401ms            20  
+                                                  query         0.54%       1.283ms       100.00%     236.129ms      11.806ms       0.000us         0.00%      54.478ms       2.724ms            20  
+                                                  embed        40.80%      96.349ms        95.99%     226.672ms      11.334ms       0.000us         0.00%      54.161ms       2.708ms            20  
+                                           aten::linear         3.24%       7.647ms        28.79%      67.991ms      23.445us       0.000us         0.00%      43.870ms      15.128us          2900  
+                                            aten::addmm        13.26%      31.302ms        22.53%      53.197ms      18.344us      43.870ms        80.54%      43.870ms      15.128us          2900  
+sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x...         0.00%       0.000us         0.00%       0.000us       0.000us      27.973ms        51.36%      27.973ms      10.135us          2760  
+sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x...         0.00%       0.000us         0.00%       0.000us       0.000us      11.711ms        21.50%      11.711ms       4.243us          2760  
+                     aten::scaled_dot_product_attention         1.16%       2.746ms         6.05%      14.278ms      29.746us       0.000us         0.00%       3.952ms       8.233us           480  
+          aten::_scaled_dot_product_efficient_attention         0.77%       1.827ms         4.88%      11.533ms      24.026us       0.000us         0.00%       3.952ms       8.233us           480  
+                     aten::_efficient_attention_forward         1.29%       3.045ms         3.43%       8.110ms      16.896us       3.952ms         7.25%       3.952ms       8.233us           480  
+fmha_cutlassF_f32_aligned_64x64_rf_sm80(PyTorchMemEf...         0.00%       0.000us         0.00%       0.000us       0.000us       3.952ms         7.25%       3.952ms       8.233us           480  
+                                                 lookup         0.00%       0.000us         0.00%       0.000us       0.000us       3.605ms         6.62%       3.605ms     180.269us            20  
+                                       aten::layer_norm         0.59%       1.388ms         7.56%      17.860ms      18.224us       0.000us         0.00%       3.463ms       3.533us           980  
+                                aten::native_layer_norm         2.57%       6.060ms         6.98%      16.472ms      16.808us       3.463ms         6.36%       3.463ms       3.533us           980  
+void at::native::(anonymous namespace)::vectorized_l...         0.00%       0.000us         0.00%       0.000us       0.000us       3.463ms         6.36%       3.463ms       3.533us           980  
+sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x128...         0.00%       0.000us         0.00%       0.000us       0.000us       2.412ms         4.43%       2.412ms      33.501us            72  
+                                              aten::add         2.21%       5.209ms         3.89%       9.181ms       8.828us       1.252ms         2.30%       1.252ms       1.204us          1040  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.215ms         2.23%       1.215ms       1.215us          1000  
+sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x...         0.00%       0.000us         0.00%       0.000us       0.000us     870.209us         1.60%     870.209us      18.129us            48  
+                                             aten::gelu         1.01%       2.394ms         1.81%       4.285ms       8.928us     697.664us         1.28%     697.664us       1.453us           480  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     697.664us         1.28%     697.664us       1.453us           480  
+sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x128...         0.00%       0.000us         0.00%       0.000us       0.000us     598.209us         1.10%     598.209us       8.308us            72  
+                                                 lookup         0.97%       2.295ms         2.61%       6.172ms     308.580us       0.000us         0.00%     317.154us      15.858us            20  
+                                               aten::to         0.14%     319.699us         3.01%       7.109ms      16.926us       0.000us         0.00%     288.931us       0.688us           420  
+                                         aten::_to_copy         0.26%     622.743us         2.88%       6.789ms      28.289us       0.000us         0.00%     288.931us       1.204us           240  
+                                            aten::copy_         0.57%       1.353ms         2.20%       5.192ms      21.632us     288.931us         0.53%     288.931us       1.204us           240  
+sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x...         0.00%       0.000us         0.00%       0.000us       0.000us     229.342us         0.42%     229.342us       4.778us            48  
+                                             aten::topk         0.14%     323.551us         0.30%     700.801us      35.040us     188.190us         0.35%     188.190us       9.409us            20  
+                                           aten::gather         0.29%     674.371us         0.48%       1.143ms      12.558us     176.542us         0.32%     176.542us       1.940us            91  
+                                        aten::embedding         0.07%     166.122us         0.65%       1.525ms      25.424us       0.000us         0.00%     152.448us       2.541us            60  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 236.139ms
+Self CUDA time total: 54.470ms

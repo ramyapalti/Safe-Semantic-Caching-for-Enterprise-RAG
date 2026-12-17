@@ -1,0 +1,5 @@
+method,wrong_cap,best_setting,correct,wrong
+cosine (baseline),2%,t=0.98,0.002173913043478261,0.0
+cosine (baseline),5%,t=0.95,0.04652173913043478,0.026521739130434784
+learned scorer,2%,cap 2%,0.0,0.0
+learned scorer,5%,cap 5%,0.14391304347826087,0.030869565217391304
