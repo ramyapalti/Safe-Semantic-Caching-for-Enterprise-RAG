@@ -1,117 +1,190 @@
-# SafeCache
+# SafeCache: a safe semantic cache in front of RAG
 
-SafeCache is a research prototype of a **semantic cache that sits in front of a RAG pipeline**. If a new question means the same thing as one already answered, it reuses the saved answer instead of running the slow pipeline.
+HPML Fall 2026 final project, **Team 7**.
 
-The risk is serving a wrong, outdated, or unauthorized answer, so anything uncertain counts as a miss. The project's main goal is to measure **time saved per query at a fixed limit on wrong answers**.
+SafeCache sits in front of a retrieval-augmented generation (RAG) pipeline. When a new question means the same as one already answered, it serves the saved answer and skips retrieval and generation. The danger is a **wrong hit**: a question that looks similar but asks something different (another year, product or metric) gets someone else's answer. So every result here is reported as **correct hits at a fixed budget of wrong hits** (1%, 2% or 5% of queries), together with the time, memory and GPU cost of reaching it.
 
-> **Status:** The project is at about Step 3 of its planned build. The RAG pipeline isn't connected yet; a table of prepared answers and a configured latency stand in for it, which makes benchmarks fast and repeatable.
+| | |
+|---|---|
+| Code (this repository) | `<public GitHub URL>` |
+| Original (private) development repository | https://github.com/Sentarian/Safe-Semantic-Caching-for-RAG (full history; this repository mirrors its `gpu-pipeline` branch) |
+| Experiment dashboard (public) | W&B: `<public W&B project URL>`; static export: [`results/h200_149/dashboard/index.html`](results/h200_149/dashboard/index.html) |
+| Full results report | [`results/h200_149/report/REPORT.md`](results/h200_149/report/REPORT.md) |
+| Report and slides | [`deliverables/`](deliverables/) |
+| Every command | [COMMANDS.md](COMMANDS.md) · experiment map: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) |
 
-## How a query flows through the system
+---
 
-```mermaid
-flowchart TD
-    A[Question arrives] --> B[Embed with BGE-M3]
-    B --> C{Cache lookup:<br/>similar enough and live?}
-    C -- Match --> D{Final re-check:<br/>access and document version}
-    C -- No match --> F[Simulated pipeline:<br/>prepared answer]
-    D -- Pass --> E[Hit: serve saved answer]
-    D -- Fail --> F
-    F --> G[Try to save to cache]
-    G --> H[Miss: serve answer<br/>and add fixed cost]
-```
+## 1. Team information
 
-## How the pipeline works
+| Member | GitHub | Main parts |
+|---|---|---|
+| Ramyasri Palti | `ramya-rp3402` | scorer families, LLM judge and its quantization sweep, blend/band policies, merge of the branches (`judge` branch) |
+| Shubham Anil Varma | `<GitHub handle>` | warm-cache ablation, automatic look-alike check, cold cache, cache capacity and eviction, spot checks (`sv-main`) |
+| `<name>` | `starship204` | data pipeline, slot rules and verifiers, prompt variants, adapter research track (`pipeline`) |
+| Rishabh Karmakar | `<GitHub handle>` | H200 orchestration, profiling, report and dashboard export, H200 runs (`h200_testing_1512`) |
 
-### 1. Prepare the data
+Where each file came from: [docs/BRANCH_SUMMARY.md](docs/BRANCH_SUMMARY.md).
 
-| Script | Input | Output | What it does |
-|---|---|---|---|
-| `ingest.py` | Files in `data/raw` | `docs.jsonl` | Extracts text from PDF, DOCX, XLSX, and TXT files, and takes each date and title from the folder name. |
-| `list_docs.py` | `docs.jsonl` | Printed list | Lists the documents so people can choose which ones to write questions from. |
-| `make_acl.py` | `docs.jsonl` | `acl.jsonl` | Creates three fake users and labels each document `pricing` or `market` based on its title. |
-| `make_bench.py` | `miss_answers.jsonl` | `bench.jsonl` | Shuffles all questions and paraphrases with a fixed seed, then gives them simulated timestamps 5 minutes apart. |
+### Contribution statements
 
-`miss_answers.jsonl` holds each question's prepared answer, paraphrases, and source documents. It must exist before you run `make_bench.py`, and no script in this README creates it.
+> TODO: each member writes their own statement (a few sentences, own words), naming their commits or PRs.
 
-### 2. Replay the queries
+- **Ramyasri Palti:** _TODO_
+- **Shubham Anil Varma:** _TODO_
+- **starship204:** _TODO_
+- **Rishabh Karmakar:** _TODO_
 
-`run_bench.py` sends each query in `bench.jsonl` through the cache in order. The cache starts empty by default, so early questions tend to miss and later paraphrases can hit their saved answers.
+---
 
-For each query:
+## 2. Problem and workload
 
-1. **Embed:** BGE-M3 turns the question into a 1024-number normalized vector.
-2. **Look up:** FAISS finds the closest saved questions. The best live entry at or above the cosine threshold becomes the candidate.
-3. **Re-check:** The adapter confirms that the user can still read every source document and that each one is still the same version.
-4. **Hit:** If the re-check passes, the saved answer is served.
-5. **Miss:** If there is no match or the re-check fails, the adapter gets the prepared answer and tries to save it. The save is rejected if the entry is malformed, a source is stale, or the user's scopes can't read a source.
+- **Corpus:** internal market and pricing documents (`data/processed/docs.jsonl`), with access-control lists (`acl.jsonl`).
+- **Questions:** 149 canonical questions, each with a prepared answer and its source documents, plus 311 paraphrases (460 phrasings in all). Look-alike families group questions that differ only in a detail (`data/processed/miss_answers_149.jsonl`).
+- **Request path:** embed the query with BGE-M3 → cosine search over the cache (top-k candidates) → checks on the candidates (slot rules, learned scorer, look-alike check, Qwen3 LLM judge reading P(Yes) from one forward pass) → access and document-version re-check → serve or miss.
+- **Two protocols:**
+  - **Warm cache:** the cache already holds the 149 canonical questions; the 311 paraphrases are the queries. Operating points are chosen on 4 of 5 look-alike-family folds and scored on the 5th (held out).
+  - **Cold cache:** the cache starts empty and fills from misses. 460-query streams (every phrasing once, several seeds), and a 5,000-query Zipf workload with popularity shifts and a size limit (cache holds 10/25/50% of the questions).
 
-### 3. Measure the results
+## 3. Setup
 
-Each run saves its config, per-query rows, and these metrics to `results/`:
+| | |
+|---|---|
+| GPU runs | NVIDIA H200 (shared card), driver 580.173.02, CUDA 13.0; earlier sweeps on a GCP L4 (`results/gcp_l4_149`) |
+| Software | Python 3.12, torch 2.12.1, transformers 5.24.0, sentence-transformers 6.3.0, faiss-cpu 1.16.0, bitsandbytes 0.51.0; vLLM 0.34.0 in its own environment. All pinned in [`requirements.txt`](requirements.txt) and [`requirements-vllm.txt`](requirements-vllm.txt) |
+| Encoder | BAAI/bge-m3 (dense, sparse and ColBERT heads), fp32 baseline |
+| Judges | Qwen3-0.6B / 1.7B / 4B / 8B, Qwen2.5-3B-Instruct; HF fp16 (baseline), HF int8 / nf4, vLLM fp16 / fp8, AWQ / GPTQ checkpoints |
+| Profiling | `torch.profiler` traces (Perfetto), per-stage timers with GPU synchronization, roofline points, `nvidia-smi` sampled every second |
 
-- **Hit rate:** How often a saved answer was served.
-- **Wrong hits:** Hits where the answer text differs from the expected answer for that question ID.
-- **Blocked hits and miss reasons:** How often the re-check refused a candidate, and why queries missed.
-- **Latency:** The p50, p95, mean, and time saved compared with no cache.
+## 4. Quickstart: reproduce every table and figure without a GPU
 
-Running with different `--threshold` values shows the main tradeoff: a lower threshold usually means more hits, but also more risk of wrong ones.
-
-## Running it
-
-Run these commands from the project root, with the source files in `data/raw`, `miss_answers.jsonl` in `data/processed`, and settings in `configs/default.yaml`.
+The GPU runs saved their embeddings and every judge score. The commands below replay them on a CPU and give the same numbers.
 
 ```bash
-python -m scripts.ingest       # data/raw -> data/processed/docs.jsonl
-python -m scripts.list_docs    # optional: list the documents
-python -m scripts.make_acl     # creates data/processed/acl.jsonl
-python -m scripts.make_bench   # creates data/processed/bench.jsonl
-
-python -m scripts.run_bench --name plain_cosine
-python -m scripts.run_bench --name plain_cosine_085 --threshold 0.85
+uv venv .venv --python 3.12 && source .venv/bin/activate        # or python -m venv
+uv pip install -r requirements.txt && uv pip install -e . --no-deps
+pytest -q                                                       # 35 tests
+CPU_ONLY=1 bash jobs/run_all.sh                                 # ~7 min after a one-time 2.3 GB BGE-M3 download
 ```
 
-Python packages used by the code: `pymupdf`, `python-docx`, `openpyxl`, `numpy`, `faiss`, `sentence-transformers`, and `pyyaml`.
+This runs every config in [`configs/experiments/`](configs/experiments/) with `--cpu-only`, then rebuilds [`REPORT.md`](results/h200_149/report/REPORT.md) and the static dashboard. Steps that need a GPU are listed as skipped. Checked from a fresh clone: every summary table matches the committed one.
 
-## What each code file does
+Full GPU run (H200, about 1.5 hours): `bash jobs/setup_server.sh && bash jobs/run_all.sh`; cold cache on the GPU: `bash h200/run_all.sh`. See [COMMANDS.md](COMMANDS.md).
 
-| File | Purpose |
-|---|---|
-| `safecache/contract.py` | Defines the inputs and outputs for lookup, write, and invalidate. |
-| `safecache/cache.py` | Contains the cache logic. Lookup and write errors become a miss or rejection rather than a served answer. |
-| `safecache/store.py` | Stores vectors in FAISS, and answers and document dependencies in SQLite. |
-| `safecache/adapter.py` | Handles one query from start to finish, including the re-check and latency count. |
-| `safecache/providers.py` | Fakes the permission system, document versions, and RAG pipeline. |
-| `safecache/embed.py` | Loads the BGE-M3 model and creates normalized embeddings. |
-| `safecache/config.py` | Loads the YAML settings. |
+---
 
-## What is implemented so far
+## 5. Performance workflow
 
-The design calls for four checks: scope, similarity, time, and a same-question judge.
+### 01 Baseline
 
-| Feature | Current state |
-|---|---|
-| Similarity check | Working |
-| Permission and version re-check | Working, but outside the four cache checks |
-| Scope partitions (Step 4) | Not built; all users share one partition |
-| Invalidation (Step 5) | Stub that does nothing |
-| Time check (Step 6) | Not built; every entry is saved as `static` and expiry is ignored |
-| Same-question judge (Step 7) | Not built |
+Both baselines are **plain cosine similarity over the top-3 dense candidates**, with no other check.
 
-The benchmark also only uses `u_a_analyst`, who can read everything, so it doesn't test permissions yet.
+| Protocol | Setup | Correct hits | Wrong hits | Judge calls / query |
+|---|---|---|---|---|
+| Warm (held out, 2% budget) | cosine, top-3 | 29.3% | 2.9% | 0 |
+| Cold (460-query streams) | cosine ≥ 0.87, top-3 | 18.4% | 13.3% | 0 |
 
-## Known limitations
+Configs: [`w0_baseline_cosine_top3.yaml`](configs/experiments/w0_baseline_cosine_top3.yaml), [`c0_baseline_cosine_top3.yaml`](configs/experiments/c0_baseline_cosine_top3.yaml). Top-3 equals top-5 hit for hit here: without a judge only the best candidate decides.
 
-- **Unauthorized answers on a miss:** The adapter returns the prepared answer even if the user can't read its sources. The save is rejected, but the user still gets the answer. This needs fixing before multi-user tests in Step 4 can be trusted.
-- **Wrong-hit limits:** The metric compares exact text, so two different questions with identical answer text wouldn't count as wrong.
-- **Latency limits:** Save time isn't counted, and miss cost is a configured number rather than a real measurement.
-- **Repeated blocks:** Without invalidation, a stale entry stays live. It can keep being offered and blocked, while each miss adds a new entry.
+### 02 Measure
 
-## Documentation to update
+Hit-path stages on the H200 (warm cache, batch 1, p50): embed 7.7 ms, cosine lookup 0.23 ms, access re-check 0.02 ms, **total hit 7.9 ms**. Judge, one forward pass (Qwen3-4B, HF fp16, batch 1): 20.7 ms p50, 62.5 ms p99. Peak memory of the judge: 8.6 GB (Qwen3-4B fp16), 16.9 GB (Qwen3-8B fp16). Report section 12; traces in `results/h200_149/profile/traces/`.
 
-- The `cache.py` docstring says lookup always misses, but it now does similarity search.
-- `DESIGN.MD` says only TXT and PDF files are ingested, but the code also reads DOCX and XLSX.
-- `DESIGN.MD` says `acl.jsonl` includes change events, but `make_acl.py` doesn't write any.
+### 03 Bottleneck
 
-## More information
+> TODO (team, own words): what the profile shows is the bottleneck (accuracy at a wrong-hit budget, and judge latency/memory on the hit path), with the evidence above.
 
-See `DESIGN.MD` for design decisions, open questions, and results. Its results section is still a placeholder, so check `results/` for benchmark output.
+### 04 Hypotheses
+
+> TODO (team, own words): one line per optimization below on why it should help.
+
+### 05 Optimizations
+
+| # | Optimization | Where |
+|---|---|---|
+| 1 | Better candidate scorers: slot rules, learned scorer, ColBERT, sparse, cross-encoder (14 families) | `src/safecache/{verify,scorer,m3}.py`, W1 / C1 |
+| 2 | LLM judge on the best two families, as blend or band policy with a P(Yes) floor | `src/safecache/judge.py`, `scripts/canon_heldout.py`, W2 / W5 / C1 |
+| 3 | Judge precision and serving backend: HF int8 / nf4, vLLM fp16 / fp8, AWQ / GPTQ | `scripts/eval_judge_canon.py`, W4 / C3 |
+| 4 | Look-alike checks (automatic families), checks ablation | `src/safecache/lookalikes.py`, W6 |
+| 5 | Cold cache: eviction policies (group-aware GDSF), spot checks | `scripts/cache_capacity.py`, `scripts/cold_cache.py`, C2 |
+| 6 | Prompt variants and number of phrasings stored per question | `scripts/h200_experiments.py`, W3 (needs a GPU; script provided, no results yet) |
+
+### 06 Re-measure: before and after
+
+**Accuracy at the same wrong-hit budget** (Qwen3-4B judge, vLLM fp16):
+
+| Protocol | Setup | Correct | Wrong | Judge calls / query |
+|---|---|---|---|---|
+| Warm, 2% budget | cosine, top-3 (baseline 1) | 29.3% | 2.9% | 0 |
+| | cosine+slots, top-3 | 49.8% | 2.3% | 0 |
+| | cosine+slots + judge (blend), top-3 | **75.6%** | 1.9% | 1.7 |
+| Cold, bench streams | cosine ≥ 0.87, top-3 (baseline 2) | 18.4% | 13.3% | 0 |
+| | cosine+slots ≥ 0.87 | 22.4% | 3.6% | 0 |
+| | cosine+slots + judge, top-3 | **55.2%** | 3.5% | 0.91 |
+
+**Judge serving cost** (Qwen3-4B, batch 1; held-out correct at 2% with `learned LR+slots` + judge):
+
+| Precision | p50 ms | p99 ms | Pairs / s | Peak memory | Correct@2% |
+|---|---|---|---|---|---|
+| HF fp16 (baseline) | 20.7 | 62.5 | 199 | 8.6 GB | 61.1% |
+| HF int8 | 125.0 | 166.8 | 85 | 4.9 GB | 62.1% |
+| HF nf4 | 40.4 | 75.2 | 185 | 3.2 GB | 61.7% |
+| vLLM fp16 | 7.5 | 8.6 | 452 | n/a | 61.1% |
+| vLLM fp8 | 7.9 | 8.9 | 648 | n/a | 61.4% |
+
+Every model and precision: report section 13, `results/h200_149/report/tables/baseline_vs_optimized.csv`.
+
+### 07 Correctness and quality
+
+- The task metric is itself the correctness check: every hit is compared with the prepared answer of the query's question, and wrong hits are capped. Operating points are picked on training folds and reported on held-out folds (warm), or on fresh seeds (cold).
+- Quantized judges are compared with the fp16 judge on the same pairs: AUC against look-alikes and held-out correct@2% (report sections 9 and 13).
+- The CPU replay of the cold cache uses the H200 judge scores; agreement with fresh laptop scores: Spearman 0.997, mean |ΔP(Yes)| 0.001 (`agreement.json`).
+- 35 unit tests (`tests/`): the cache fails closed, the access re-check blocks other tenants and outdated documents, a verifier can only remove candidates, the learned scorer rejects month look-alikes even at cosine 1, and top-3 candidates are a prefix of top-5.
+
+### 08 Explain the result and trade-offs
+
+> TODO (team, own words): why the judge helps most at tight budgets, why HF int8 is slower than fp16 while vLLM is faster, what the cold cache adds (spot checks, eviction), and what did not work.
+
+Trade-off figures: `results/h200_149/report/figures/tradeoff_latency_memory_vs_correct.png` (warm) and `results/h200_149/cold/c3_judge_precision_latency/plots/cold_latency.png` (cold, live per-query time).
+
+---
+
+## 6. Experiment tracking
+
+Every result is one run with its configuration, metrics and a tag: **`baseline`** (plain cosine, HF fp16 judge, fp32 encoder) or **`optimized`**, plus `warm` / `cold` and the component (`scorer-family`, `judge`, `spot-checks`, `embedder`, `cache-policy`). GPU memory, utilization and power over the H200 run are logged as a system run.
+
+- Public W&B project: `<public W&B project URL>`
+- Static export (no account needed): [`results/h200_149/dashboard/index.html`](results/h200_149/dashboard/index.html), `runs.csv`, `runs.json`
+- Rebuild / upload: `python jobs/export_dashboard.py --res results/h200_149 --logs logs/h200_149 [--wandb <project> --entity <team>]`
+
+## 7. Repository layout
+
+```
+configs/                base configs (default, local_149, h200_shared_149, gcp_*), scorer and judge settings
+configs/experiments/    one YAML per experiment: w0–w6 (warm), c0–c3 (cold); run with scripts/run_experiment.py
+src/safecache/          the library: cache, store, adapter, embedder, scorers, slot rules, judge, look-alikes
+scripts/                one module per step: data, evaluation, sweeps, plots (python -m scripts.<name>)
+jobs/                   H200 orchestration (run_all.sh), report (make_report.py), dashboard (export_dashboard.py)
+h200/                   cold-cache job for the H200 (runs scripts/cold_cache.py)
+data/processed/         documents, ACLs, questions, look-alike families, query streams
+results/h200_149/       H200 results: warm/, cold/, judge_canon/, profile/, report/, dashboard/, embeddings/
+results/h200_part3/     cold cache on the H200 (HF bf16 and vLLM fp16): judge scores, timings, live replay
+results/gcp_l4_149/     the same sweeps on a GCP L4
+logs/h200_149/          run logs, stage timings, GPU monitor
+tests/                  unit tests
+docs/                   branch summary, merge plan, experiment map, older notes (docs/README.md)
+deliverables/           final report PDF and presentation
+```
+
+## 8. Data and models
+
+- `data/processed/` is committed (2.6 MB). The raw source documents are not.
+- Models are downloaded from Hugging Face on first use: `BAAI/bge-m3` into `models/bge-m3`, Qwen judges into `HF_HOME`. Nothing over 100 MB is committed; the largest profiler traces are left out (link: `<external link>`).
+
+## 9. License
+
+[GPL-3.0](LICENSE). (The course recommends MIT, Apache-2.0 or BSD; changing it needs every member's agreement.)
+
+## 10. AI use disclosure
+
+> TODO (team): fill in following the HPML AI Use Policy, and add the same block as an appendix to the report. It must state which AI tools were used and for what: for example, Claude Code was used to merge the branches, adapt scripts to configs, and write plotting and documentation code (see the `Co-Authored-By: Claude` trailers in the history).
