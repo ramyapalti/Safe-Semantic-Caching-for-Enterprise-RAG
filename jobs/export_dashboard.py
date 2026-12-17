@@ -12,6 +12,8 @@ Baseline / optimized tags (README template section 7):
   cache policy   plain cosine threshold = baseline; learned scorer, scorer + judge = optimized
   judge          HF transformers fp16 = baseline; int8 / nf4 / vLLM fp16 / vLLM fp8 = optimized
   embedder       fp32 = baseline; bf16 / fp16 = optimized
+  warm / cold    Baseline 1 (warm) and Baseline 2 (cold) = plain cosine on the top-3 candidates; scorer families,
+                 + judge, spot checks = optimized. Tagged `warm` or `cold` as well.
 Reads the CSV tables jobs/make_report.py writes (<res>/report/tables), so run the report first.
 """
 import argparse
@@ -137,6 +139,50 @@ def collect(res, logs):
             runs.append({"name": f"profile {st}", "group": "profile",
                          "tags": ["baseline" if "none" in st else "optimized", "judge"],
                          "config": {"judge": st}, "summary": hist[-1] if hist else {}, "history": hist})
+
+    # warm / cold experiments (configs/experiments/*.yaml): Baseline 1 / 2 = plain cosine, top-3; the rest optimized
+    w = tab("warm_scorer_families")
+    if w is not None:
+        for _, r in w.iterrows():
+            runs.append({"name": f"warm: {r['scorer']} (top-3, no judge)", "group": "warm-scorer-families",
+                         "tags": ["baseline" if r["scorer"] == "cosine" else "optimized", "warm", "scorer-family"],
+                         "config": {"protocol": "warm", "scorer": r["scorer"], "top_k": 3, "judge": "none"},
+                         "summary": clean(r.drop("scorer").to_dict())})
+    for k in (5, 3):
+        w = tab(f"warm_families_judge_top{k}")
+        if w is None:
+            continue
+        for _, r in w.iterrows():
+            base = r["scorer"] == "cosine" and r["method"] == "scorer"
+            runs.append({"name": f"warm: {r['scorer']} / {r['method']} (top-{k})", "group": "warm-families-judge",
+                         "tags": ["baseline" if base else "optimized", "warm", "judge" if "judge" in r["method"] else "scorer-family"],
+                         "config": {"protocol": "warm", "scorer": r["scorer"], "method": r["method"], "top_k": k,
+                                    "judge": "Qwen3-4B vllm-none-fp16" if "judge" in r["method"] else "none"},
+                         "summary": clean(r.drop(["scorer", "method"]).to_dict())})
+    c = tab("cold_baseline_cosine_top3")
+    if c is not None:
+        for _, r in c.iterrows():
+            runs.append({"name": f"cold: cosine t={r['threshold']} (top-3)", "group": "cold-baseline",
+                         "tags": ["baseline", "cold", "cache-policy"],
+                         "config": {"protocol": "cold", "scorer": "cosine", "threshold": num(r["threshold"]), "top_k": 3},
+                         "summary": clean(r.drop("threshold").to_dict())})
+    for k in (5, 3):
+        c = tab(f"cold_families_judge_top{k}")
+        if c is None:
+            continue
+        for _, r in c.iterrows():
+            runs.append({"name": f"cold: {r['setup']} (top-{k})", "group": "cold-families-judge",
+                         "tags": ["baseline" if r["setup"].startswith("cosine@") else "optimized", "cold",
+                                  "judge" if r.get("judge calls / query", 0) else "scorer-family"],
+                         "config": {"protocol": "cold", "setup": r["setup"], "top_k": k},
+                         "summary": clean(r.drop("setup").to_dict())})
+    c = tab("cold_spotchecks")
+    if c is not None:
+        for _, r in c.iterrows():
+            runs.append({"name": f"cold: {r['setup']} + spot {r['spot']}", "group": "cold-spot-checks",
+                         "tags": ["optimized", "cold", "spot-checks"],
+                         "config": {"protocol": "cold", "setup": r["setup"], "spot": r["spot"]},
+                         "summary": clean(r.drop(["setup", "spot"]).to_dict())})
 
     # system metrics over the whole run
     mon = Path(logs) / "gpu_monitor.csv"

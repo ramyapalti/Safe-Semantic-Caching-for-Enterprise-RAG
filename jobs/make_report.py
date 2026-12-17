@@ -866,6 +866,176 @@ def section_deliverables(canon_sys, canon_q, prof):
                   "embed_precision_p50")
 
 
+# ------------------------------------------------------------------ warm / cold experiments (configs/experiments/*.yaml)
+CAP_PCTS = (1.0, 2.0, 5.0)
+
+
+def warm_heldout(res, top_k=5):
+    f = Path(res) / "warm" / "w2_families_judge" / f"top{top_k}" / "heldout.csv"
+    return pd.read_csv(f) if f.exists() else None
+
+
+def section_summary(res):
+    """Baseline vs best improvement for both protocols, at the 2% wrong-hit budget (warm) / same streams (cold)."""
+    rows = []
+    w0 = read_json(Path(res) / "warm" / "w0_baseline_cosine_top3" / "summary.json") \
+        if (Path(res) / "warm" / "w0_baseline_cosine_top3" / "summary.json").exists() else None
+    h = warm_heldout(res, 3)
+    if w0 and h is not None:
+        c = w0["scorers"]["cosine"]["held_out"]["0.02"]
+        rows.append({"protocol": "warm (canonical cache, 311 paraphrases)", "role": "baseline 1",
+                     "setup": "cosine, top-3", "correct %": 100 * c["correct"], "wrong %": 100 * c["wrong"],
+                     "judge calls / query": 0.0})
+        b = h[(h.model == "Qwen3-4B") & (h.method == "scorer+judge") & (h.cap == 2.0)].sort_values("correct").tail(1)
+        for _, r in b.iterrows():
+            rows.append({"protocol": "warm (canonical cache, 311 paraphrases)", "role": "best improvement",
+                         "setup": f"{r.scorer} + Qwen3-4B judge ({r.family}), top-3", "correct %": r.correct,
+                         "wrong %": r.wrong, "judge calls / query": r.calls})
+    f = Path(res) / "cold" / "c1_families_judge" / "top3" / "replay_runs.csv"
+    if f.exists():
+        d = pd.read_csv(f, dtype={"capacity": str})
+        d = d[(d.workload == "bench") & (d.spot == "none")].groupby("setup").mean(numeric_only=True)
+        for setup, role, label in (("cosine@0.87", "baseline 2", "cosine @ 0.87, top-3"),
+                                   ("ours", "best improvement", "cosine+slots + Qwen3-4B judge, top-3")):
+            if setup in d.index:
+                r = d.loc[setup]
+                rows.append({"protocol": "cold (empty cache, 460-query streams)", "role": role, "setup": label,
+                             "correct %": 100 * r.all_correct, "wrong %": 100 * r.all_wrong,
+                             "judge calls / query": r.judge_calls_per_query})
+    if not rows:
+        return
+    say("## Summary: baselines and the best improvement")
+    say("Warm: held-out correct and wrong hits as % of queries at a 2% wrong-hit budget (5 folds by look-alike "
+        "family). Cold: % of all queries on the 460-query streams, mean over seeds. Details in sections A and B.")
+    say("")
+    table(pd.DataFrame(rows), "summary_baselines", nd=1)
+
+
+def section_warm(res):
+    root = Path(res) / "warm"
+    say("## A. Warm cache: Baseline 1 (cosine, top-3) and improvements")
+    if not root.exists():
+        say("_not run: `python -m scripts.run_experiment configs/experiments/w*.yaml --cpu-only`_")
+        say("")
+        return
+    say("Cache = the 149 canonical questions; queries = 311 paraphrases. Held-out: the operating point is picked on 4 "
+        "of 5 look-alike-family folds and scored on the 5th. Cells are % of queries.")
+    say("")
+    s = root / "w1_scorer_families" / "summary.json"
+    if s.exists():
+        j = read_json(s)
+        rows = []
+        for name, r in j["scorers"].items():
+            row = {"scorer": name, f"recall@{r['top_k']} %": 100 * r["recall"]}
+            for cap in ("0.01", "0.02", "0.05"):
+                row[f"correct@{float(cap):.0%}"] = 100 * r["held_out"][cap]["correct"]
+                row[f"wrong@{float(cap):.0%}"] = 100 * r["held_out"][cap]["wrong"]
+            rows.append(row)
+        say(f"### A0–A1. Baseline and scorer families (W0, W1; top-{j['top_k']}, no judge)")
+        say("`cosine` is Baseline 1. The two best at the 2% budget feed the judge (`top_scorers.json`).")
+        say("")
+        table(pd.DataFrame(rows).sort_values("correct@2%", ascending=False), "warm_scorer_families", nd=1)
+        figure(root / "w1_scorer_families" / "plots" / "scorers_frontier.png", "scorer families")
+    for k in (5, 3):
+        h = warm_heldout(res, k)
+        if h is None:
+            continue
+        h = h[(h.model == "Qwen3-4B") & h.cap.isin(CAP_PCTS) & h.method.isin(["scorer", "judge", "scorer+judge"])]
+        p = h.pivot_table(index=["scorer", "method"], columns="cap", values="correct").reset_index()
+        p.columns = [c if isinstance(c, str) else f"correct@{c:g}%" for c in p.columns]
+        say(f"### A2. Scorer + judge (W2, Qwen3-4B vLLM fp16, top-{k})")
+        say("`scorer+judge` = blend or band, whichever wins on the training folds.")
+        say("")
+        table(p, f"warm_families_judge_top{k}", nd=1)
+    figure(root / "w2_families_judge" / "families_judge_Qwen3-4B.png", "families with and without the judge")
+    say("### A3. Prompt variants and stored phrasings (W3)")
+    say("Needs a GPU (`configs/experiments/w3_prompt_variants.yaml`); see section 7 when it has run.")
+    say("")
+    say("### A4. Judge quantization (W4): sections 9 and 13 below (`results/h200_149/judge_canon`).")
+    say("")
+    g = sorted(root.glob("w5_blend_band/gate3_*.json"))
+    if g:
+        j = read_json(g[-1])
+        say("### A5. Blend vs band operating point (W5)")
+        say(f"Judge {j['judge']['model']} ({j['judge']['reference_tag']}), {j['scorer']}, wrong-hit cap "
+            f"{j['wrong_hit_cap']:.0%}.")
+        say("")
+        table(pd.DataFrame([{"policy": "blend", **j["blend"], **j["blend_fit"]},
+                            {"policy": "band", **j["band"], **j["band_fit"]}]), "warm_blend_band", nd=3)
+    a = sorted(root.glob("w6_checks_ablation/*/summary.csv"))
+    if a:
+        d = pd.read_csv(a[-1])
+        d = d[d.judge == "none"]
+        p = d.pivot_table(index=["filter", "scorer"], columns="cap", values="cv_correct").reset_index()
+        p = p.rename(columns={"scorer": "learned scorer"})
+        p.columns = [c if isinstance(c, str) else f"correct@{c:.0%}" for c in p.columns]
+        for c in p.columns[2:]:
+            p[c] = 100 * p[c]
+        say("### A6. Checks ablation without a judge (W6, held-out)")
+        say("`fam_oracle` uses the true look-alike families (an upper bound); `fam_auto` finds them automatically.")
+        say("")
+        table(p, "warm_checks_ablation", nd=1)
+
+
+def section_cold(res):
+    root = Path(res) / "cold"
+    say("## B. Cold cache: Baseline 2 (cosine, top-3) and improvements")
+    if not root.exists():
+        say("_not run: `python -m scripts.run_experiment configs/experiments/c*.yaml --cpu-only`_")
+        say("")
+        return
+    say("The cache starts empty and fills as queries miss. bench = 460-query streams (every phrasing once); zipf = "
+        "5,000 queries with popularity shifts and a size limit, counted after the first 1,000.")
+    say("")
+    s = newest(root / "c0_baseline_cosine_top3" / "*_baseline_summary.csv")
+    if s:
+        d = pd.read_csv(s)
+        d = d[d["mode"] == "cosine"].copy()
+        d["correct %"] = 100 * (d.hits - d.wrong_hits) / d.queries
+        d["wrong %"] = 100 * d.wrong_hits / d.queries
+        t = d.groupby("threshold")[["correct %", "wrong %"]].mean().reset_index()
+        t["threshold"] = t["threshold"].map(lambda v: f"{v:.2f}")
+        say(f"### B0. Baseline 2: cosine threshold sweep, top-3 (C0, {d.seed.nunique()} seeds)")
+        say("")
+        table(t, "cold_baseline_cosine_top3", nd=1)
+        figure(root / "c0_baseline_cosine_top3" / "figures" / "2_precision_vs_coverage.png", "cosine sweep")
+    for k in (5, 3):
+        f = root / "c1_families_judge" / f"top{k}" / "replay_runs.csv"
+        if not f.exists():
+            continue
+        d = pd.read_csv(f, dtype={"capacity": str})
+        b = d[(d.workload == "bench") & (d.spot == "none")].groupby("setup", sort=False).mean(numeric_only=True)
+        t = pd.DataFrame({"correct %": 100 * b.all_correct, "wrong %": 100 * b.all_wrong,
+                          "judge calls / query": b.judge_calls_per_query,
+                          "saved s / query": b.all_saved_s_per_query}).reset_index()
+        say(f"### B1–B2. Families with and without the judge (C1, bench, top-{k}, {d.seed.nunique()} seeds)")
+        say("No judge: `cosine@0.87`, `cosine+slots@0.87`, learned `scorer` with the automatic look-alike check "
+            "(`family_auto`). With the Qwen3-4B judge (min of both prompts): `baseline` = cosine + judge, "
+            "`judge4B@2%` = the same with a stricter P(Yes) threshold, `ours` = cosine + slots + judge.")
+        say("")
+        table(t, f"cold_families_judge_top{k}", nd=2)
+    figure(root / "c1_families_judge" / "plots" / "cold_bench.png", "cold bench")
+    figure(root / "c1_families_judge" / "plots" / "cold_capacity.png", "cache hold")
+    f = root / "c2_capacity_spotchecks" / "judge_spotchecks" / "replay_runs.csv"
+    if f.exists():
+        d = pd.read_csv(f, dtype={"capacity": str})
+        b = d[d.workload == "bench"].groupby(["setup", "spot"], sort=False).mean(numeric_only=True)
+        t = pd.DataFrame({"correct %": 100 * b.all_correct, "wrong %": 100 * b.all_wrong,
+                          "spot-checked %": 100 * b.all_spot_checked,
+                          "saved s / query": b.all_saved_s_per_query}).reset_index()
+        say("### B5–B6. Cache hold %, eviction and spot checks (C2)")
+        say("")
+        table(t, "cold_spotchecks", nd=2)
+        for p in ("cold_spotchecks.png", "cold_policies_scorer_slots_family_auto.png"):
+            figure(root / "c2_capacity_spotchecks" / "plots" / p, p[:-4])
+    lat = root / "c3_judge_precision_latency" / "plots" / "cold_latency.png"
+    if lat.exists():
+        say("### B7. Latency, TTFT and memory on the H200 (C3)")
+        say("Batch-1 judge time per candidate is the time to the first (and only) token the judge needs.")
+        say("")
+        figure(lat, "cold latency")
+
+
 # ------------------------------------------------------------------ main
 def main():
     global OUT, TABLES, FIGS, ARGS
@@ -881,6 +1051,8 @@ def main():
     FIGS.mkdir(parents=True, exist_ok=True)
 
     body_start = len(LINES)
+    section_warm(ARGS.res)
+    section_cold(ARGS.res)
     section_run(ARGS.logs)
     section_gpu_timeline(ARGS.logs)
     base_pts = section_baseline(ARGS.res, ARGS.h200_53)
@@ -902,6 +1074,7 @@ def main():
     say(f"Generated {datetime.now():%Y-%m-%d %H:%M} from `{ARGS.res}` and `{ARGS.logs}` by `jobs/make_report.py`. "
         "Tables are also saved as CSV in `tables/`.")
     say("")
+    section_summary(ARGS.res)
     section_frontier([("cosine (baseline)", base_pts), ("learned scorer", learned_pts), *pipe_curves])
     ops = Path(ARGS.res) / "cache_metrics" / "operating_points.csv"
     if ops.exists():

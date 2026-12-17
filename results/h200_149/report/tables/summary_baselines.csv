@@ -1,0 +1,5 @@
+protocol,role,setup,correct %,wrong %,judge calls / query
+"warm (canonical cache, 311 paraphrases)",baseline 1,"cosine, top-3",29.260450160771708,2.8938906752411575,0.0
+"warm (canonical cache, 311 paraphrases)",best improvement,"cosine+slots + Qwen3-4B judge (blend), top-3",75.56270096463022,1.9292604501607717,1.697749196141479
+"cold (empty cache, 460-query streams)",baseline 2,"cosine @ 0.87, top-3",18.40666666666667,13.333333333333334,0.0
+"cold (empty cache, 460-query streams)",best improvement,"cosine+slots + Qwen3-4B judge, top-3",55.21666666666667,3.55,0.908

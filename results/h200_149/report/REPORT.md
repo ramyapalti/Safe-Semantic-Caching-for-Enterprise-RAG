@@ -1,6 +1,16 @@
 # SafeCache on the H200: results report
 
-Generated 2026-12-14 03:47 from `results/h200_149` and `logs/h200_149` by `jobs/make_report.py`. Tables are also saved as CSV in `tables/`.
+Generated 2026-12-17 15:56 from `results/h200_149` and `logs/h200_149` by `jobs/make_report.py`. Tables are also saved as CSV in `tables/`.
+
+## Summary: baselines and the best improvement
+Warm: held-out correct and wrong hits as % of queries at a 2% wrong-hit budget (5 folds by look-alike family). Cold: % of all queries on the 460-query streams, mean over seeds. Details in sections A and B.
+
+| protocol | role | setup | correct % | wrong % | judge calls / query |
+|---|---|---|---|---|---|
+| warm (canonical cache, 311 paraphrases) | baseline 1 | cosine, top-3 | 29.3 | 2.9 | 0.0 |
+| warm (canonical cache, 311 paraphrases) | best improvement | cosine+slots + Qwen3-4B judge (blend), top-3 | 75.6 | 1.9 | 1.7 |
+| cold (empty cache, 460-query streams) | baseline 2 | cosine @ 0.87, top-3 | 18.4 | 13.3 | 0.0 |
+| cold (empty cache, 460-query streams) | best improvement | cosine+slots + Qwen3-4B judge, top-3 | 55.2 | 3.5 | 0.9 |
 
 ## 0. Headline: correct vs unsafe answers, every method on the same streams
 Best correct-hit share with mean wrong share under each cap. Settings are picked on the same streams they are scored on, so this is optimistic; the held-out table below (section 8b) is the one to quote.
@@ -25,6 +35,165 @@ Held-out version (the number to quote): setting picked on half the question fami
 | learned | 0.020 | 0.029 | 0.000 | 0.176 | 0.009 | 0.190 | learned_c0.02 |
 | learned | 0.050 | 0.139 | 0.000 | 0.255 | 0.032 | 0.075 | learned_c0.05 |
 
+## A. Warm cache: Baseline 1 (cosine, top-3) and improvements
+Cache = the 149 canonical questions; queries = 311 paraphrases. Held-out: the operating point is picked on 4 of 5 look-alike-family folds and scored on the 5th. Cells are % of queries.
+
+### A0–A1. Baseline and scorer families (W0, W1; top-3, no judge)
+`cosine` is Baseline 1. The two best at the 2% budget feed the judge (`top_scorers.json`).
+
+| scorer | recall@3 % | correct@1% | wrong@1% | correct@2% | wrong@2% | correct@5% | wrong@5% |
+|---|---|---|---|---|---|---|---|
+| cosine+slots | 97.1 | 29.6 | 1.6 | 49.8 | 2.3 | 69.5 | 5.1 |
+| learned LR+slots | 97.1 | 18.3 | 1.0 | 43.7 | 2.3 | 65.3 | 4.8 |
+| learned +ColBERT+slots | 97.1 | 27.0 | 1.0 | 43.4 | 1.9 | 65.0 | 5.1 |
+| learned dense-only feats | 97.1 | 32.5 | 1.3 | 37.3 | 1.6 | 64.0 | 5.1 |
+| ColBERT+slots | 97.1 | 17.7 | 1.6 | 34.4 | 2.6 | 50.5 | 5.1 |
+| cross-encoder+slots | 97.1 | 11.9 | 1.3 | 30.9 | 2.6 | 47.9 | 6.1 |
+| cosine | 97.1 | 19.9 | 1.6 | 29.3 | 2.9 | 56.3 | 5.1 |
+| centred cosine | 97.1 | 18.3 | 1.6 | 28.0 | 3.2 | 52.1 | 4.8 |
+| cross-encoder | 97.1 | 11.3 | 1.6 | 19.9 | 1.6 | 39.5 | 6.1 |
+| ColBERT | 97.1 | 14.1 | 1.0 | 19.0 | 2.9 | 39.9 | 4.8 |
+| learned LR | 97.1 | 9.3 | 1.9 | 17.7 | 1.9 | 44.1 | 4.8 |
+| learned +ColBERT | 97.1 | 11.3 | 1.9 | 17.0 | 2.3 | 43.1 | 4.5 |
+| sparse (wJaccard) | 97.1 | 8.4 | 1.9 | 12.2 | 4.2 | 20.3 | 6.4 |
+| learned no-slot-feat | 97.1 | 9.0 | 1.9 | 12.2 | 1.9 | 34.7 | 5.1 |
+
+![scorer families](figures/w1_scorer_families_plots_scorers_frontier.png)
+
+### A2. Scorer + judge (W2, Qwen3-4B vLLM fp16, top-5)
+`scorer+judge` = blend or band, whichever wins on the training folds.
+
+| scorer | method | correct@1% | correct@2% | correct@5% |
+|---|---|---|---|---|
+| cosine | judge | 29.3 | 61.1 | 61.1 |
+| cosine | scorer | 19.9 | 29.6 | 56.6 |
+| cosine | scorer+judge | 50.8 | 68.2 | 80.7 |
+| cosine+slots | judge | 29.3 | 61.1 | 61.1 |
+| cosine+slots | scorer | 29.6 | 49.8 | 69.8 |
+| cosine+slots | scorer+judge | 63.0 | 75.6 | 83.3 |
+| learned LR+slots | judge | 29.3 | 61.1 | 61.1 |
+| learned LR+slots | scorer | 18.6 | 43.7 | 65.3 |
+| learned LR+slots | scorer+judge | 63.0 | 66.2 | 82.0 |
+
+### A2. Scorer + judge (W2, Qwen3-4B vLLM fp16, top-3)
+`scorer+judge` = blend or band, whichever wins on the training folds.
+
+| scorer | method | correct@1% | correct@2% | correct@5% |
+|---|---|---|---|---|
+| cosine | judge | 29.3 | 61.1 | 61.1 |
+| cosine | scorer | 19.9 | 29.6 | 56.6 |
+| cosine | scorer+judge | 50.8 | 68.2 | 80.7 |
+| cosine+slots | judge | 29.3 | 61.1 | 61.1 |
+| cosine+slots | scorer | 29.6 | 49.8 | 69.5 |
+| cosine+slots | scorer+judge | 62.1 | 75.6 | 83.3 |
+| learned LR+slots | judge | 29.3 | 61.1 | 61.1 |
+| learned LR+slots | scorer | 18.3 | 44.1 | 65.3 |
+| learned LR+slots | scorer+judge | 63.0 | 66.2 | 82.3 |
+
+![families with and without the judge](figures/w2_families_judge_families_judge_Qwen3-4B.png)
+
+### A3. Prompt variants and stored phrasings (W3)
+Needs a GPU (`configs/experiments/w3_prompt_variants.yaml`); see section 7 when it has run.
+
+### A4. Judge quantization (W4): sections 9 and 13 below (`results/h200_149/judge_canon`).
+
+### A5. Blend vs band operating point (W5)
+Judge Qwen/Qwen3-4B (vllm-none-fp16), cosine+slots (BGE-M3 dense cosine, candidate dropped when the slot rule fires), wrong-hit cap 2%.
+
+| policy | a | threshold | floor | correct_pct | wrong_pct | judge_calls_per_query | heldout_correct_pct | lo | hi | tau | K |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| blend | 0.250 | 0.597 | 0.000 | 73.633 | 1.608 | 2.463 | 73.633 |  |  |  |  |
+| band |  |  |  | 61.415 | 1.929 | 1.296 | 60.450 | 0.519 | 0.877 | 0.050 | 3.000 |
+
+### A6. Checks ablation without a judge (W6, held-out)
+`fam_oracle` uses the true look-alike families (an upper bound); `fam_auto` finds them automatically.
+
+| filter | learned scorer | correct@1% | correct@2% | correct@5% |
+|---|---|---|---|---|
+| fam_auto | False | 2.4 | 3.5 | 11.5 |
+| fam_auto | True | 8.7 | 22.8 | 37.0 |
+| fam_oracle | False | 63.5 | 80.7 | 91.1 |
+| fam_oracle | True | 77.4 | 83.3 | 90.9 |
+| none | False | 1.3 | 2.4 | 7.4 |
+| none | True | 5.2 | 17.2 | 26.7 |
+| slots | False | 20.9 | 24.6 | 40.9 |
+| slots | True | 20.4 | 30.6 | 53.5 |
+| slots+fam_auto | False | 20.6 | 23.9 | 49.8 |
+| slots+fam_auto | True | 25.9 | 38.7 | 59.8 |
+| slots+fam_oracle | False | 63.7 | 80.7 | 90.6 |
+| slots+fam_oracle | True | 77.0 | 83.9 | 91.5 |
+
+## B. Cold cache: Baseline 2 (cosine, top-3) and improvements
+The cache starts empty and fills as queries miss. bench = 460-query streams (every phrasing once); zipf = 5,000 queries with popularity shifts and a size limit, counted after the first 1,000.
+
+### B0. Baseline 2: cosine threshold sweep, top-3 (C0, 5 seeds)
+
+| threshold | correct % | wrong % |
+|---|---|---|
+| 0.70 | 34.5 | 37.9 |
+| 0.75 | 33.5 | 30.3 |
+| 0.80 | 28.9 | 24.7 |
+| 0.85 | 21.0 | 17.0 |
+| 0.87 | 18.1 | 13.8 |
+| 0.90 | 12.2 | 10.2 |
+| 0.92 | 9.6 | 6.3 |
+| 0.95 | 4.7 | 2.7 |
+| 0.98 | 0.2 | 0.0 |
+
+![cosine sweep](figures/figures_2_precision_vs_coverage.png)
+
+### B1–B2. Families with and without the judge (C1, bench, top-5, 3 seeds)
+No judge: `cosine@0.87`, `cosine+slots@0.87`, learned `scorer` with the automatic look-alike check (`family_auto`). With the Qwen3-4B judge (min of both prompts): `baseline` = cosine + judge, `judge4B@2%` = the same with a stricter P(Yes) threshold, `ours` = cosine + slots + judge.
+
+| setup | correct % | wrong % | judge calls / query | saved s / query |
+|---|---|---|---|---|
+| cosine@0.87 | 18.41 | 13.33 | 0.00 | 0.55 |
+| cosine+slots@0.87 | 22.39 | 3.62 | 0.00 | 0.67 |
+| scorer+family_auto | 19.93 | 3.69 | 0.00 | 0.60 |
+| scorer+slots+family_auto | 30.43 | 4.42 | 0.00 | 0.91 |
+| baseline | 51.96 | 5.65 | 1.11 | 1.50 |
+| judge4B@2% | 43.70 | 2.61 | 1.41 | 1.24 |
+| ours | 55.51 | 3.69 | 0.99 | 1.62 |
+
+### B1–B2. Families with and without the judge (C1, bench, top-3, 3 seeds)
+No judge: `cosine@0.87`, `cosine+slots@0.87`, learned `scorer` with the automatic look-alike check (`family_auto`). With the Qwen3-4B judge (min of both prompts): `baseline` = cosine + judge, `judge4B@2%` = the same with a stricter P(Yes) threshold, `ours` = cosine + slots + judge.
+
+| setup | correct % | wrong % | judge calls / query | saved s / query |
+|---|---|---|---|---|
+| cosine@0.87 | 18.41 | 13.33 | 0.00 | 0.55 |
+| cosine+slots@0.87 | 22.39 | 3.62 | 0.00 | 0.67 |
+| scorer+family_auto | 19.85 | 3.77 | 0.00 | 0.60 |
+| scorer+slots+family_auto | 30.51 | 4.20 | 0.00 | 0.92 |
+| baseline | 51.74 | 5.58 | 1.04 | 1.50 |
+| judge4B@2% | 43.48 | 2.68 | 1.26 | 1.24 |
+| ours | 55.22 | 3.55 | 0.91 | 1.61 |
+
+![cold bench](figures/c1_families_judge_plots_cold_bench.png)
+
+![cache hold](figures/c1_families_judge_plots_cold_capacity.png)
+
+### B5–B6. Cache hold %, eviction and spot checks (C2)
+
+| setup | spot | correct % | wrong % | spot-checked % | saved s / query |
+|---|---|---|---|---|---|
+| baseline | none | 51.96 | 5.65 | 0.00 | 1.50 |
+| baseline | random 2% | 50.80 | 5.51 | 1.38 | 1.47 |
+| baseline | sure but alone | 30.51 | 5.22 | 22.03 | 0.84 |
+| baseline | judge unsure | 40.72 | 2.32 | 15.50 | 1.17 |
+| ours | none | 55.51 | 3.69 | 0.00 | 1.62 |
+| ours | random 2% | 54.42 | 3.55 | 1.38 | 1.58 |
+| ours | sure but alone | 32.39 | 3.48 | 23.33 | 0.90 |
+| ours | judge unsure | 42.83 | 1.16 | 15.72 | 1.24 |
+
+![cold_spotchecks](figures/c2_capacity_spotchecks_plots_cold_spotchecks.png)
+
+![cold_policies_scorer_slots_family_auto](figures/c2_capacity_spotchecks_plots_cold_policies_scorer_slots_family_auto.png)
+
+### B7. Latency, TTFT and memory on the H200 (C3)
+Batch-1 judge time per candidate is the time to the first (and only) token the judge needs.
+
+![cold latency](figures/c3_judge_precision_latency_plots_cold_latency.png)
+
 ## 1. Run status and environment
 | stage | status | minutes | gpu_used_before_mb | gpu_util_before_pct | start |
 |---|---|---|---|---|---|
@@ -38,6 +207,8 @@ Held-out version (the number to quote): setting picked on half the question fami
 | judge | OK | 25.3 | 0 | 0 | 2026-12-14T03:19:27+00:00 |
 | scaling | OK | 2.0 | 0 | 0 | 2026-12-14T03:44:43+00:00 |
 | cachebench | OK | 0.8 | 0 | 0 | 2026-12-14T03:46:42+00:00 |
+| report | OK | 0.0 | 0 | 0 | 2026-12-14T03:47:30+00:00 |
+| dashboard | OK | 0.0 | 0 | 0 | 2026-12-14T03:47:31+00:00 |
 
 **1 failed step(s)** (see `logs/h200_149/<stage>.log`):
 
@@ -81,6 +252,7 @@ Memory includes other users' processes on the shared card; `peak_above_baseline`
 | judge | 25.27 | 0.00 | 18.31 | 18.31 | 11.52 | 171.05 |
 | scaling | 1.97 | 0.00 | 5.86 | 5.86 | 15.31 | 175.01 |
 | cachebench | 0.80 | 0.00 | 5.05 | 5.05 | 10.85 | 131.25 |
+| report | 0.02 | 0.00 | 0.00 | 0.00 | 0.00 | 81.79 |
 
 ## 3. Baseline: plain cosine threshold (149 questions, 460-query streams)
 Source: `../cuda_fp32_torch/2026-12-14_022342_baseline_summary.csv` (5 seeds).
@@ -986,7 +1158,7 @@ Roofline points (FLOPs ~ 2 x params x tokens, bytes ~ weights read once: estimat
 
 ![roofline.png](figures/profile_roofline.png)
 
-torch.profiler traces (open in https://ui.perfetto.dev): [hit_path_embed_bf16.json](../profile/traces/hit_path_embed_bf16.json), [hit_path_embed_fp32.json](../profile/traces/hit_path_embed_fp32.json), [judge_hf-int8-fp16_b1.json](../profile/traces/judge_hf-int8-fp16_b1.json), [judge_hf-nf4-fp16_b1.json](../profile/traces/judge_hf-nf4-fp16_b1.json), [judge_hf-none-fp16_b1.json](../profile/traces/judge_hf-none-fp16_b1.json)
+torch.profiler traces (open in https://ui.perfetto.dev): [hit_path_embed_bf16.json](../profile/traces/hit_path_embed_bf16.json), [hit_path_embed_fp32.json](../profile/traces/hit_path_embed_fp32.json), [judge_hf-nf4-fp16_b1.json](../profile/traces/judge_hf-nf4-fp16_b1.json), [judge_hf-none-fp16_b1.json](../profile/traces/judge_hf-none-fp16_b1.json)
 
 ## 13. Baseline vs optimized (README section 4, slides 9-11)
 Baseline per model = HF transformers fp16 (`hf-none-fp16`). Ratios > 1 mean better than that baseline (speedup = baseline p50 / p50; memory saving = baseline / value). Task metric = held-out correct share at <= 2% wrong, `learned LR+slots` + judge; delta in percentage points vs the baseline precision.

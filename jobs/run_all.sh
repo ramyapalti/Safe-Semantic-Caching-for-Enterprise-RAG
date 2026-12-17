@@ -4,6 +4,10 @@
 #   QUICK=1 bash jobs/run_all.sh                 # ~20-30 min smoke test: 1 seed, 1 judge model -> results/h200_149_quick
 #   bash jobs/run_all.sh judge report            # only some stages (in the order given)
 #   FORCE=1 bash jobs/run_all.sh baseline        # re-run a stage already marked done
+#   CPU_ONLY=1 bash jobs/run_all.sh              # no GPU (grader quickstart, ~5 min): every configs/experiments/*.yaml
+#                                                # with --cpu-only (replays the committed H200 embeddings and judge
+#                                                # scores into results/h200_149/{warm,cold}), then the report and the
+#                                                # static dashboard. Same numbers as the H200 run.
 #
 # Stages (default order):
 #   preflight  nvidia-smi, package versions, check_env, unit tests                         (always runs)
@@ -47,6 +51,18 @@ BASE_CFG="${BASE_CFG:-h200_shared_149.yaml}"   # what the per-run config extends
 export PYTHONPATH="$MAIN/src:$MAIN${PYTHONPATH:+:$PYTHONPATH}"   # safecache lives in src/
 export HF_HOME="${HF_HOME:-$MAIN/.hf}" VLLM_CACHE_ROOT="${VLLM_CACHE_ROOT:-$MAIN/.cache/vllm}"
 export VLLM_WORKER_MULTIPROC_METHOD=spawn TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1
+
+if [ "${CPU_ONLY:-0}" = 1 ]; then
+  # Rebuild every table and figure from committed embeddings and judge scores; GPU-only steps are listed as skipped.
+  [ -x "$PY" ] || PY=python
+  RES=results/h200_149
+  set -e
+  "$PY" -m scripts.run_experiment configs/experiments/*.yaml --cpu-only
+  "$PY" jobs/make_report.py --res "$RES" --logs logs/h200_149 --l4 results/gcp_l4_149 --h200-53 results/h200/cuda_fp32_torch
+  "$PY" jobs/export_dashboard.py --res "$RES" --logs logs/h200_149
+  echo "report: $RES/report/REPORT.md   dashboard: $RES/dashboard/index.html"
+  exit 0
+fi
 
 if [ "$QUICK" = 1 ]; then
   TAG=h200_149_quick
