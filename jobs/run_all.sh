@@ -4,7 +4,7 @@
 #   QUICK=1 bash jobs/run_all.sh                 # ~20-30 min smoke test: 1 seed, 1 judge model -> results/h200_149_quick
 #   bash jobs/run_all.sh judge report            # only some stages (in the order given)
 #   FORCE=1 bash jobs/run_all.sh baseline        # re-run a stage already marked done
-#   CPU_ONLY=1 bash jobs/run_all.sh              # no GPU (grader quickstart, ~5 min): every configs/experiments/*.yaml
+#   CPU_ONLY=1 bash jobs/run_all.sh              # no GPU (grader quickstart): downloads BGE-M3 once, then every configs/experiments/*.yaml
 #                                                # with --cpu-only (replays the committed H200 embeddings and judge
 #                                                # scores into results/h200_149/{warm,cold}), then the report and the
 #                                                # static dashboard. Same numbers as the H200 run.
@@ -57,6 +57,10 @@ if [ "${CPU_ONLY:-0}" = 1 ]; then
   [ -x "$PY" ] || PY=python
   RES=results/h200_149
   set -e
+  if [ ! -f models/bge-m3/colbert_linear.pt ]; then   # BGE-M3 with its sparse/ColBERT heads (~2.3 GB, once)
+    echo ">> downloading BAAI/bge-m3 -> models/bge-m3"
+    "$PY" -c "from huggingface_hub import snapshot_download; snapshot_download('BAAI/bge-m3', local_dir='models/bge-m3', ignore_patterns=['onnx/*', '*.onnx'])"
+  fi
   "$PY" -m scripts.run_experiment configs/experiments/*.yaml --cpu-only
   "$PY" jobs/make_report.py --res "$RES" --logs logs/h200_149 --l4 results/gcp_l4_149 --h200-53 results/h200/cuda_fp32_torch
   "$PY" jobs/export_dashboard.py --res "$RES" --logs logs/h200_149
