@@ -187,4 +187,4 @@ deliverables/           final report PDF and presentation
 
 ## 10. AI use disclosure
 
-> TODO (team): fill in following the HPML AI Use Policy, and add the same block as an appendix to the report. It must state which AI tools were used and for what: for example, Claude Code was used to merge the branches, adapt scripts to configs, and write plotting and documentation code (see the `Co-Authored-By: Claude` trailers in the history).
+> TODO (team): fill in following the HPML AI Use Policy, and add the same block as an appendix to the report. It must state which AI tools were used and for what: for example, Claude Code was used to merge the branches, adapt scripts to configs, and write plotting and documentation code.

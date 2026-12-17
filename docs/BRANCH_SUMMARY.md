@@ -6,12 +6,12 @@ This page is for the team. It records where each part of SafeCache came from, so
 
 | Branch | Author(s) | Relation to `gpu-pipeline` | How it was merged |
 |---|---|---|---|
-| `judge` | Ramya (ramya-rp3402, Ramyasri Palti) | `gpu-pipeline` started as `judge` (8ea624a) | base |
+| `judge` | Ramya (ramya-rp3402, Ramyasri Palti) | `gpu-pipeline` started as `judge` (8ea624a on GitHub; 22d6033 here after the commit messages were cleaned) | base |
 | `judge-gpu-runs`, `h200`, `main` | Ramya, starship204 | already inside `judge` | nothing to do |
-| `sv-main` | Shubham Anil Varma | 12 commits on top of `judge`. It already contains `warm-cache-ablation` and `scoring-experiments` | `git merge --no-ff` (clean), commit 7b59539 |
+| `sv-main` | Shubham Anil Varma | 12 commits on top of `judge`. It already contains `warm-cache-ablation` and `scoring-experiments` | `git merge --no-ff` (clean), commit 969b08f |
 | `warm-cache-ablation`, `scoring-experiments` | Shubham Anil Varma | inside `sv-main` | through `sv-main` |
-| `h200_testing_1512` | Rishabh Karmakar | 3 commits on top of `judge` | `git merge --no-ff` (clean), commit 973afc0 |
-| `pipeline` | starship204 (one commit by Shubham) | forked early (14ef3d2). Its `safecache/` is older than `judge`'s | files that exist only on `pipeline` were copied with `Co-authored-by` trailers, commit 3fe8232 |
+| `h200_testing_1512` | Rishabh Karmakar | 3 commits on top of `judge` | `git merge --no-ff` (clean), commit 8637872 |
+| `pipeline` | starship204 (one commit by Shubham) | forked early (14ef3d2). Its `safecache/` is older than `judge`'s | files that exist only on `pipeline` were copied with `Co-authored-by` trailers, commit ae18a13 |
 
 A merge keeps each author's original commits in the history. For `pipeline`, the copied files carry a `Co-authored-by` trailer for starship204.
 
