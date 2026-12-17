@@ -12,8 +12,9 @@ ALL = "all"   # Step 3: one shared partition. Step 4 replaces this with scope pa
 SCORERS = ("cosine", "learned")
 
 class SafeCache:
-    def __init__(self, cfg, auth, ver, store=None):
+    def __init__(self, cfg, auth, ver, store=None, verifier=None):
         self.cfg, self.auth, self.ver = cfg, auth, ver
+        self.verifier = verifier   # optional second check on each cosine candidate (safecache/verify.py); None = cosine only
         s = cfg.get("store", {})
         self.store = store or Store(
             cfg["embedding"]["dims"],
@@ -52,18 +53,22 @@ class SafeCache:
         p = self.cfg["prefilter"]
         results = self.store.search(ALL, req.embedding, p["top_k"])
         best_score = results[0][1] if results else None
+        rejected = 0
         for entry_id, score in results:
             if score < p["cosine_threshold"]:
                 break
             e = self.store.get(entry_id)
             if e["status"] != "live":
                 continue
+            if self.verifier is not None and not self.verifier.accept(req.question, e["question"], e["answer"])[0]:
+                rejected += 1
+                continue                               # try the next-best candidate
             return LookupResult(
                 "CANDIDATE",
                 Candidate(e["answer"], e["dependencies"], e["valid_until"], score, e["question"]),
                 best_score=best_score,
             )
-        return LookupResult("MISS", miss_reason="no_match", best_score=best_score)
+        return LookupResult("MISS", miss_reason="judge_reject" if rejected else "no_match", best_score=best_score)
 
     def _lookup_learned(self, req):
         """Score every live top_k candidate; serve the most likely one if it clears the threshold."""

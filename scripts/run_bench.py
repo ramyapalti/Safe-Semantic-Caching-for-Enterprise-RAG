@@ -52,19 +52,20 @@ def stats(values):
     }
 
 
-def build_cache(mode, cfg, auth, ver):
+def build_cache(mode, cfg, auth, ver, verifier=None):
     if mode == "none":
         return NoCache()
     if mode == "exact":
         return ExactCache(auth, ver)
-    return SafeCache(cfg, auth, ver)
+    return SafeCache(cfg, auth, ver, verifier=verifier)
 
 
 SAFECACHE_MODES = ("cosine", "learned")
 
 
-def run_stream(name, queries_file, cfg, mode="cosine", embedder=None, seed=None, qids=None):
-    """qids: if given, only queries for these question ids are replayed (held-out family tests)."""
+def run_stream(name, queries_file, cfg, mode="cosine", embedder=None, seed=None, qids=None, verifier=None):
+    """qids: if given, only queries for these question ids are replayed (held-out family tests).
+    verifier: optional second check on each cosine candidate (safecache/verify.py make_verifier)."""
     apply_overrides(cfg)
     if mode in SAFECACHE_MODES:
         cfg.setdefault("match", {})["scorer"] = mode
@@ -72,7 +73,7 @@ def run_stream(name, queries_file, cfg, mode="cosine", embedder=None, seed=None,
     auth = AuthProvider(paths["acl"])
     ver = VersionProvider(paths["acl"])
     table = MissAnswerTable(paths["miss_answers"], cfg["miss"]["latency_seconds"])
-    cache = build_cache(mode, cfg, auth, ver)
+    cache = build_cache(mode, cfg, auth, ver, verifier)
 
     rows = []
     stored_qids = set()

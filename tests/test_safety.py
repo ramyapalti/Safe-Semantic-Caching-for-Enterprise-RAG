@@ -123,3 +123,20 @@ def test_recheck_blocks_other_tenant(env):
     cache.write(entry())
     s = serve(cache, auth, ver, table, request(auth, "u_b"), qid="q1", cfg=CFG)
     assert not s.hit and s.blocked and s.miss_reason == "access_changed"
+
+class _Verifier:
+    def __init__(self, ok):
+        self.ok = ok
+
+    def accept(self, question, cached_question, cached_answer):
+        return self.ok, {}
+
+
+@pytest.mark.parametrize("ok, expected", [(True, ("CANDIDATE", None)), (False, ("MISS", "judge_reject"))])
+def test_verifier_gates_candidates(env, ok, expected):
+    """The optional verifier (slot rules, judge) runs on each cosine candidate; a rejection ends as a miss."""
+    _, auth, ver, _ = env
+    cache = SafeCache(CFG, auth, ver, verifier=_Verifier(ok))
+    cache.write(entry())
+    r = cache.lookup(request(auth, "u_a"))
+    assert (r.status, r.miss_reason) == expected
