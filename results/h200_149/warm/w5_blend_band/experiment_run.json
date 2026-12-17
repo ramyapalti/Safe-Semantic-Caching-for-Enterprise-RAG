@@ -1,0 +1,42 @@
+{
+ "experiment": "configs/experiments/w5_blend_band.yaml",
+ "title": "Warm cache: P(Yes) gate as blend, band or floor",
+ "vars": {
+  "judge_dir": "results/h200_149/judge_canon",
+  "bands_dir": "results/h200_149/bands",
+  "tags": [
+   "vllm-none-fp16",
+   "vllm-fp8-fp16"
+  ],
+  "fit_model": "Qwen3-4B",
+  "fit_tag": "vllm-none-fp16",
+  "fit_cap": 0.02,
+  "out": "results/h200_149/warm/w5_blend_band",
+  "config": "configs/experiments/w5_blend_band.yaml"
+ },
+ "git_commit": "2a0c38a",
+ "finished": "2026-12-17T15:44:00",
+ "ok": true,
+ "steps": [
+  {
+   "command": "python -m scripts.eval_canon_variants --config configs/experiments/w5_blend_band.yaml --dir results/h200_149/judge_canon --tags vllm-none-fp16 vllm-fp8-fp16",
+   "rc": 0,
+   "seconds": 22.4
+  },
+  {
+   "command": "python -m scripts.eval_canon_floor --config configs/experiments/w5_blend_band.yaml --dir results/h200_149/judge_canon --tags vllm-none-fp16 vllm-fp8-fp16",
+   "rc": 0,
+   "seconds": 12.7
+  },
+  {
+   "command": "python -m scripts.plot_bands --dir results/h200_149/bands",
+   "rc": 0,
+   "seconds": 0.6
+  },
+  {
+   "command": "python -m scripts.fit_gate3_config --config configs/experiments/w5_blend_band.yaml --dir results/h200_149/judge_canon --model Qwen3-4B --tag vllm-none-fp16 --cap 0.02 --out results/h200_149/warm/w5_blend_band/gate3_Qwen3-4B_vllm-none-fp16.json",
+   "rc": 0,
+   "seconds": 12.2
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# Warm cache, supporting ablation (sv-main): which checks between the cosine shortlist and a hit? Every combination of
+# learned scorer, slot rules, automatic and oracle look-alike checks, with and without Qwen3 judges (3 prompts).
+# Warm cache here = every other phrasing cached (as scripts/diagnostic.py). The no-judge grid runs on CPU; the judges
+# need a GPU or Apple MPS (judge scores are cached under results/local/warm/judge_cache).
+# The no-judge grid uses CPU embeddings; numbers do not depend on the GPU.
+extends: ../local_149.yaml
+experiment:
+  title: "Warm cache: checks ablation (slots, look-alike checks, scorer) x judge size"
+  structure: "Baseline 1 / supporting ablation"
+  needs: cpu
+  vars:
+    judges: [Qwen/Qwen3-0.6B, Qwen/Qwen3-1.7B, Qwen/Qwen3-4B]
+    out: results/h200_149/warm/w6_checks_ablation
+  steps:
+    - {module: scripts.warm_ablation, args: {config: "{config}", no-judge: true, out: "{out}"}}
+    - {module: scripts.warm_ablation, args: {config: "{config}", judges: "{judges}", out: "{out}"}, needs: gpu}

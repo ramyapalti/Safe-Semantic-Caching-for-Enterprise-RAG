@@ -1,0 +1,34 @@
+{
+  "judge": {
+    "model": "Qwen/Qwen3-4B",
+    "reference_tag": "vllm-none-fp16",
+    "prompt_id": "34cc415d76"
+  },
+  "scorer": "cosine+slots (BGE-M3 dense cosine, candidate dropped when the slot rule fires)",
+  "cache": "149 canonical questions, top-5 dense candidates",
+  "wrong_hit_cap": 0.02,
+  "blend": {
+    "a": 0.25,
+    "threshold": 0.5974576271186441,
+    "floor": 0.0
+  },
+  "blend_fit": {
+    "correct_pct": 73.63344051446946,
+    "wrong_pct": 1.607717041800643,
+    "judge_calls_per_query": 2.463022508038585,
+    "heldout_correct_pct": 73.63344051446946
+  },
+  "band": {
+    "lo": 0.5191342830657959,
+    "hi": 0.8768481016159058,
+    "tau": 0.05,
+    "K": 3
+  },
+  "band_fit": {
+    "correct_pct": 61.41479099678456,
+    "wrong_pct": 1.929260450160772,
+    "judge_calls_per_query": 1.2958199356913183,
+    "heldout_correct_pct": 60.450160771704184
+  },
+  "notes": "Fitted on all 311 paraphrase queries (in-sample, optimistic); held-out number from 5 family folds. Constants are absolute values on the BGE-M3 cosine scale: re-fit if encoder, slot rule, judge model or prompt change. Fit on one dataset only."
+}

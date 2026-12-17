@@ -1,0 +1,22 @@
+# Improvement 5, warm cache: how to use P(Yes). Band (judge only in the unsure cosine band), blend (a*P(Yes) + (1-a)*score),
+# veto gate, and a hard P(Yes) floor; judge quality per cosine band; the fitted operating point. CPU, from saved judge scores.
+extends: ../local_149.yaml
+experiment:
+  title: "Warm cache: P(Yes) gate as blend, band or floor"
+  structure: "Baseline 1 / improvement: blend vs band"
+  needs: cpu
+  vars:
+    judge_dir: results/h200_149/judge_canon
+    bands_dir: results/h200_149/bands
+    tags: [vllm-none-fp16, vllm-fp8-fp16]
+    fit_model: Qwen3-4B
+    fit_tag: vllm-none-fp16
+    fit_cap: 0.02
+    out: results/h200_149/warm/w5_blend_band
+  steps:
+    - {module: scripts.eval_canon_variants, args: {config: "{config}", dir: "{judge_dir}", tags: "{tags}"}}
+    - {module: scripts.eval_canon_floor, args: {config: "{config}", dir: "{judge_dir}", tags: "{tags}"}}
+    - {module: scripts.plot_bands, args: {dir: "{bands_dir}"}}
+    - module: scripts.fit_gate3_config
+      args: {config: "{config}", dir: "{judge_dir}", model: "{fit_model}", tag: "{fit_tag}", cap: "{fit_cap}",
+             out: "{out}/gate3_{fit_model}_{fit_tag}.json"}

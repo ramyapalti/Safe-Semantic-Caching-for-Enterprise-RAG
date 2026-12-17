@@ -1,0 +1,16 @@
+# Improvement 3, warm cache: judge prompt wording, judge size and how many phrasings are stored per question.
+# Code from the pipeline branch (scripts/h200_experiments.py): parts checks (prompt variants q_current, q_short,
+# q_minimal, q_fewshot, a_current, a_short, qa_combined), sizes (Qwen3 0.6B / 1.7B / 4B) and phrasings (phrasings stored).
+# Needs a GPU for the judge (~1 h on an H200 for Qwen3-4B). Writes results/h200_pipeline_suite/ (figures, summary.json).
+extends: ../h200_shared_149.yaml
+experiment:
+  title: "Warm cache: judge prompt variants, judge sizes, phrasings stored per question"
+  structure: "Baseline 1 / improvement: prompts and data structure"
+  needs: gpu
+  vars:
+    judge: Qwen/Qwen3-4B
+    parts: checks,sizes,phrasings
+    out: results/h200_pipeline_suite
+  steps:
+    - module: scripts.h200_experiments
+      args: {config: "{config}", judge: "{judge}", parts: "{parts}", cache-dir: "{out}/judge_cache"}

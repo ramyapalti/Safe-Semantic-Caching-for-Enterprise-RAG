@@ -1,0 +1,24 @@
+{
+ "top": [
+  "cosine+slots",
+  "learned LR+slots"
+ ],
+ "ranked_by": "held-out correct at 2% wrong",
+ "top_k": 3,
+ "correct": {
+  "cosine+slots": 0.4983922829581994,
+  "learned LR+slots": 0.43729903536977494,
+  "learned +ColBERT+slots": 0.4340836012861736,
+  "learned dense-only feats": 0.3729903536977492,
+  "ColBERT+slots": 0.3440514469453376,
+  "cross-encoder+slots": 0.3086816720257235,
+  "cosine": 0.29260450160771706,
+  "centred cosine": 0.2797427652733119,
+  "cross-encoder": 0.19935691318327975,
+  "ColBERT": 0.18971061093247588,
+  "learned LR": 0.17684887459807075,
+  "learned +ColBERT": 0.17041800643086816,
+  "sparse (wJaccard)": 0.12218649517684887,
+  "learned no-slot-feat": 0.12218649517684887
+ }
+}

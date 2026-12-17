@@ -13,7 +13,7 @@ Names (as in results/*/scorers_canon/summary.json):
   learned LR+slots, learned +ColBERT+slots                      the same, with the slot veto
   cross-encoder, cross-encoder+slots                            quora cross-encoder (needs the model; scored on top-k only)
 
-Selectors for --scorers (comma separated; names contain spaces, so quote them):
+Selectors for --scorers (comma separated, mixed freely; names contain spaces, so quote them):
   all          every name above
   shortlist    the judge sweep's three: cosine+slots, learned dense-only, learned LR+slots
   @file.json   names from a file written by `eval_scorers_canon --select-top N` ({"top": [...]}) or a JSON list
@@ -36,17 +36,20 @@ def canonical(name):
 
 
 def resolve(spec, default="all"):
-    """'all' | 'shortlist' | '@file.json' | 'a,b,c'  ->  list of names (aliases kept as given, so output keys match)."""
-    spec = (spec or default).strip()
-    if spec == "all":
-        return list(ALL)
-    if spec == "shortlist":
-        return list(SHORTLIST)
-    if spec.startswith("@"):
-        data = json.loads(Path(spec[1:]).read_text(encoding="utf-8"))
-        names = data["top"] if isinstance(data, dict) else data
-    else:
-        names = [s.strip() for s in spec.split(",") if s.strip()]
+    """Comma-separated items, each a name, 'all', 'shortlist' or '@file.json'  ->  list of names, in order, without
+    duplicates (aliases kept as given, so output keys match). Example: "cosine,@results/.../top_scorers.json"."""
+    names = []
+    for item in [x.strip() for x in (spec or default).split(",") if x.strip()]:
+        if item == "all":
+            got = list(ALL)
+        elif item == "shortlist":
+            got = list(SHORTLIST)
+        elif item.startswith("@"):
+            data = json.loads(Path(item[1:]).read_text(encoding="utf-8"))
+            got = data["top"] if isinstance(data, dict) else list(data)
+        else:
+            got = [item]
+        names += [n for n in got if n not in names]
     bad = [n for n in names if canonical(n) not in ALL]
     if bad:
         raise SystemExit(f"unknown scorer(s) {bad}; choose from {ALL} (or 'all', 'shortlist', '@file.json')")

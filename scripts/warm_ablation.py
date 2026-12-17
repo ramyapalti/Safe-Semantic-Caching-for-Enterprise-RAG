@@ -304,11 +304,13 @@ def main():
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--near", type=float, default=0.75, help="auto family: cosine for two entries to be look-alikes")
     ap.add_argument("--min-w", type=float, default=0.05, help="auto family: lowest sparse weight that counts")
+    ap.add_argument("--out", default=str(OUT), help="folder for the <timestamp>/ run folder (judge scores stay in "
+                                                    f"{CACHE}, which end_to_end.py reads)")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
     stamp = datetime.now().strftime("%Y-%m-%d_%H%M%S")
-    out = OUT / stamp
+    out = Path(args.out) / stamp
     out.mkdir(parents=True, exist_ok=True)
     d = setup(cfg, args.device, args.k, args.near, args.min_w)
 

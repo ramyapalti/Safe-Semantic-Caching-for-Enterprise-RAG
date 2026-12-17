@@ -1,0 +1,23 @@
+{
+ "experiment": "configs/experiments/w6_checks_ablation.yaml",
+ "title": "Warm cache: checks ablation (slots, look-alike checks, scorer) x judge size",
+ "vars": {
+  "judges": [
+   "Qwen/Qwen3-0.6B",
+   "Qwen/Qwen3-1.7B",
+   "Qwen/Qwen3-4B"
+  ],
+  "out": "results/h200_149/warm/w6_checks_ablation",
+  "config": "configs/experiments/w6_checks_ablation.yaml"
+ },
+ "git_commit": "2a0c38a",
+ "finished": "2026-12-17T15:44:28",
+ "ok": true,
+ "steps": [
+  {
+   "command": "python -m scripts.warm_ablation --config configs/experiments/w6_checks_ablation.yaml --no-judge --out results/h200_149/warm/w6_checks_ablation",
+   "rc": 0,
+   "seconds": 9.3
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+# Baseline 1, warm cache: plain cosine on the dense top-3 candidates, no judge.
+# Canonical cache: the cache holds the canonical phrasing of all 149 questions, the 311 other phrasings are the queries.
+# CPU only (BGE-M3 embeddings of 460 phrasings, about 20 s).
+extends: ../local_149.yaml
+experiment:
+  title: "Baseline 1 (warm cache): cosine, top-3 candidates"
+  structure: "Baseline 1"
+  needs: cpu
+  vars:
+    scorers: cosine
+    top_k: 3
+    out: results/h200_149/warm/w0_baseline_cosine_top3
+  steps:
+    - module: scripts.eval_scorers_canon
+      args: {config: "{config}", device: cpu, scorers: "{scorers}", top-k: "{top_k}", ce: none, out: "{out}"}
+    - module: scripts.plot_scorers
+      args: {dir: "{out}"}

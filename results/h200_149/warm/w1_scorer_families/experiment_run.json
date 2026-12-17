@@ -1,0 +1,27 @@
+{
+ "experiment": "configs/experiments/w1_scorer_families.yaml",
+ "title": "Warm cache: scorer families (14), top-2 selected",
+ "vars": {
+  "scorers": "all",
+  "top_k": 3,
+  "select_top": 2,
+  "select_cap": 0.02,
+  "out": "results/h200_149/warm/w1_scorer_families",
+  "config": "configs/experiments/w1_scorer_families.yaml"
+ },
+ "git_commit": "2a0c38a",
+ "finished": "2026-12-17T15:38:46",
+ "ok": true,
+ "steps": [
+  {
+   "command": "python -m scripts.eval_scorers_canon --config configs/experiments/w1_scorer_families.yaml --device cpu --scorers all --top-k 3 --select-top 2 --select-cap 0.02 --out results/h200_149/warm/w1_scorer_families",
+   "rc": 0,
+   "seconds": 21.2
+  },
+  {
+   "command": "python -m scripts.plot_scorers --dir results/h200_149/warm/w1_scorer_families",
+   "rc": 0,
+   "seconds": 0.5
+  }
+ ]
+}

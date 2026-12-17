@@ -1,0 +1,23 @@
+# Improvement 4, warm cache: judge precision and backend (HF fp16 / int8 / nf4, vLLM fp16 / fp8, AWQ / GPTQ checkpoints),
+# 4 Qwen models + Qwen3-8B. The GPU sweep is `bash scripts/run_canon_sweep.sh` (or jobs/run_all.sh stage canon); this
+# config rebuilds every table and figure from its saved judge scores, on CPU: held-out curves, accuracy per precision,
+# latency / TTFT, best settings. Writes into the sweep folder (summary/, plots/, summary_quant/, plots_quant/).
+extends: ../local_149.yaml
+experiment:
+  title: "Warm cache: judge quantization sweep (tables and plots from the H200 judge scores)"
+  structure: "Baseline 1 / improvement: quantization"
+  needs: cpu
+  vars:
+    out: results/h200_149/judge_canon
+  steps:
+    - {module: scripts.canon_heldout, args: {config: "{config}", dir: "{out}"}}
+    - {module: scripts.plot_canon_curves, args: {dir: "{out}"}}
+    - {module: scripts.plot_canon_quant, args: {dir: "{out}"}}
+    - {module: scripts.plot_canon_latency, args: {dir: "{out}"}}
+    - {module: scripts.plot_canon_top, args: {dir: "{out}", top: 3, models: 2}}
+    - {module: scripts.table_canon_best_config, args: {config: "{config}", dir: "{out}"}}
+    - {module: scripts.plot_canon_curves, args: {dir: "{out}", group: quant}}
+    - {module: scripts.plot_canon_quant, args: {dir: "{out}", group: quant}}
+    - {module: scripts.plot_canon_latency, args: {dir: "{out}", group: quant}}
+    - {module: scripts.plot_canon_top, args: {dir: "{out}", group: quant}}
+    - {module: scripts.table_canon_best_config, args: {config: "{config}", dir: "{out}", group: quant}}

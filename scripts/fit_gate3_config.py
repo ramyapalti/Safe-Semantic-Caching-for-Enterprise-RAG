@@ -3,6 +3,7 @@ and write it to a JSON config. Blend: a is fixed (default 0.25), threshold is pi
 In-sample numbers are optimistic; held-out (family folds) numbers are stored next to them.
   python -m scripts.fit_gate3_config --dir results/gcp_l4_149/judge_canon --model Qwen3-4B --tag vllm-none-fp16 --cap 0.02 --a 0.25 --out configs/gate3_qwen3_4b.json"""
 import argparse, json
+from pathlib import Path
 import numpy as np
 from scripts.eval_canon_variants import FINE_TAUS, TGRID, heldout
 from scripts.eval_judge_canon import policies
@@ -40,7 +41,9 @@ def main():
                scorer="cosine+slots (BGE-M3 dense cosine, candidate dropped when the slot rule fires)", cache="149 canonical questions, top-5 dense candidates",
                wrong_hit_cap=a.cap, blend=bl, blend_fit=bl_in, band=bd, band_fit=bd_in,
                notes="Fitted on all 311 paraphrase queries (in-sample, optimistic); held-out number from 5 family folds. Constants are absolute values on the BGE-M3 cosine scale: re-fit if encoder, slot rule, judge model or prompt change. Fit on one dataset only.")
-    json.dump(cfg, open(a.out, "w"), indent=2, default=float)
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    with open(a.out, "w") as fh:
+        json.dump(cfg, fh, indent=2, default=float)
     print(json.dumps(cfg, indent=2, default=float))
 
 

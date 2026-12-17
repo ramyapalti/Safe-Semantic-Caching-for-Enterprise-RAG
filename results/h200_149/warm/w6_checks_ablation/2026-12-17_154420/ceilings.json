@@ -1,0 +1,34 @@
+{
+  "queries": 460,
+  "upper_bound": 0.987,
+  "none": {
+    "perfect_judge_at_low": 0.9478,
+    "lookalikes_removed": 0.0,
+    "paraphrases_removed": 0.0
+  },
+  "slots": {
+    "perfect_judge_at_low": 0.9261,
+    "lookalikes_removed": 0.6226,
+    "paraphrases_removed": 0.0553
+  },
+  "fam_oracle": {
+    "perfect_judge_at_low": 0.9478,
+    "lookalikes_removed": 1.0,
+    "paraphrases_removed": 0.0
+  },
+  "fam_auto": {
+    "perfect_judge_at_low": 0.9239,
+    "lookalikes_removed": 0.4079,
+    "paraphrases_removed": 0.0174
+  },
+  "slots+fam_oracle": {
+    "perfect_judge_at_low": 0.9261,
+    "lookalikes_removed": 1.0,
+    "paraphrases_removed": 0.0553
+  },
+  "slots+fam_auto": {
+    "perfect_judge_at_low": 0.9022,
+    "lookalikes_removed": 0.7627,
+    "paraphrases_removed": 0.0727
+  }
+}

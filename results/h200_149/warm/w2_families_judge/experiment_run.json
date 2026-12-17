@@ -1,0 +1,41 @@
+{
+ "experiment": "configs/experiments/w2_families_judge.yaml",
+ "title": "Warm cache: scorer families + LLM judge (top-5 and top-3)",
+ "vars": {
+  "scorers": "cosine,cosine+slots,@results/h200_149/warm/w1_scorer_families/top_scorers.json",
+  "judge_dir": "results/h200_149/judge_canon",
+  "models": [
+   "Qwen3-0.6B",
+   "Qwen3-1.7B",
+   "Qwen2.5-3B-Instruct",
+   "Qwen3-4B"
+  ],
+  "tags": [
+   "vllm-none-fp16"
+  ],
+  "plot_model": "Qwen3-4B",
+  "plot_tag": "vllm-none-fp16",
+  "out": "results/h200_149/warm/w2_families_judge",
+  "config": "configs/experiments/w2_families_judge.yaml"
+ },
+ "git_commit": "2a0c38a",
+ "finished": "2026-12-17T15:39:47",
+ "ok": true,
+ "steps": [
+  {
+   "command": "python -m scripts.canon_heldout --config configs/experiments/w2_families_judge.yaml --dir results/h200_149/judge_canon --scorers cosine,cosine+slots,@results/h200_149/warm/w1_scorer_families/top_scorers.json --top-k 5 --models Qwen3-0.6B Qwen3-1.7B Qwen2.5-3B-Instruct Qwen3-4B --tags vllm-none-fp16 --out results/h200_149/warm/w2_families_judge/top5",
+   "rc": 0,
+   "seconds": 29.7
+  },
+  {
+   "command": "python -m scripts.canon_heldout --config configs/experiments/w2_families_judge.yaml --dir results/h200_149/judge_canon --scorers cosine,cosine+slots,@results/h200_149/warm/w1_scorer_families/top_scorers.json --top-k 3 --models Qwen3-0.6B Qwen3-1.7B Qwen2.5-3B-Instruct Qwen3-4B --tags vllm-none-fp16 --out results/h200_149/warm/w2_families_judge/top3",
+   "rc": 0,
+   "seconds": 30.5
+  },
+  {
+   "command": "python -m scripts.plot_families_judge --csv results/h200_149/warm/w2_families_judge/top5/heldout.csv results/h200_149/warm/w2_families_judge/top3/heldout.csv --model Qwen3-4B --tag vllm-none-fp16 --out results/h200_149/warm/w2_families_judge/families_judge_Qwen3-4B.png",
+   "rc": 0,
+   "seconds": 0.6
+  }
+ ]
+}

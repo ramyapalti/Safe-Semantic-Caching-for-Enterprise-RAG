@@ -1,0 +1,28 @@
+# Improvement 2, warm cache: cosine top-5 + judge, cosine + slots + judge, and any other family + judge.
+# Replays the judge scores saved by the H200 sweep (results/h200_149/judge_canon/cache_*.json), so it runs on CPU.
+# Top-3 is the first 3 of the cosine-sorted top-5, so both k reuse the same scores. Run w1 first for top_scorers.json.
+# scorer = threshold on the scorer alone; judge = best of top-k by P(Yes); blend / band = the two ways to combine them;
+# scorer+judge = the best of blend and band, picked per cap on the training families (all numbers held-out).
+extends: ../local_149.yaml
+experiment:
+  title: "Warm cache: scorer families + LLM judge (top-5 and top-3)"
+  structure: "Baseline 1 / improvement: families + judge"
+  needs: cpu
+  vars:
+    scorers: "cosine,cosine+slots,@results/h200_149/warm/w1_scorer_families/top_scorers.json"
+    judge_dir: results/h200_149/judge_canon
+    models: [Qwen3-0.6B, Qwen3-1.7B, Qwen2.5-3B-Instruct, Qwen3-4B]
+    tags: [vllm-none-fp16]
+    plot_model: Qwen3-4B
+    plot_tag: vllm-none-fp16
+    out: results/h200_149/warm/w2_families_judge
+  steps:
+    - module: scripts.canon_heldout
+      args: {config: "{config}", dir: "{judge_dir}", scorers: "{scorers}", top-k: 5, models: "{models}", tags: "{tags}",
+             out: "{out}/top5"}
+    - module: scripts.canon_heldout
+      args: {config: "{config}", dir: "{judge_dir}", scorers: "{scorers}", top-k: 3, models: "{models}", tags: "{tags}",
+             out: "{out}/top3"}
+    - module: scripts.plot_families_judge
+      args: {csv: ["{out}/top5/heldout.csv", "{out}/top3/heldout.csv"], model: "{plot_model}", tag: "{plot_tag}",
+             out: "{out}/families_judge_{plot_model}.png"}

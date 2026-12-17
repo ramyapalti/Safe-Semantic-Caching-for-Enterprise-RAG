@@ -1,0 +1,20 @@
+# Improvement 1, warm cache: every scorer ("cosine family") on the same top-k candidates, no judge.
+# Writes top_scorers.json with the best two families (held-out correct hits at the select_cap wrong-hit cap),
+# which w2_families_judge puts in front of the judge. Scorer names: scripts/scorer_registry.py. CPU only (~1 min).
+extends: ../local_149.yaml
+experiment:
+  title: "Warm cache: scorer families (14), top-2 selected"
+  structure: "Baseline 1 / improvement: cosine families"
+  needs: cpu
+  vars:
+    scorers: all
+    top_k: 3
+    select_top: 2
+    select_cap: 0.02
+    out: results/h200_149/warm/w1_scorer_families
+  steps:
+    - module: scripts.eval_scorers_canon
+      args: {config: "{config}", device: cpu, scorers: "{scorers}", top-k: "{top_k}", select-top: "{select_top}",
+             select-cap: "{select_cap}", out: "{out}"}
+    - module: scripts.plot_scorers
+      args: {dir: "{out}"}
