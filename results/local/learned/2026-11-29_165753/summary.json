@@ -1,0 +1,444 @@
+{
+ "config": "configs/local.yaml",
+ "device": "mps",
+ "caps": [
+  0.05,
+  0.1
+ ],
+ "split_seeds": [
+  0,
+  1,
+  2
+ ],
+ "parity": {
+  "learned_0.05": {
+   "threshold": 0.9852948188781738,
+   "pipeline": {
+    "correct": 0.17264150943396225,
+    "wrong": 0.016037735849056604,
+    "lookup_ms": 1.2714188028508464
+   },
+   "offline": {
+    "correct": 0.17264150943396225,
+    "wrong": 0.016037735849056604
+   },
+   "per_seed_pipeline": [
+    {
+     "correct": 0.18867924528301888,
+     "wrong": 0.009433962264150943,
+     "queries": 212,
+     "lookup_ms": 2.8007428962429812,
+     "errors": 0
+    },
+    {
+     "correct": 0.1650943396226415,
+     "wrong": 0.02830188679245283,
+     "queries": 212,
+     "lookup_ms": 0.8877611982035956,
+     "errors": 0
+    },
+    {
+     "correct": 0.16981132075471697,
+     "wrong": 0.014150943396226415,
+     "queries": 212,
+     "lookup_ms": 0.8843151462538374,
+     "errors": 0
+    },
+    {
+     "correct": 0.17452830188679244,
+     "wrong": 0.009433962264150943,
+     "queries": 212,
+     "lookup_ms": 0.8903309575252247,
+     "errors": 0
+    },
+    {
+     "correct": 0.1650943396226415,
+     "wrong": 0.018867924528301886,
+     "queries": 212,
+     "lookup_ms": 0.8939438160285925,
+     "errors": 0
+    }
+   ],
+   "per_seed_offline": [
+    {
+     "correct": 0.18867924528301888,
+     "wrong": 0.009433962264150943
+    },
+    {
+     "correct": 0.1650943396226415,
+     "wrong": 0.02830188679245283
+    },
+    {
+     "correct": 0.16981132075471697,
+     "wrong": 0.014150943396226415
+    },
+    {
+     "correct": 0.17452830188679244,
+     "wrong": 0.009433962264150943
+    },
+    {
+     "correct": 0.1650943396226415,
+     "wrong": 0.018867924528301886
+    }
+   ]
+  },
+  "learned_0.10": {
+   "threshold": 0.947995814341533,
+   "pipeline": {
+    "correct": 0.39905660377358493,
+    "wrong": 0.07075471698113207,
+    "lookup_ms": 0.8734798084933916
+   },
+   "offline": {
+    "correct": 0.39905660377358493,
+    "wrong": 0.07075471698113207
+   },
+   "per_seed_pipeline": [
+    {
+     "correct": 0.39622641509433965,
+     "wrong": 0.08490566037735849,
+     "queries": 212,
+     "lookup_ms": 0.8610300943593825,
+     "errors": 0
+    },
+    {
+     "correct": 0.3867924528301887,
+     "wrong": 0.08018867924528301,
+     "queries": 212,
+     "lookup_ms": 0.8961623725811495,
+     "errors": 0
+    },
+    {
+     "correct": 0.3867924528301887,
+     "wrong": 0.08018867924528301,
+     "queries": 212,
+     "lookup_ms": 0.8901937547324331,
+     "errors": 0
+    },
+    {
+     "correct": 0.41509433962264153,
+     "wrong": 0.05188679245283019,
+     "queries": 212,
+     "lookup_ms": 0.8573162547364982,
+     "errors": 0
+    },
+    {
+     "correct": 0.41037735849056606,
+     "wrong": 0.05660377358490566,
+     "queries": 212,
+     "lookup_ms": 0.8626965660574948,
+     "errors": 0
+    }
+   ],
+   "per_seed_offline": [
+    {
+     "correct": 0.39622641509433965,
+     "wrong": 0.08490566037735849
+    },
+    {
+     "correct": 0.3867924528301887,
+     "wrong": 0.08018867924528301
+    },
+    {
+     "correct": 0.3867924528301887,
+     "wrong": 0.08018867924528301
+    },
+    {
+     "correct": 0.41509433962264153,
+     "wrong": 0.05188679245283019
+    },
+    {
+     "correct": 0.41037735849056606,
+     "wrong": 0.05660377358490566
+    }
+   ]
+  },
+  "cosine_0.85": {
+   "pipeline": {
+    "correct": 0.2509433962264151,
+    "wrong": 0.2405660377358491,
+    "lookup_ms": 0.8540001311320218
+   },
+   "h200": {
+    "correct": 0.251,
+    "wrong": 0.241
+   }
+  }
+ },
+ "holdout": [
+  {
+   "split": 0,
+   "side": 0,
+   "cap": 0.05,
+   "held_out_questions": 26,
+   "learned": {
+    "threshold": 0.9418541789054871,
+    "correct": 0.3615384615384616,
+    "wrong": 0.1,
+    "wrong_max_seed": 0.11538461538461539,
+    "errors": 0
+   },
+   "cosine": {
+    "threshold": 0.9669437408447266,
+    "correct": 0.0,
+    "wrong": 0.038461538461538464,
+    "wrong_max_seed": 0.038461538461538464,
+    "errors": 0
+   }
+  },
+  {
+   "split": 0,
+   "side": 0,
+   "cap": 0.1,
+   "held_out_questions": 26,
+   "learned": {
+    "threshold": 0.9133869409561157,
+    "correct": 0.45961538461538465,
+    "wrong": 0.11538461538461539,
+    "wrong_max_seed": 0.125,
+    "errors": 0
+   },
+   "cosine": {
+    "threshold": 0.9504921436309814,
+    "correct": 0.02692307692307692,
+    "wrong": 0.07115384615384615,
+    "wrong_max_seed": 0.07692307692307693,
+    "errors": 0
+   }
+  },
+  {
+   "split": 0,
+   "side": 1,
+   "cap": 0.05,
+   "held_out_questions": 27,
+   "learned": {
+    "threshold": 0.9941122667698921,
+    "correct": 0.02777777777777778,
+    "wrong": 0.0,
+    "wrong_max_seed": 0.0,
+    "errors": 0
+   },
+   "cosine": {
+    "threshold": 0.9774678349494934,
+    "correct": 0.0,
+    "wrong": 0.009259259259259259,
+    "wrong_max_seed": 0.009259259259259259,
+    "errors": 0
+   }
+  },
+  {
+   "split": 0,
+   "side": 1,
+   "cap": 0.1,
+   "held_out_questions": 27,
+   "learned": {
+    "threshold": 0.9805861115455627,
+    "correct": 0.2425925925925926,
+    "wrong": 0.03333333333333333,
+    "wrong_max_seed": 0.046296296296296294,
+    "errors": 0
+   },
+   "cosine": {
+    "threshold": 0.9680633544921875,
+    "correct": 0.009259259259259259,
+    "wrong": 0.009259259259259259,
+    "wrong_max_seed": 0.009259259259259259,
+    "errors": 0
+   }
+  },
+  {
+   "split": 1,
+   "side": 0,
+   "cap": 0.05,
+   "held_out_questions": 27,
+   "learned": {
+    "threshold": 0.9811088442802429,
+    "correct": 0.37777777777777777,
+    "wrong": 0.06666666666666667,
+    "wrong_max_seed": 0.09259259259259259,
+    "errors": 0
+   },
+   "cosine": {
+    "threshold": 0.9776159524917603,
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_max_seed": 0.0,
+    "errors": 0
+   }
+  },
+  {
+   "split": 1,
+   "side": 0,
+   "cap": 0.1,
+   "held_out_questions": 27,
+   "learned": {
+    "threshold": 0.9327725119228605,
+    "correct": 0.42777777777777776,
+    "wrong": 0.21481481481481485,
+    "wrong_max_seed": 0.25,
+    "errors": 0
+   },
+   "cosine": {
+    "threshold": 0.9680633544921875,
+    "correct": 0.009259259259259259,
+    "wrong": 0.009259259259259259,
+    "wrong_max_seed": 0.009259259259259259,
+    "errors": 0
+   }
+  },
+  {
+   "split": 1,
+   "side": 1,
+   "cap": 0.05,
+   "held_out_questions": 26,
+   "learned": {
+    "threshold": 0.9885547757148743,
+    "correct": 0.028846153846153848,
+    "wrong": 0.0,
+    "wrong_max_seed": 0.0,
+    "errors": 0
+   },
+   "cosine": {
+    "threshold": 0.9669437408447266,
+    "correct": 0.0,
+    "wrong": 0.038461538461538464,
+    "wrong_max_seed": 0.038461538461538464,
+    "errors": 0
+   }
+  },
+  {
+   "split": 1,
+   "side": 1,
+   "cap": 0.1,
+   "held_out_questions": 26,
+   "learned": {
+    "threshold": 0.9548313617706299,
+    "correct": 0.20192307692307693,
+    "wrong": 0.023076923076923078,
+    "wrong_max_seed": 0.028846153846153848,
+    "errors": 0
+   },
+   "cosine": {
+    "threshold": 0.9474390149116516,
+    "correct": 0.046153846153846156,
+    "wrong": 0.08653846153846154,
+    "wrong_max_seed": 0.08653846153846154,
+    "errors": 0
+   }
+  },
+  {
+   "split": 2,
+   "side": 0,
+   "cap": 0.05,
+   "held_out_questions": 25,
+   "learned": {
+    "threshold": 0.9133995771408081,
+    "correct": 0.43,
+    "wrong": 0.236,
+    "wrong_max_seed": 0.29,
+    "errors": 0
+   },
+   "cosine": {
+    "threshold": 0.9776159524917603,
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_max_seed": 0.0,
+    "errors": 0
+   }
+  },
+  {
+   "split": 2,
+   "side": 0,
+   "cap": 0.1,
+   "held_out_questions": 25,
+   "learned": {
+    "threshold": 0.892436328568036,
+    "correct": 0.43200000000000005,
+    "wrong": 0.266,
+    "wrong_max_seed": 0.33,
+    "errors": 0
+   },
+   "cosine": {
+    "threshold": 0.9509342312812805,
+    "correct": 0.1,
+    "wrong": 0.068,
+    "wrong_max_seed": 0.07,
+    "errors": 0
+   }
+  },
+  {
+   "split": 2,
+   "side": 1,
+   "cap": 0.05,
+   "held_out_questions": 28,
+   "learned": {
+    "threshold": 0.9828412532806396,
+    "correct": 0.026785714285714284,
+    "wrong": 0.0,
+    "wrong_max_seed": 0.0,
+    "errors": 0
+   },
+   "cosine": {
+    "threshold": 0.9774678349494934,
+    "correct": 0.0,
+    "wrong": 0.008928571428571428,
+    "wrong_max_seed": 0.008928571428571428,
+    "errors": 0
+   }
+  },
+  {
+   "split": 2,
+   "side": 1,
+   "cap": 0.1,
+   "held_out_questions": 28,
+   "learned": {
+    "threshold": 0.9655592894252343,
+    "correct": 0.13571428571428573,
+    "wrong": 0.0,
+    "wrong_max_seed": 0.0,
+    "errors": 0
+   },
+   "cosine": {
+    "threshold": 0.9669437408447266,
+    "correct": 0.0,
+    "wrong": 0.008928571428571428,
+    "wrong_max_seed": 0.008928571428571428,
+    "errors": 0
+   }
+  }
+ ],
+ "holdout_summary": {
+  "0.05": {
+   "learned": {
+    "correct": 0.20878764753764753,
+    "wrong": 0.06711111111111111,
+    "folds_over_cap": 3,
+    "folds": 6,
+    "folds_serving_nothing": 0
+   },
+   "cosine": {
+    "correct": 0.0,
+    "wrong": 0.01585181793515127,
+    "folds_over_cap": 0,
+    "folds": 6,
+    "folds_serving_nothing": 0
+   }
+  },
+  "0.10": {
+   "learned": {
+    "correct": 0.31660385293718624,
+    "wrong": 0.10876828110161445,
+    "folds_over_cap": 3,
+    "folds": 6,
+    "folds_serving_nothing": 0
+   },
+   "cosine": {
+    "correct": 0.03193257359924027,
+    "wrong": 0.04218989960656627,
+    "folds_over_cap": 0,
+    "folds": 6,
+    "folds_serving_nothing": 0
+   }
+  }
+ }
+}

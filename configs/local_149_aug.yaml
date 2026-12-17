@@ -1,0 +1,7 @@
+# The 149-question set plus paraphrases generated locally by scripts/generate_paraphrases.py (Qwen3-4B),
+# kept only if they pass its automatic checks. Not reviewed by a person yet: see
+# data/generated/miss_answers_149_paraphrase_review.csv. data/generated/ is not committed.
+extends: local_149.yaml
+
+paths:
+  miss_answers: data/generated/miss_answers_149_aug.jsonl

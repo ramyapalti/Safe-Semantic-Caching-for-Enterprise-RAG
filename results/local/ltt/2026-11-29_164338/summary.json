@@ -1,0 +1,6379 @@
+{
+ "delta": 0.1,
+ "alphas": [
+  0.02,
+  0.05,
+  0.1
+ ],
+ "splits": 40,
+ "families_needed": {
+  "0.02": 114,
+  "0.05": 45,
+  "0.1": 22
+ },
+ "scorers": {
+  "Plain cosine": {
+   "summary": {
+    "0.02": {
+     "naive": {
+      "test_correct": 0.006826591926591926,
+      "test_wrong": 0.01866978045103045,
+      "test_wrong_p90": 0.05792307692307693,
+      "over_cap": 0.325,
+      "no_threshold": 0.0
+     },
+     "ltt_query": {
+      "test_correct": 0.00026041666666666666,
+      "test_wrong": 0.0013020833333333335,
+      "test_wrong_p90": 0.0,
+      "over_cap": 0.025,
+      "no_threshold": 0.875
+     },
+     "ltt_family": {
+      "test_correct": 0.0,
+      "test_wrong": 0.0,
+      "test_wrong_p90": 0.0,
+      "over_cap": 0.0,
+      "no_threshold": 1.0
+     }
+    },
+    "0.05": {
+     "naive": {
+      "test_correct": 0.03837270940864691,
+      "test_wrong": 0.042247456046109064,
+      "test_wrong_p90": 0.08102564102564103,
+      "over_cap": 0.5,
+      "no_threshold": 0.0
+     },
+     "ltt_query": {
+      "test_correct": 0.006914206857956859,
+      "test_wrong": 0.020938148308672848,
+      "test_wrong_p90": 0.057692307692307696,
+      "over_cap": 0.225,
+      "no_threshold": 0.0
+     },
+     "ltt_family": {
+      "test_correct": 0.0,
+      "test_wrong": 0.0,
+      "test_wrong_p90": 0.0,
+      "over_cap": 0.0,
+      "no_threshold": 1.0
+     }
+    },
+    "0.1": {
+     "naive": {
+      "test_correct": 0.10315623827897014,
+      "test_wrong": 0.10689818250887147,
+      "test_wrong_p90": 0.17440883190883197,
+      "over_cap": 0.5,
+      "no_threshold": 0.0
+     },
+     "ltt_query": {
+      "test_correct": 0.03883836309164973,
+      "test_wrong": 0.04411837094363687,
+      "test_wrong_p90": 0.08102564102564103,
+      "over_cap": 0.075,
+      "no_threshold": 0.0
+     },
+     "ltt_family": {
+      "test_correct": 0.0,
+      "test_wrong": 0.0,
+      "test_wrong_p90": 0.0,
+      "over_cap": 0.0,
+      "no_threshold": 1.0
+     }
+    }
+   },
+   "deploy": {
+    "0.02": {
+     "threshold": Infinity,
+     "correct": 0.0,
+     "wrong": 0.0
+    },
+    "0.05": {
+     "threshold": 0.9776159524917603,
+     "correct": 0.0,
+     "wrong": 0.0047169811320754715
+    },
+    "0.1": {
+     "threshold": 0.9483694479435305,
+     "correct": 0.06792452830188679,
+     "wrong": 0.05471698113207547
+    }
+   },
+   "runs": {
+    "0.02": {
+     "naive": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.044642857142857144,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.02
+      },
+      {
+       "correct": 0.019230769230769232,
+       "wrong": 0.057692307692307696,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.037037037037037035,
+       "wrong": 0.08333333333333333,
+       "threshold": 0.9523176301883746,
+       "cal_wrong": 0.01730769230769231
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.017857142857142856,
+       "wrong": 0.05357142857142857,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.028846153846153848,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.04807692307692308,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.021153846153846155,
+       "wrong": 0.075,
+       "threshold": 0.9563652873039246,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.046,
+       "wrong": 0.06,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.008928571428571428
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.03333333333333333,
+       "wrong": 0.046296296296296294,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.019230769230769232
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.011363636363636364,
+       "wrong": 0.056818181818181816,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.016129032258064516
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.05,
+       "wrong": 0.08125,
+       "threshold": 0.9563652873039246,
+       "cal_wrong": 0.017241379310344827
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.017857142857142856,
+       "wrong": 0.05357142857142857,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.019230769230769232,
+       "wrong": 0.057692307692307696,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      }
+     ],
+     "ltt_query": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.010416666666666666,
+       "wrong": 0.052083333333333336,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      }
+     ],
+     "ltt_family": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      }
+     ]
+    },
+    "0.05": {
+     "naive": [
+      {
+       "correct": 0.017241379310344827,
+       "wrong": 0.02586206896551724,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.041666666666666664
+      },
+      {
+       "correct": 0.08125,
+       "wrong": 0.06458333333333334,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.04655172413793104
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.025,
+       "wrong": 0.0625,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.046
+      },
+      {
+       "correct": 0.05384615384615385,
+       "wrong": 0.07115384615384615,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.03888888888888889
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.08275862068965517,
+       "wrong": 0.06379310344827586,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.04375
+      },
+      {
+       "correct": 0.0375,
+       "wrong": 0.03125,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.034482758620689655
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.07222222222222222,
+       "wrong": 0.08333333333333333,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.025
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.05892857142857143,
+       "wrong": 0.06607142857142857,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.042
+      },
+      {
+       "correct": 0.03076923076923077,
+       "wrong": 0.04807692307692308,
+       "threshold": 0.9563652873039246,
+       "cal_wrong": 0.044444444444444446
+      },
+      {
+       "correct": 0.05555555555555555,
+       "wrong": 0.053703703703703705,
+       "threshold": 0.9523176301883746,
+       "cal_wrong": 0.04807692307692308
+      },
+      {
+       "correct": 0.08333333333333333,
+       "wrong": 0.053703703703703705,
+       "threshold": 0.9523176301883746,
+       "cal_wrong": 0.04807692307692308
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.019230769230769232,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.046296296296296294
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.06538461538461539,
+       "wrong": 0.07692307692307693,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.03333333333333333
+      },
+      {
+       "correct": 0.05384615384615385,
+       "wrong": 0.09038461538461538,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.020370370370370372
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.008928571428571428,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.04
+      },
+      {
+       "correct": 0.074,
+       "wrong": 0.086,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.026785714285714284
+      },
+      {
+       "correct": 0.108,
+       "wrong": 0.062,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.048214285714285716
+      },
+      {
+       "correct": 0.008928571428571428,
+       "wrong": 0.026785714285714284,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.04
+      },
+      {
+       "correct": 0.053703703703703705,
+       "wrong": 0.1037037037037037,
+       "threshold": 0.9441574811935425,
+       "cal_wrong": 0.04230769230769231
+      },
+      {
+       "correct": 0.019230769230769232,
+       "wrong": 0.019230769230769232,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.046296296296296294
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.020454545454545454,
+       "wrong": 0.07272727272727272,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.041935483870967745
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.06875,
+       "wrong": 0.07916666666666666,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.034482758620689655
+      },
+      {
+       "correct": 0.11153846153846154,
+       "wrong": 0.06346153846153846,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.046296296296296294
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.018518518518518517,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.04807692307692308
+      },
+      {
+       "correct": 0.08571428571428572,
+       "wrong": 0.075,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.032
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.009615384615384616,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.037037037037037035
+      },
+      {
+       "correct": 0.0962962962962963,
+       "wrong": 0.07037037037037037,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.038461538461538464
+      },
+      {
+       "correct": 0.09230769230769231,
+       "wrong": 0.08076923076923077,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.02962962962962963
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0640625,
+       "wrong": 0.0578125,
+       "threshold": 0.9523176301883746,
+       "cal_wrong": 0.04047619047619048
+      },
+      {
+       "correct": 0.014285714285714285,
+       "wrong": 0.04523809523809524,
+       "threshold": 0.9563652873039246,
+       "cal_wrong": 0.046875
+      }
+     ],
+     "ltt_query": [
+      {
+       "correct": 0.0,
+       "wrong": 0.008620689655172414,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.008620689655172414
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.01,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.019230769230769232,
+       "wrong": 0.057692307692307696,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.008620689655172414,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.008620689655172414
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.009259259259259259,
+       "wrong": 0.05555555555555555,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.008928571428571428
+      },
+      {
+       "correct": 0.017857142857142856,
+       "wrong": 0.05357142857142857,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.009259259259259259,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.009259259259259259,
+       "wrong": 0.037037037037037035,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.009615384615384616,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.038461538461538464,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.019230769230769232,
+       "wrong": 0.057692307692307696,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.009259259259259259,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.008928571428571428,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.046,
+       "wrong": 0.06,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.008928571428571428
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.008928571428571428
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.008928571428571428,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.009259259259259259,
+       "wrong": 0.037037037037037035,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.008064516129032258,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.045454545454545456,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.008064516129032258
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.010416666666666666
+      },
+      {
+       "correct": 0.04791666666666667,
+       "wrong": 0.0625,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.008620689655172414
+      },
+      {
+       "correct": 0.009615384615384616,
+       "wrong": 0.038461538461538464,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.009259259259259259,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.017857142857142856,
+       "wrong": 0.05357142857142857,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.01,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.009615384615384616,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.05185185185185185,
+       "wrong": 0.05555555555555555,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.019230769230769232,
+       "wrong": 0.057692307692307696,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.009259259259259259,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0078125,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0078125
+      }
+     ],
+     "ltt_family": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      }
+     ]
+    },
+    "0.1": {
+     "naive": [
+      {
+       "correct": 0.06896551724137931,
+       "wrong": 0.06379310344827586,
+       "threshold": 0.9441574811935425,
+       "cal_wrong": 0.08541666666666667
+      },
+      {
+       "correct": 0.10625,
+       "wrong": 0.14791666666666667,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.09310344827586207
+      },
+      {
+       "correct": 0.156,
+       "wrong": 0.208,
+       "threshold": 0.9046449706524233,
+       "cal_wrong": 0.0875
+      },
+      {
+       "correct": 0.04285714285714286,
+       "wrong": 0.07142857142857142,
+       "threshold": 0.9441574811935425,
+       "cal_wrong": 0.076
+      },
+      {
+       "correct": 0.11153846153846154,
+       "wrong": 0.11153846153846154,
+       "threshold": 0.9229556005212325,
+       "cal_wrong": 0.08518518518518518
+      },
+      {
+       "correct": 0.09074074074074075,
+       "wrong": 0.05740740740740741,
+       "threshold": 0.9441574811935425,
+       "cal_wrong": 0.09038461538461538
+      },
+      {
+       "correct": 0.15517241379310345,
+       "wrong": 0.10689655172413794,
+       "threshold": 0.9208095669746399,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.06666666666666667,
+       "wrong": 0.1,
+       "threshold": 0.9229556005212325,
+       "cal_wrong": 0.09655172413793103
+      },
+      {
+       "correct": 0.07692307692307693,
+       "wrong": 0.09038461538461538,
+       "threshold": 0.9292474985122681,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.14444444444444443,
+       "wrong": 0.11481481481481481,
+       "threshold": 0.9208095669746399,
+       "cal_wrong": 0.09230769230769231
+      },
+      {
+       "correct": 0.116,
+       "wrong": 0.138,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.07678571428571429,
+       "wrong": 0.07857142857142857,
+       "threshold": 0.9321404378625411,
+       "cal_wrong": 0.098
+      },
+      {
+       "correct": 0.09423076923076923,
+       "wrong": 0.10576923076923077,
+       "threshold": 0.9229556005212325,
+       "cal_wrong": 0.09074074074074075
+      },
+      {
+       "correct": 0.09074074074074075,
+       "wrong": 0.06111111111111111,
+       "threshold": 0.9441574811935425,
+       "cal_wrong": 0.08653846153846154
+      },
+      {
+       "correct": 0.14074074074074075,
+       "wrong": 0.11481481481481481,
+       "threshold": 0.9208095669746399,
+       "cal_wrong": 0.09230769230769231
+      },
+      {
+       "correct": 0.08461538461538462,
+       "wrong": 0.09615384615384616,
+       "threshold": 0.9229556005212325,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.08333333333333333,
+       "wrong": 0.05185185185185185,
+       "threshold": 0.9441574811935425,
+       "cal_wrong": 0.09615384615384616
+      },
+      {
+       "correct": 0.125,
+       "wrong": 0.1423076923076923,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.09444444444444444
+      },
+      {
+       "correct": 0.1423076923076923,
+       "wrong": 0.16346153846153846,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.07407407407407407
+      },
+      {
+       "correct": 0.08148148148148149,
+       "wrong": 0.020370370370370372,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.09038461538461538
+      },
+      {
+       "correct": 0.0625,
+       "wrong": 0.026785714285714284,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.086
+      },
+      {
+       "correct": 0.164,
+       "wrong": 0.256,
+       "threshold": 0.8904969096183777,
+       "cal_wrong": 0.09821428571428571
+      },
+      {
+       "correct": 0.128,
+       "wrong": 0.124,
+       "threshold": 0.9208095669746399,
+       "cal_wrong": 0.08571428571428572
+      },
+      {
+       "correct": 0.055357142857142855,
+       "wrong": 0.08214285714285714,
+       "threshold": 0.9321404378625411,
+       "cal_wrong": 0.094
+      },
+      {
+       "correct": 0.1111111111111111,
+       "wrong": 0.2037037037037037,
+       "threshold": 0.9007182121276855,
+       "cal_wrong": 0.09423076923076923
+      },
+      {
+       "correct": 0.09230769230769231,
+       "wrong": 0.032692307692307694,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.07592592592592592
+      },
+      {
+       "correct": 0.13709677419354838,
+       "wrong": 0.10161290322580645,
+       "threshold": 0.9229556005212325,
+       "cal_wrong": 0.09318181818181819
+      },
+      {
+       "correct": 0.0659090909090909,
+       "wrong": 0.09772727272727273,
+       "threshold": 0.9252415299415588,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.07586206896551724,
+       "wrong": 0.05172413793103448,
+       "threshold": 0.9441574811935425,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.12916666666666668,
+       "wrong": 0.21875,
+       "threshold": 0.9007182121276855,
+       "cal_wrong": 0.09310344827586207
+      },
+      {
+       "correct": 0.1596153846153846,
+       "wrong": 0.17115384615384616,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.09444444444444444
+      },
+      {
+       "correct": 0.03518518518518519,
+       "wrong": 0.06481481481481481,
+       "threshold": 0.9441574811935425,
+       "cal_wrong": 0.08269230769230769
+      },
+      {
+       "correct": 0.15,
+       "wrong": 0.10714285714285714,
+       "threshold": 0.9208095669746399,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.076,
+       "wrong": 0.1,
+       "threshold": 0.9229556005212325,
+       "cal_wrong": 0.09642857142857143
+      },
+      {
+       "correct": 0.051923076923076926,
+       "wrong": 0.09615384615384616,
+       "threshold": 0.9229556005212325,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.17222222222222222,
+       "wrong": 0.11851851851851852,
+       "threshold": 0.9208095669746399,
+       "cal_wrong": 0.08846153846153847
+      },
+      {
+       "correct": 0.15576923076923077,
+       "wrong": 0.12115384615384615,
+       "threshold": 0.9208095669746399,
+       "cal_wrong": 0.08703703703703704
+      },
+      {
+       "correct": 0.044444444444444446,
+       "wrong": 0.05740740740740741,
+       "threshold": 0.9441574811935425,
+       "cal_wrong": 0.09038461538461538
+      },
+      {
+       "correct": 0.1359375,
+       "wrong": 0.109375,
+       "threshold": 0.9208095669746399,
+       "cal_wrong": 0.09523809523809523
+      },
+      {
+       "correct": 0.06904761904761905,
+       "wrong": 0.09047619047619047,
+       "threshold": 0.9292474985122681,
+       "cal_wrong": 0.0984375
+      }
+     ],
+     "ltt_query": [
+      {
+       "correct": 0.017241379310344827,
+       "wrong": 0.02586206896551724,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.041666666666666664
+      },
+      {
+       "correct": 0.06458333333333334,
+       "wrong": 0.06666666666666667,
+       "threshold": 0.9523176301883746,
+       "cal_wrong": 0.03793103448275862
+      },
+      {
+       "correct": 0.056,
+       "wrong": 0.02,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.044642857142857144
+      },
+      {
+       "correct": 0.008928571428571428,
+       "wrong": 0.0625,
+       "threshold": 0.9523176301883746,
+       "cal_wrong": 0.038
+      },
+      {
+       "correct": 0.05384615384615385,
+       "wrong": 0.07115384615384615,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.03888888888888889
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.05,
+       "wrong": 0.06379310344827586,
+       "threshold": 0.9523176301883746,
+       "cal_wrong": 0.035416666666666666
+      },
+      {
+       "correct": 0.0375,
+       "wrong": 0.03125,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.034482758620689655
+      },
+      {
+       "correct": 0.009615384615384616,
+       "wrong": 0.009615384615384616,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.037037037037037035
+      },
+      {
+       "correct": 0.07222222222222222,
+       "wrong": 0.08333333333333333,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.025
+      },
+      {
+       "correct": 0.01,
+       "wrong": 0.0,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.044642857142857144
+      },
+      {
+       "correct": 0.05892857142857143,
+       "wrong": 0.06607142857142857,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.042
+      },
+      {
+       "correct": 0.03076923076923077,
+       "wrong": 0.04807692307692308,
+       "threshold": 0.9563652873039246,
+       "cal_wrong": 0.044444444444444446
+      },
+      {
+       "correct": 0.04259259259259259,
+       "wrong": 0.027777777777777776,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.038461538461538464
+      },
+      {
+       "correct": 0.07407407407407407,
+       "wrong": 0.053703703703703705,
+       "threshold": 0.9563652873039246,
+       "cal_wrong": 0.038461538461538464
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.019230769230769232,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.046296296296296294
+      },
+      {
+       "correct": 0.009259259259259259,
+       "wrong": 0.009259259259259259,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.038461538461538464
+      },
+      {
+       "correct": 0.06538461538461539,
+       "wrong": 0.07692307692307693,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.03333333333333333
+      },
+      {
+       "correct": 0.07692307692307693,
+       "wrong": 0.10961538461538461,
+       "threshold": 0.9441574811935425,
+       "cal_wrong": 0.03888888888888889
+      },
+      {
+       "correct": 0.009259259259259259,
+       "wrong": 0.009259259259259259,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.038461538461538464
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.008928571428571428,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.04
+      },
+      {
+       "correct": 0.098,
+       "wrong": 0.116,
+       "threshold": 0.9441574811935425,
+       "cal_wrong": 0.03571428571428571
+      },
+      {
+       "correct": 0.082,
+       "wrong": 0.064,
+       "threshold": 0.9523176301883746,
+       "cal_wrong": 0.039285714285714285
+      },
+      {
+       "correct": 0.008928571428571428,
+       "wrong": 0.026785714285714284,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.04
+      },
+      {
+       "correct": 0.053703703703703705,
+       "wrong": 0.1037037037037037,
+       "threshold": 0.9441574811935425,
+       "cal_wrong": 0.04230769230769231
+      },
+      {
+       "correct": 0.019230769230769232,
+       "wrong": 0.019230769230769232,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.046296296296296294
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.008064516129032258,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.020454545454545454,
+       "wrong": 0.07272727272727272,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.041935483870967745
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9776159524917603,
+       "cal_wrong": 0.010416666666666666
+      },
+      {
+       "correct": 0.06875,
+       "wrong": 0.07916666666666666,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.034482758620689655
+      },
+      {
+       "correct": 0.11153846153846154,
+       "wrong": 0.06346153846153846,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.046296296296296294
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.009259259259259259,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.038461538461538464
+      },
+      {
+       "correct": 0.08571428571428572,
+       "wrong": 0.075,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.032
+      },
+      {
+       "correct": 0.01,
+       "wrong": 0.01,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.03571428571428571
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.009615384615384616,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.037037037037037035
+      },
+      {
+       "correct": 0.0962962962962963,
+       "wrong": 0.07037037037037037,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.038461538461538464
+      },
+      {
+       "correct": 0.09230769230769231,
+       "wrong": 0.08076923076923077,
+       "threshold": 0.9483694479435305,
+       "cal_wrong": 0.02962962962962963
+      },
+      {
+       "correct": 0.009259259259259259,
+       "wrong": 0.009259259259259259,
+       "threshold": 0.9676098401033424,
+       "cal_wrong": 0.038461538461538464
+      },
+      {
+       "correct": 0.0359375,
+       "wrong": 0.0390625,
+       "threshold": 0.9605723023414612,
+       "cal_wrong": 0.023809523809523808
+      },
+      {
+       "correct": 0.014285714285714285,
+       "wrong": 0.04523809523809524,
+       "threshold": 0.9563652873039246,
+       "cal_wrong": 0.046875
+      }
+     ],
+     "ltt_family": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      }
+     ]
+    }
+   }
+  },
+  "Cosine + month and quarter veto": {
+   "summary": {
+    "0.02": {
+     "naive": {
+      "test_correct": 0.05858615762430417,
+      "test_wrong": 0.03292647712281334,
+      "test_wrong_p90": 0.0762797619047619,
+      "over_cap": 0.5,
+      "no_threshold": 0.0
+     },
+     "ltt_query": {
+      "test_correct": 0.0029538690476190476,
+      "test_wrong": 0.0023227813852813852,
+      "test_wrong_p90": 0.0010416666666666814,
+      "over_cap": 0.05,
+      "no_threshold": 0.875
+     },
+     "ltt_family": {
+      "test_correct": 0.0,
+      "test_wrong": 0.0,
+      "test_wrong_p90": 0.0,
+      "over_cap": 0.0,
+      "no_threshold": 1.0
+     }
+    },
+    "0.05": {
+     "naive": {
+      "test_correct": 0.12152663513881012,
+      "test_wrong": 0.06786402366237251,
+      "test_wrong_p90": 0.14832621082621086,
+      "over_cap": 0.5,
+      "no_threshold": 0.0
+     },
+     "ltt_query": {
+      "test_correct": 0.040975614570061526,
+      "test_wrong": 0.023985466744302953,
+      "test_wrong_p90": 0.04763986013986017,
+      "over_cap": 0.1,
+      "no_threshold": 0.0
+     },
+     "ltt_family": {
+      "test_correct": 0.0,
+      "test_wrong": 0.0,
+      "test_wrong_p90": 0.0,
+      "over_cap": 0.0,
+      "no_threshold": 1.0
+     }
+    },
+    "0.1": {
+     "naive": {
+      "test_correct": 0.18206385056681568,
+      "test_wrong": 0.10893511057946195,
+      "test_wrong_p90": 0.20076923076923078,
+      "over_cap": 0.475,
+      "no_threshold": 0.0
+     },
+     "ltt_query": {
+      "test_correct": 0.10967407579835453,
+      "test_wrong": 0.05825613809173667,
+      "test_wrong_p90": 0.1333333333333334,
+      "over_cap": 0.15,
+      "no_threshold": 0.0
+     },
+     "ltt_family": {
+      "test_correct": 0.0,
+      "test_wrong": 0.0,
+      "test_wrong_p90": 0.0,
+      "over_cap": 0.0,
+      "no_threshold": 1.0
+     }
+    }
+   },
+   "deploy": {
+    "0.02": {
+     "threshold": 0.9709135293960571,
+     "correct": 0.0047169811320754715,
+     "wrong": 0.0
+    },
+    "0.05": {
+     "threshold": 0.9506414419488062,
+     "correct": 0.0669811320754717,
+     "wrong": 0.020754716981132074
+    },
+    "0.1": {
+     "threshold": 0.9153807163238525,
+     "correct": 0.14150943396226415,
+     "wrong": 0.052830188679245285
+    }
+   },
+   "runs": {
+    "0.02": {
+     "naive": [
+      {
+       "correct": 0.008620689655172414,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.010416666666666666
+      },
+      {
+       "correct": 0.10833333333333334,
+       "wrong": 0.07708333333333334,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.01206896551724138
+      },
+      {
+       "correct": 0.186,
+       "wrong": 0.122,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.017857142857142856
+      },
+      {
+       "correct": 0.008928571428571428,
+       "wrong": 0.017857142857142856,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.014
+      },
+      {
+       "correct": 0.009615384615384616,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.12222222222222222,
+       "wrong": 0.12037037037037036,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.011538461538461539
+      },
+      {
+       "correct": 0.05172413793103448,
+       "wrong": 0.02586206896551724,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.004166666666666667
+      },
+      {
+       "correct": 0.03125,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.008620689655172414
+      },
+      {
+       "correct": 0.06923076923076923,
+       "wrong": 0.03076923076923077,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.037037037037037035,
+       "wrong": 0.018518518518518517,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.013461538461538462
+      },
+      {
+       "correct": 0.188,
+       "wrong": 0.26,
+       "threshold": 0.8744139075279236,
+       "cal_wrong": 0.017857142857142856
+      },
+      {
+       "correct": 0.008928571428571428,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.0673076923076923,
+       "wrong": 0.038461538461538464,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.011111111111111112
+      },
+      {
+       "correct": 0.05740740740740741,
+       "wrong": 0.012962962962962963,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.019230769230769232
+      },
+      {
+       "correct": 0.09444444444444444,
+       "wrong": 0.022222222222222223,
+       "threshold": 0.9506414419488062,
+       "cal_wrong": 0.019230769230769232
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.009615384615384616,
+       "threshold": 0.9573253989219666,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.08518518518518518,
+       "wrong": 0.02962962962962963,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.019230769230769232
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.08076923076923077,
+       "wrong": 0.04807692307692308,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.001851851851851852
+      },
+      {
+       "correct": 0.027777777777777776,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.019642857142857142,
+       "wrong": 0.008928571428571428,
+       "threshold": 0.9573253989219666,
+       "cal_wrong": 0.02
+      },
+      {
+       "correct": 0.134,
+       "wrong": 0.066,
+       "threshold": 0.928363375271423,
+       "cal_wrong": 0.019642857142857142
+      },
+      {
+       "correct": 0.118,
+       "wrong": 0.032,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.017857142857142856
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.06296296296296296,
+       "wrong": 0.03888888888888889,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.03076923076923077,
+       "wrong": 0.009615384615384616,
+       "threshold": 0.9573253989219666,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.038636363636363635,
+       "wrong": 0.045454545454545456,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.00967741935483871
+      },
+      {
+       "correct": 0.008620689655172414,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.010416666666666666
+      },
+      {
+       "correct": 0.075,
+       "wrong": 0.025,
+       "threshold": 0.9506414419488062,
+       "cal_wrong": 0.017241379310344827
+      },
+      {
+       "correct": 0.1519230769230769,
+       "wrong": 0.07115384615384615,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.012962962962962963
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.11071428571428571,
+       "wrong": 0.03571428571428571,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.012
+      },
+      {
+       "correct": 0.042,
+       "wrong": 0.014,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.017857142857142856
+      },
+      {
+       "correct": 0.011538461538461539,
+       "wrong": 0.009615384615384616,
+       "threshold": 0.9573253989219666,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.09444444444444444,
+       "wrong": 0.022222222222222223,
+       "threshold": 0.9506414419488062,
+       "cal_wrong": 0.019230769230769232
+      },
+      {
+       "correct": 0.08653846153846154,
+       "wrong": 0.028846153846153848,
+       "threshold": 0.9506414419488062,
+       "cal_wrong": 0.012962962962962963
+      },
+      {
+       "correct": 0.027777777777777776,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": Infinity,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0880952380952381,
+       "wrong": 0.0761904761904762,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.01875
+      }
+     ],
+     "ltt_query": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.06458333333333334,
+       "wrong": 0.035416666666666666,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.010416666666666666,
+       "wrong": 0.0,
+       "threshold": 0.9709135293960571,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.011363636363636364,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.03125,
+       "wrong": 0.010416666666666666,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.011904761904761904,
+       "wrong": 0.03571428571428571,
+       "threshold": 0.9573253989219666,
+       "cal_wrong": 0.0
+      }
+     ],
+     "ltt_family": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      }
+     ]
+    },
+    "0.05": {
+     "naive": [
+      {
+       "correct": 0.08103448275862069,
+       "wrong": 0.017241379310344827,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.03333333333333333
+      },
+      {
+       "correct": 0.15416666666666667,
+       "wrong": 0.20833333333333334,
+       "threshold": 0.8826315402984619,
+       "cal_wrong": 0.04827586206896552
+      },
+      {
+       "correct": 0.274,
+       "wrong": 0.254,
+       "threshold": 0.8616004586219788,
+       "cal_wrong": 0.048214285714285716
+      },
+      {
+       "correct": 0.044642857142857144,
+       "wrong": 0.017857142857142856,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.032
+      },
+      {
+       "correct": 0.08076923076923077,
+       "wrong": 0.0,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.04814814814814815
+      },
+      {
+       "correct": 0.13703703703703704,
+       "wrong": 0.18518518518518517,
+       "threshold": 0.8857306241989136,
+       "cal_wrong": 0.04423076923076923
+      },
+      {
+       "correct": 0.16724137931034483,
+       "wrong": 0.05517241379310345,
+       "threshold": 0.9194987061657484,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.07916666666666666,
+       "wrong": 0.035416666666666666,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.04655172413793104
+      },
+      {
+       "correct": 0.125,
+       "wrong": 0.09423076923076923,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.040740740740740744
+      },
+      {
+       "correct": 0.10185185185185185,
+       "wrong": 0.018518518518518517,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.03076923076923077
+      },
+      {
+       "correct": 0.19,
+       "wrong": 0.28,
+       "threshold": 0.8616004586219788,
+       "cal_wrong": 0.025
+      },
+      {
+       "correct": 0.03571428571428571,
+       "wrong": 0.0,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.034
+      },
+      {
+       "correct": 0.12307692307692308,
+       "wrong": 0.06346153846153846,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.04259259259259259
+      },
+      {
+       "correct": 0.14629629629629629,
+       "wrong": 0.037037037037037035,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.046153846153846156
+      },
+      {
+       "correct": 0.15925925925925927,
+       "wrong": 0.06111111111111111,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.04423076923076923
+      },
+      {
+       "correct": 0.10576923076923077,
+       "wrong": 0.032692307692307694,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.14444444444444443,
+       "wrong": 0.05740740740740741,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.04807692307692308
+      },
+      {
+       "correct": 0.09038461538461538,
+       "wrong": 0.025,
+       "threshold": 0.9321934935412829,
+       "cal_wrong": 0.04814814814814815
+      },
+      {
+       "correct": 0.1596153846153846,
+       "wrong": 0.08076923076923077,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.025925925925925925
+      },
+      {
+       "correct": 0.09074074074074075,
+       "wrong": 0.001851851851851852,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.04807692307692308
+      },
+      {
+       "correct": 0.07142857142857142,
+       "wrong": 0.008928571428571428,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.042
+      },
+      {
+       "correct": 0.178,
+       "wrong": 0.134,
+       "threshold": 0.9023242592811584,
+       "cal_wrong": 0.044642857142857144
+      },
+      {
+       "correct": 0.146,
+       "wrong": 0.086,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.05714285714285714,
+       "wrong": 0.017857142857142856,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.032
+      },
+      {
+       "correct": 0.12222222222222222,
+       "wrong": 0.12962962962962962,
+       "threshold": 0.9023242592811584,
+       "cal_wrong": 0.04230769230769231
+      },
+      {
+       "correct": 0.10961538461538461,
+       "wrong": 0.009615384615384616,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.03888888888888889
+      },
+      {
+       "correct": 0.17903225806451614,
+       "wrong": 0.08064516129032258,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.04772727272727273
+      },
+      {
+       "correct": 0.08409090909090909,
+       "wrong": 0.038636363636363635,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.043548387096774194
+      },
+      {
+       "correct": 0.08103448275862069,
+       "wrong": 0.03103448275862069,
+       "threshold": 0.9321934935412829,
+       "cal_wrong": 0.04375
+      },
+      {
+       "correct": 0.14166666666666666,
+       "wrong": 0.06458333333333334,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.04310344827586207
+      },
+      {
+       "correct": 0.19615384615384615,
+       "wrong": 0.14423076923076922,
+       "threshold": 0.8940020799636841,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.046296296296296294,
+       "wrong": 0.018518518518518517,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.03076923076923077
+      },
+      {
+       "correct": 0.15892857142857142,
+       "wrong": 0.033928571428571426,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.098,
+       "wrong": 0.064,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.04285714285714286
+      },
+      {
+       "correct": 0.08846153846153847,
+       "wrong": 0.08461538461538462,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.18703703703703703,
+       "wrong": 0.037037037037037035,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.046153846153846156
+      },
+      {
+       "correct": 0.16538461538461538,
+       "wrong": 0.04230769230769231,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.040740740740740744
+      },
+      {
+       "correct": 0.0962962962962963,
+       "wrong": 0.06296296296296296,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.04230769230769231
+      },
+      {
+       "correct": 0.0640625,
+       "wrong": 0.003125,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.03571428571428571
+      },
+      {
+       "correct": 0.1,
+       "wrong": 0.09761904761904762,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.0234375
+      }
+     ],
+     "ltt_query": [
+      {
+       "correct": 0.008620689655172414,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.010416666666666666
+      },
+      {
+       "correct": 0.06458333333333334,
+       "wrong": 0.035416666666666666,
+       "threshold": 0.9506414419488062,
+       "cal_wrong": 0.008620689655172414
+      },
+      {
+       "correct": 0.04,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.008928571428571428
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.017857142857142856,
+       "threshold": 0.9573253989219666,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.009615384615384616,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.12222222222222222,
+       "wrong": 0.12037037037037036,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.011538461538461539
+      },
+      {
+       "correct": 0.05172413793103448,
+       "wrong": 0.02586206896551724,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.004166666666666667
+      },
+      {
+       "correct": 0.03125,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.008620689655172414
+      },
+      {
+       "correct": 0.028846153846153848,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.020370370370370372,
+       "wrong": 0.018518518518518517,
+       "threshold": 0.9573253989219666,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.172,
+       "wrong": 0.238,
+       "threshold": 0.8857306241989136,
+       "cal_wrong": 0.007142857142857143
+      },
+      {
+       "correct": 0.008928571428571428,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.021153846153846155,
+       "wrong": 0.019230769230769232,
+       "threshold": 0.9573253989219666,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.027777777777777776,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.08518518518518518,
+       "wrong": 0.022222222222222223,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.06666666666666667,
+       "wrong": 0.03148148148148148,
+       "threshold": 0.9506414419488062,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.08076923076923077,
+       "wrong": 0.0673076923076923,
+       "threshold": 0.9389567375183105,
+       "cal_wrong": 0.011111111111111112
+      },
+      {
+       "correct": 0.027777777777777776,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.008928571428571428,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.102,
+       "wrong": 0.042,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.008928571428571428
+      },
+      {
+       "correct": 0.092,
+       "wrong": 0.034,
+       "threshold": 0.9506414419488062,
+       "cal_wrong": 0.008928571428571428
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.06296296296296296,
+       "wrong": 0.03888888888888889,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.009615384615384616,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.008064516129032258,
+       "wrong": 0.0,
+       "threshold": 0.9709135293960571,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.038636363636363635,
+       "wrong": 0.045454545454545456,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.00967741935483871
+      },
+      {
+       "correct": 0.008620689655172414,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.010416666666666666
+      },
+      {
+       "correct": 0.06458333333333334,
+       "wrong": 0.025,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.008620689655172414
+      },
+      {
+       "correct": 0.09807692307692308,
+       "wrong": 0.032692307692307694,
+       "threshold": 0.9506414419488062,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.02857142857142857,
+       "wrong": 0.017857142857142856,
+       "threshold": 0.9573253989219666,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.03,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.008928571428571428
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.06666666666666667,
+       "wrong": 0.022222222222222223,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.057692307692307696,
+       "wrong": 0.028846153846153848,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.003703703703703704
+      },
+      {
+       "correct": 0.027777777777777776,
+       "wrong": 0.0,
+       "threshold": 0.9621766866007936,
+       "cal_wrong": 0.009615384615384616
+      },
+      {
+       "correct": 0.0078125,
+       "wrong": 0.0,
+       "threshold": 0.9709135293960571,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.05952380952380952,
+       "wrong": 0.0761904761904762,
+       "threshold": 0.9321934935412829,
+       "cal_wrong": 0.0109375
+      }
+     ],
+     "ltt_family": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      }
+     ]
+    },
+    "0.1": {
+     "naive": [
+      {
+       "correct": 0.16379310344827586,
+       "wrong": 0.022413793103448276,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.08958333333333333
+      },
+      {
+       "correct": 0.25,
+       "wrong": 0.24583333333333332,
+       "threshold": 0.8428050106084799,
+       "cal_wrong": 0.09827586206896552
+      },
+      {
+       "correct": 0.328,
+       "wrong": 0.248,
+       "threshold": 0.8360302448272705,
+       "cal_wrong": 0.09464285714285714
+      },
+      {
+       "correct": 0.11428571428571428,
+       "wrong": 0.017857142857142856,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.092
+      },
+      {
+       "correct": 0.1326923076923077,
+       "wrong": 0.0,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.08148148148148149
+      },
+      {
+       "correct": 0.21481481481481482,
+       "wrong": 0.1925925925925926,
+       "threshold": 0.8616004586219788,
+       "cal_wrong": 0.09615384615384616
+      },
+      {
+       "correct": 0.24655172413793103,
+       "wrong": 0.10344827586206896,
+       "threshold": 0.8900899887084961,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.10416666666666667,
+       "wrong": 0.09166666666666666,
+       "threshold": 0.8940020799636841,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.1596153846153846,
+       "wrong": 0.15,
+       "threshold": 0.8762141843385335,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.17962962962962964,
+       "wrong": 0.040740740740740744,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.09423076923076923
+      },
+      {
+       "correct": 0.292,
+       "wrong": 0.312,
+       "threshold": 0.8059773445129395,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.13214285714285715,
+       "wrong": 0.0,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.088
+      },
+      {
+       "correct": 0.23076923076923078,
+       "wrong": 0.2076923076923077,
+       "threshold": 0.8616004586219788,
+       "cal_wrong": 0.08518518518518518
+      },
+      {
+       "correct": 0.16296296296296298,
+       "wrong": 0.06111111111111111,
+       "threshold": 0.9046417489836488,
+       "cal_wrong": 0.09807692307692308
+      },
+      {
+       "correct": 0.23333333333333334,
+       "wrong": 0.14814814814814814,
+       "threshold": 0.8762141843385335,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.1326923076923077,
+       "wrong": 0.06923076923076923,
+       "threshold": 0.9046417489836488,
+       "cal_wrong": 0.08888888888888889
+      },
+      {
+       "correct": 0.16296296296296298,
+       "wrong": 0.1,
+       "threshold": 0.8940020799636841,
+       "cal_wrong": 0.09230769230769231
+      },
+      {
+       "correct": 0.19807692307692307,
+       "wrong": 0.09230769230769231,
+       "threshold": 0.8940020799636841,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.2423076923076923,
+       "wrong": 0.15,
+       "threshold": 0.8826315402984619,
+       "cal_wrong": 0.09259259259259259
+      },
+      {
+       "correct": 0.13148148148148148,
+       "wrong": 0.07037037037037037,
+       "threshold": 0.9046417489836488,
+       "cal_wrong": 0.08846153846153847
+      },
+      {
+       "correct": 0.13035714285714287,
+       "wrong": 0.039285714285714285,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.098
+      },
+      {
+       "correct": 0.256,
+       "wrong": 0.2,
+       "threshold": 0.8616004586219788,
+       "cal_wrong": 0.09642857142857143
+      },
+      {
+       "correct": 0.176,
+       "wrong": 0.156,
+       "threshold": 0.8762141843385335,
+       "cal_wrong": 0.09642857142857143
+      },
+      {
+       "correct": 0.15892857142857142,
+       "wrong": 0.06428571428571428,
+       "threshold": 0.9046417489836488,
+       "cal_wrong": 0.096
+      },
+      {
+       "correct": 0.23148148148148148,
+       "wrong": 0.19444444444444445,
+       "threshold": 0.8616004586219788,
+       "cal_wrong": 0.09423076923076923
+      },
+      {
+       "correct": 0.2,
+       "wrong": 0.03461538461538462,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.09814814814814815
+      },
+      {
+       "correct": 0.22096774193548388,
+       "wrong": 0.10483870967741936,
+       "threshold": 0.8900899887084961,
+       "cal_wrong": 0.09772727272727273
+      },
+      {
+       "correct": 0.12727272727272726,
+       "wrong": 0.08181818181818182,
+       "threshold": 0.8976864814758301,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.15862068965517243,
+       "wrong": 0.05172413793103448,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.08541666666666667
+      },
+      {
+       "correct": 0.18333333333333332,
+       "wrong": 0.15,
+       "threshold": 0.8826315402984619,
+       "cal_wrong": 0.09655172413793103
+      },
+      {
+       "correct": 0.225,
+       "wrong": 0.17115384615384616,
+       "threshold": 0.8762141843385335,
+       "cal_wrong": 0.07962962962962963
+      },
+      {
+       "correct": 0.11851851851851852,
+       "wrong": 0.024074074074074074,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.08269230769230769
+      },
+      {
+       "correct": 0.16071428571428573,
+       "wrong": 0.04285714285714286,
+       "threshold": 0.9194987061657484,
+       "cal_wrong": 0.064
+      },
+      {
+       "correct": 0.124,
+       "wrong": 0.118,
+       "threshold": 0.888165793086909,
+       "cal_wrong": 0.09107142857142857
+      },
+      {
+       "correct": 0.12884615384615383,
+       "wrong": 0.1519230769230769,
+       "threshold": 0.8762141843385335,
+       "cal_wrong": 0.09814814814814815
+      },
+      {
+       "correct": 0.22407407407407406,
+       "wrong": 0.07407407407407407,
+       "threshold": 0.9023242592811584,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.1673076923076923,
+       "wrong": 0.04230769230769231,
+       "threshold": 0.9194987061657484,
+       "cal_wrong": 0.06296296296296296
+      },
+      {
+       "correct": 0.12037037037037036,
+       "wrong": 0.11666666666666667,
+       "threshold": 0.888165793086909,
+       "cal_wrong": 0.09038461538461538
+      },
+      {
+       "correct": 0.165625,
+       "wrong": 0.046875,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.09761904761904762
+      },
+      {
+       "correct": 0.19285714285714287,
+       "wrong": 0.16904761904761906,
+       "threshold": 0.8762141843385335,
+       "cal_wrong": 0.0953125
+      }
+     ],
+     "ltt_query": [
+      {
+       "correct": 0.08103448275862069,
+       "wrong": 0.017241379310344827,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.03333333333333333
+      },
+      {
+       "correct": 0.13333333333333333,
+       "wrong": 0.16666666666666666,
+       "threshold": 0.8940020799636841,
+       "cal_wrong": 0.03793103448275862
+      },
+      {
+       "correct": 0.23,
+       "wrong": 0.202,
+       "threshold": 0.8857306241989136,
+       "cal_wrong": 0.039285714285714285
+      },
+      {
+       "correct": 0.044642857142857144,
+       "wrong": 0.017857142857142856,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.032
+      },
+      {
+       "correct": 0.0673076923076923,
+       "wrong": 0.0,
+       "threshold": 0.9506414419488062,
+       "cal_wrong": 0.040740740740740744
+      },
+      {
+       "correct": 0.13333333333333333,
+       "wrong": 0.17407407407407408,
+       "threshold": 0.888165793086909,
+       "cal_wrong": 0.03076923076923077
+      },
+      {
+       "correct": 0.16551724137931034,
+       "wrong": 0.04655172413793104,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.035416666666666666
+      },
+      {
+       "correct": 0.05625,
+       "wrong": 0.027083333333333334,
+       "threshold": 0.9321934935412829,
+       "cal_wrong": 0.04482758620689655
+      },
+      {
+       "correct": 0.125,
+       "wrong": 0.09423076923076923,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.040740740740740744
+      },
+      {
+       "correct": 0.10185185185185185,
+       "wrong": 0.018518518518518517,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.03076923076923077
+      },
+      {
+       "correct": 0.194,
+       "wrong": 0.28,
+       "threshold": 0.8569477781464782,
+       "cal_wrong": 0.044642857142857144
+      },
+      {
+       "correct": 0.03571428571428571,
+       "wrong": 0.0,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.034
+      },
+      {
+       "correct": 0.12307692307692308,
+       "wrong": 0.06346153846153846,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.04259259259259259
+      },
+      {
+       "correct": 0.1037037037037037,
+       "wrong": 0.011111111111111112,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.038461538461538464
+      },
+      {
+       "correct": 0.14629629629629629,
+       "wrong": 0.06296296296296296,
+       "threshold": 0.9194987061657484,
+       "cal_wrong": 0.04230769230769231
+      },
+      {
+       "correct": 0.05384615384615385,
+       "wrong": 0.032692307692307694,
+       "threshold": 0.9321934935412829,
+       "cal_wrong": 0.040740740740740744
+      },
+      {
+       "correct": 0.12777777777777777,
+       "wrong": 0.05555555555555555,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.026923076923076925
+      },
+      {
+       "correct": 0.08653846153846154,
+       "wrong": 0.019230769230769232,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.02962962962962963
+      },
+      {
+       "correct": 0.1596153846153846,
+       "wrong": 0.08076923076923077,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.025925925925925925
+      },
+      {
+       "correct": 0.07592592592592592,
+       "wrong": 0.003703703703703704,
+       "threshold": 0.9506414419488062,
+       "cal_wrong": 0.038461538461538464
+      },
+      {
+       "correct": 0.07142857142857142,
+       "wrong": 0.008928571428571428,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.042
+      },
+      {
+       "correct": 0.178,
+       "wrong": 0.098,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.039285714285714285
+      },
+      {
+       "correct": 0.14,
+       "wrong": 0.066,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.04107142857142857
+      },
+      {
+       "correct": 0.05714285714285714,
+       "wrong": 0.017857142857142856,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.032
+      },
+      {
+       "correct": 0.12222222222222222,
+       "wrong": 0.12962962962962962,
+       "threshold": 0.9023242592811584,
+       "cal_wrong": 0.04230769230769231
+      },
+      {
+       "correct": 0.10961538461538461,
+       "wrong": 0.009615384615384616,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.03888888888888889
+      },
+      {
+       "correct": 0.09838709677419355,
+       "wrong": 0.01129032258064516,
+       "threshold": 0.9506414419488062,
+       "cal_wrong": 0.03409090909090909
+      },
+      {
+       "correct": 0.08409090909090909,
+       "wrong": 0.038636363636363635,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.043548387096774194
+      },
+      {
+       "correct": 0.07758620689655173,
+       "wrong": 0.02586206896551724,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.022916666666666665
+      },
+      {
+       "correct": 0.14166666666666666,
+       "wrong": 0.06458333333333334,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.04310344827586207
+      },
+      {
+       "correct": 0.17884615384615385,
+       "wrong": 0.10192307692307692,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.03333333333333333
+      },
+      {
+       "correct": 0.046296296296296294,
+       "wrong": 0.018518518518518517,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.03076923076923077
+      },
+      {
+       "correct": 0.12321428571428572,
+       "wrong": 0.03214285714285714,
+       "threshold": 0.9321934935412829,
+       "cal_wrong": 0.042
+      },
+      {
+       "correct": 0.098,
+       "wrong": 0.064,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.04285714285714286
+      },
+      {
+       "correct": 0.07884615384615384,
+       "wrong": 0.06538461538461539,
+       "threshold": 0.9153807163238525,
+       "cal_wrong": 0.040740740740740744
+      },
+      {
+       "correct": 0.12222222222222222,
+       "wrong": 0.020370370370370372,
+       "threshold": 0.94526207447052,
+       "cal_wrong": 0.028846153846153848
+      },
+      {
+       "correct": 0.16538461538461538,
+       "wrong": 0.04230769230769231,
+       "threshold": 0.9219299079496649,
+       "cal_wrong": 0.040740740740740744
+      },
+      {
+       "correct": 0.05185185185185185,
+       "wrong": 0.040740740740740744,
+       "threshold": 0.928363375271423,
+       "cal_wrong": 0.04230769230769231
+      },
+      {
+       "correct": 0.0640625,
+       "wrong": 0.003125,
+       "threshold": 0.9524107575416565,
+       "cal_wrong": 0.03571428571428571
+      },
+      {
+       "correct": 0.13333333333333333,
+       "wrong": 0.09761904761904762,
+       "threshold": 0.9088499546051025,
+       "cal_wrong": 0.046875
+      }
+     ],
+     "ltt_family": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      }
+     ]
+    }
+   }
+  },
+  "Learned scorer (no ColBERT)": {
+   "summary": {
+    "0.02": {
+     "naive": {
+      "test_correct": 0.13212379320870699,
+      "test_wrong": 0.02289323159280056,
+      "test_wrong_p90": 0.04666666666666667,
+      "over_cap": 0.5,
+      "no_threshold": 0.0
+     },
+     "ltt_query": {
+      "test_correct": 0.006155979437229437,
+      "test_wrong": 0.00220508658008658,
+      "test_wrong_p90": 0.002083333333333363,
+      "over_cap": 0.1,
+      "no_threshold": 0.875
+     },
+     "ltt_family": {
+      "test_correct": 0.0,
+      "test_wrong": 0.0,
+      "test_wrong_p90": 0.0,
+      "over_cap": 0.0,
+      "no_threshold": 1.0
+     }
+    },
+    "0.05": {
+     "naive": {
+      "test_correct": 0.3398050607863612,
+      "test_wrong": 0.06664188389468388,
+      "test_wrong_p90": 0.13026923076923078,
+      "over_cap": 0.45,
+      "no_threshold": 0.0
+     },
+     "ltt_query": {
+      "test_correct": 0.07673158595076698,
+      "test_wrong": 0.015215914210310762,
+      "test_wrong_p90": 0.03196969696969697,
+      "over_cap": 0.05,
+      "no_threshold": 0.0
+     },
+     "ltt_family": {
+      "test_correct": 0.0,
+      "test_wrong": 0.0,
+      "test_wrong_p90": 0.0,
+      "over_cap": 0.0,
+      "no_threshold": 1.0
+     }
+    },
+    "0.1": {
+     "naive": {
+      "test_correct": 0.4229172016634336,
+      "test_wrong": 0.10497275291102115,
+      "test_wrong_p90": 0.17783076923076926,
+      "over_cap": 0.55,
+      "no_threshold": 0.0
+     },
+     "ltt_query": {
+      "test_correct": 0.3090761338574395,
+      "test_wrong": 0.056706248117265566,
+      "test_wrong_p90": 0.12666923076923078,
+      "over_cap": 0.125,
+      "no_threshold": 0.0
+     },
+     "ltt_family": {
+      "test_correct": 0.0,
+      "test_wrong": 0.0,
+      "test_wrong_p90": 0.0,
+      "over_cap": 0.0,
+      "no_threshold": 1.0
+     }
+    }
+   },
+   "deploy": {
+    "0.02": {
+     "threshold": 0.9979377388954163,
+     "correct": 0.0047169811320754715,
+     "wrong": 0.0
+    },
+    "0.05": {
+     "threshold": 0.9852948188781738,
+     "correct": 0.15754716981132075,
+     "wrong": 0.01981132075471698
+    },
+    "0.1": {
+     "threshold": 0.947995814341533,
+     "correct": 0.38207547169811323,
+     "wrong": 0.05849056603773585
+    }
+   },
+   "runs": {
+    "0.02": {
+     "naive": [
+      {
+       "correct": 0.022413793103448276,
+       "wrong": 0.0,
+       "threshold": 0.9961323738098145,
+       "cal_wrong": 0.014583333333333334
+      },
+      {
+       "correct": 0.2,
+       "wrong": 0.03958333333333333,
+       "threshold": 0.9763646721839905,
+       "cal_wrong": 0.01896551724137931
+      },
+      {
+       "correct": 0.094,
+       "wrong": 0.012,
+       "threshold": 0.9908294028873685,
+       "cal_wrong": 0.019642857142857142
+      },
+      {
+       "correct": 0.1392857142857143,
+       "wrong": 0.02142857142857143,
+       "threshold": 0.9827942780301541,
+       "cal_wrong": 0.02
+      },
+      {
+       "correct": 0.025,
+       "wrong": 0.0,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.1648148148148148,
+       "wrong": 0.02962962962962963,
+       "threshold": 0.9812434941907472,
+       "cal_wrong": 0.013461538461538462
+      },
+      {
+       "correct": 0.19310344827586207,
+       "wrong": 0.020689655172413793,
+       "threshold": 0.9852948188781738,
+       "cal_wrong": 0.01875
+      },
+      {
+       "correct": 0.09166666666666666,
+       "wrong": 0.0125,
+       "threshold": 0.9908294028873685,
+       "cal_wrong": 0.01896551724137931
+      },
+      {
+       "correct": 0.05384615384615385,
+       "wrong": 0.0,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.14814814814814814,
+       "wrong": 0.022222222222222223,
+       "threshold": 0.9827942780301541,
+       "cal_wrong": 0.019230769230769232
+      },
+      {
+       "correct": 0.322,
+       "wrong": 0.164,
+       "threshold": 0.9257796746266039,
+       "cal_wrong": 0.019642857142857142
+      },
+      {
+       "correct": 0.023214285714285715,
+       "wrong": 0.0,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.02
+      },
+      {
+       "correct": 0.3057692307692308,
+       "wrong": 0.075,
+       "threshold": 0.9615185260772705,
+       "cal_wrong": 0.014814814814814815
+      },
+      {
+       "correct": 0.024074074074074074,
+       "wrong": 0.0,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.019230769230769232
+      },
+      {
+       "correct": 0.2537037037037037,
+       "wrong": 0.03518518518518519,
+       "threshold": 0.979158878326416,
+       "cal_wrong": 0.01730769230769231
+      },
+      {
+       "correct": 0.038461538461538464,
+       "wrong": 0.0,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.34629629629629627,
+       "wrong": 0.05555555555555555,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.019230769230769232
+      },
+      {
+       "correct": 0.038461538461538464,
+       "wrong": 0.0,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.2846153846153846,
+       "wrong": 0.03653846153846154,
+       "threshold": 0.979158878326416,
+       "cal_wrong": 0.016666666666666666
+      },
+      {
+       "correct": 0.018518518518518517,
+       "wrong": 0.0,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.019230769230769232
+      },
+      {
+       "correct": 0.008928571428571428,
+       "wrong": 0.0,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.02
+      },
+      {
+       "correct": 0.256,
+       "wrong": 0.05,
+       "threshold": 0.9723390899127042,
+       "cal_wrong": 0.017857142857142856
+      },
+      {
+       "correct": 0.192,
+       "wrong": 0.038,
+       "threshold": 0.9763646721839905,
+       "cal_wrong": 0.019642857142857142
+      },
+      {
+       "correct": 0.05,
+       "wrong": 0.0,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.02
+      },
+      {
+       "correct": 0.21481481481481482,
+       "wrong": 0.046296296296296294,
+       "threshold": 0.9723390899127042,
+       "cal_wrong": 0.019230769230769232
+      },
+      {
+       "correct": 0.025,
+       "wrong": 0.0,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9961323738098145,
+       "cal_wrong": 0.015909090909090907
+      },
+      {
+       "correct": 0.25,
+       "wrong": 0.045454545454545456,
+       "threshold": 0.9745109888571727,
+       "cal_wrong": 0.01935483870967742
+      },
+      {
+       "correct": 0.008620689655172414,
+       "wrong": 0.0,
+       "threshold": 0.9961323738098145,
+       "cal_wrong": 0.014583333333333334
+      },
+      {
+       "correct": 0.20416666666666666,
+       "wrong": 0.03958333333333333,
+       "threshold": 0.9763646721839905,
+       "cal_wrong": 0.01896551724137931
+      },
+      {
+       "correct": 0.225,
+       "wrong": 0.03653846153846154,
+       "threshold": 0.979158878326416,
+       "cal_wrong": 0.016666666666666666
+      },
+      {
+       "correct": 0.027777777777777776,
+       "wrong": 0.0,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.019230769230769232
+      },
+      {
+       "correct": 0.26785714285714285,
+       "wrong": 0.033928571428571426,
+       "threshold": 0.979158878326416,
+       "cal_wrong": 0.018
+      },
+      {
+       "correct": 0.012,
+       "wrong": 0.01,
+       "threshold": 0.9930310845375061,
+       "cal_wrong": 0.019642857142857142
+      },
+      {
+       "correct": 0.038461538461538464,
+       "wrong": 0.0,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.23703703703703705,
+       "wrong": 0.03518518518518519,
+       "threshold": 0.979158878326416,
+       "cal_wrong": 0.01730769230769231
+      },
+      {
+       "correct": 0.2,
+       "wrong": 0.023076923076923078,
+       "threshold": 0.9827942780301541,
+       "cal_wrong": 0.018518518518518517
+      },
+      {
+       "correct": 0.037037037037037035,
+       "wrong": 0.0,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.019230769230769232
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9961323738098145,
+       "cal_wrong": 0.016666666666666666
+      },
+      {
+       "correct": 0.24285714285714285,
+       "wrong": 0.03333333333333333,
+       "threshold": 0.9812434941907472,
+       "cal_wrong": 0.0140625
+      }
+     ],
+     "ltt_query": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.03958333333333333,
+       "wrong": 0.020833333333333332,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.07272727272727272,
+       "wrong": 0.022727272727272728,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.04583333333333333,
+       "wrong": 0.020833333333333332,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0880952380952381,
+       "wrong": 0.023809523809523808,
+       "threshold": 0.9942017695571803,
+       "cal_wrong": 0.0
+      }
+     ],
+     "ltt_family": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      }
+     ]
+    },
+    "0.05": {
+     "naive": [
+      {
+       "correct": 0.33448275862068966,
+       "wrong": 0.027586206896551724,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.4166666666666667,
+       "wrong": 0.18958333333333333,
+       "threshold": 0.8950527310371399,
+       "cal_wrong": 0.04482758620689655
+      },
+      {
+       "correct": 0.384,
+       "wrong": 0.126,
+       "threshold": 0.929821049865288,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.26071428571428573,
+       "wrong": 0.03214285714285714,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.044
+      },
+      {
+       "correct": 0.3211538461538462,
+       "wrong": 0.03461538461538462,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.040740740740740744
+      },
+      {
+       "correct": 0.36666666666666664,
+       "wrong": 0.12037037037037036,
+       "threshold": 0.929821049865288,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.31551724137931036,
+       "wrong": 0.022413793103448276,
+       "threshold": 0.9723390899127042,
+       "cal_wrong": 0.04583333333333333
+      },
+      {
+       "correct": 0.31666666666666665,
+       "wrong": 0.075,
+       "threshold": 0.9508273601531982,
+       "cal_wrong": 0.041379310344827586
+      },
+      {
+       "correct": 0.37884615384615383,
+       "wrong": 0.051923076923076926,
+       "threshold": 0.9532911671867853,
+       "cal_wrong": 0.046296296296296294
+      },
+      {
+       "correct": 0.34814814814814815,
+       "wrong": 0.044444444444444446,
+       "threshold": 0.9593481232848348,
+       "cal_wrong": 0.04807692307692308
+      },
+      {
+       "correct": 0.352,
+       "wrong": 0.21,
+       "threshold": 0.8852901126764997,
+       "cal_wrong": 0.04285714285714286
+      },
+      {
+       "correct": 0.18928571428571428,
+       "wrong": 0.008928571428571428,
+       "threshold": 0.979158878326416,
+       "cal_wrong": 0.046
+      },
+      {
+       "correct": 0.35,
+       "wrong": 0.1326923076923077,
+       "threshold": 0.9257796746266039,
+       "cal_wrong": 0.044444444444444446
+      },
+      {
+       "correct": 0.17962962962962964,
+       "wrong": 0.003703703703703704,
+       "threshold": 0.979158878326416,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.3888888888888889,
+       "wrong": 0.1037037037037037,
+       "threshold": 0.938134733634659,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.27692307692307694,
+       "wrong": 0.032692307692307694,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.04259259259259259
+      },
+      {
+       "correct": 0.43333333333333335,
+       "wrong": 0.08518518518518518,
+       "threshold": 0.9459175603299201,
+       "cal_wrong": 0.04423076923076923
+      },
+      {
+       "correct": 0.23653846153846153,
+       "wrong": 0.01730769230769231,
+       "threshold": 0.9723390899127042,
+       "cal_wrong": 0.04814814814814815
+      },
+      {
+       "correct": 0.4288461538461538,
+       "wrong": 0.05,
+       "threshold": 0.9532911671867853,
+       "cal_wrong": 0.04814814814814815
+      },
+      {
+       "correct": 0.3148148148148148,
+       "wrong": 0.04814814814814815,
+       "threshold": 0.9532911671867853,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.26964285714285713,
+       "wrong": 0.023214285714285715,
+       "threshold": 0.9704672769655155,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.402,
+       "wrong": 0.13,
+       "threshold": 0.9257796746266039,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.32,
+       "wrong": 0.096,
+       "threshold": 0.9459175603299201,
+       "cal_wrong": 0.0375
+      },
+      {
+       "correct": 0.32857142857142857,
+       "wrong": 0.030357142857142857,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.046
+      },
+      {
+       "correct": 0.337037037037037,
+       "wrong": 0.10925925925925926,
+       "threshold": 0.938134733634659,
+       "cal_wrong": 0.04423076923076923
+      },
+      {
+       "correct": 0.35384615384615387,
+       "wrong": 0.025,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.30806451612903224,
+       "wrong": 0.02903225806451613,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.3886363636363636,
+       "wrong": 0.0659090909090909,
+       "threshold": 0.9508273601531982,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.35,
+       "wrong": 0.029310344827586206,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.04791666666666667
+      },
+      {
+       "correct": 0.35833333333333334,
+       "wrong": 0.11041666666666666,
+       "threshold": 0.938134733634659,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.4403846153846154,
+       "wrong": 0.175,
+       "threshold": 0.8950527310371399,
+       "cal_wrong": 0.04814814814814815
+      },
+      {
+       "correct": 0.3074074074074074,
+       "wrong": 0.02962962962962963,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.046153846153846156
+      },
+      {
+       "correct": 0.41964285714285715,
+       "wrong": 0.06428571428571428,
+       "threshold": 0.9508273601531982,
+       "cal_wrong": 0.048
+      },
+      {
+       "correct": 0.328,
+       "wrong": 0.044,
+       "threshold": 0.9564328555819355,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.3038461538461538,
+       "wrong": 0.038461538461538464,
+       "threshold": 0.9615185260772705,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.3925925925925926,
+       "wrong": 0.06296296296296296,
+       "threshold": 0.9508273601531982,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.3730769230769231,
+       "wrong": 0.04807692307692308,
+       "threshold": 0.9532911671867853,
+       "cal_wrong": 0.05
+      },
+      {
+       "correct": 0.3685185185185185,
+       "wrong": 0.05,
+       "threshold": 0.9532911671867853,
+       "cal_wrong": 0.04807692307692308
+      },
+      {
+       "correct": 0.2828125,
+       "wrong": 0.0359375,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.04047619047619048
+      },
+      {
+       "correct": 0.36666666666666664,
+       "wrong": 0.05238095238095238,
+       "threshold": 0.9532911671867853,
+       "cal_wrong": 0.046875
+      }
+     ],
+     "ltt_query": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.12916666666666668,
+       "wrong": 0.027083333333333334,
+       "threshold": 0.986721396446228,
+       "cal_wrong": 0.01206896551724138
+      },
+      {
+       "correct": 0.026,
+       "wrong": 0.0,
+       "threshold": 0.9961323738098145,
+       "cal_wrong": 0.0125
+      },
+      {
+       "correct": 0.033928571428571426,
+       "wrong": 0.019642857142857142,
+       "threshold": 0.9930310845375061,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.16666666666666666,
+       "wrong": 0.027777777777777776,
+       "threshold": 0.9852948188781738,
+       "cal_wrong": 0.011538461538461539
+      },
+      {
+       "correct": 0.029310344827586206,
+       "wrong": 0.01896551724137931,
+       "threshold": 0.9930310845375061,
+       "cal_wrong": 0.010416666666666666
+      },
+      {
+       "correct": 0.010416666666666666,
+       "wrong": 0.0,
+       "threshold": 0.9961323738098145,
+       "cal_wrong": 0.01206896551724138
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.08148148148148149,
+       "wrong": 0.022222222222222223,
+       "threshold": 0.9899544715881348,
+       "cal_wrong": 0.011538461538461539
+      },
+      {
+       "correct": 0.274,
+       "wrong": 0.07,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.008928571428571428
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.2692307692307692,
+       "wrong": 0.0673076923076923,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.009259259259259259
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.10740740740740741,
+       "wrong": 0.022222222222222223,
+       "threshold": 0.9899544715881348,
+       "cal_wrong": 0.011538461538461539
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.24444444444444444,
+       "wrong": 0.03888888888888889,
+       "threshold": 0.9812434941907472,
+       "cal_wrong": 0.0038461538461538464
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.19807692307692307,
+       "wrong": 0.026923076923076925,
+       "threshold": 0.986721396446228,
+       "cal_wrong": 0.011111111111111112
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.194,
+       "wrong": 0.03,
+       "threshold": 0.9852948188781738,
+       "cal_wrong": 0.010714285714285714
+      },
+      {
+       "correct": 0.134,
+       "wrong": 0.026,
+       "threshold": 0.986721396446228,
+       "cal_wrong": 0.0125
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.14814814814814814,
+       "wrong": 0.027777777777777776,
+       "threshold": 0.9852948188781738,
+       "cal_wrong": 0.011538461538461539
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.2,
+       "wrong": 0.031818181818181815,
+       "threshold": 0.9852948188781738,
+       "cal_wrong": 0.01129032258064516
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.1125,
+       "wrong": 0.027083333333333334,
+       "threshold": 0.986721396446228,
+       "cal_wrong": 0.01206896551724138
+      },
+      {
+       "correct": 0.11153846153846154,
+       "wrong": 0.023076923076923078,
+       "threshold": 0.9899544715881348,
+       "cal_wrong": 0.011111111111111112
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.1375,
+       "wrong": 0.023214285714285715,
+       "threshold": 0.9899544715881348,
+       "cal_wrong": 0.01
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9961323738098145,
+       "cal_wrong": 0.0125
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.11666666666666667,
+       "wrong": 0.022222222222222223,
+       "threshold": 0.9899544715881348,
+       "cal_wrong": 0.011538461538461539
+      },
+      {
+       "correct": 0.10192307692307692,
+       "wrong": 0.023076923076923078,
+       "threshold": 0.9899544715881348,
+       "cal_wrong": 0.011111111111111112
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": 0.9979377388954163,
+       "cal_wrong": 0.0
+      },
+      {
+       "correct": 0.24285714285714285,
+       "wrong": 0.03333333333333333,
+       "threshold": 0.9812434941907472,
+       "cal_wrong": 0.0140625
+      }
+     ],
+     "ltt_family": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      }
+     ]
+    },
+    "0.1": {
+     "naive": [
+      {
+       "correct": 0.3931034482758621,
+       "wrong": 0.027586206896551724,
+       "threshold": 0.947995814341533,
+       "cal_wrong": 0.09583333333333334
+      },
+      {
+       "correct": 0.46041666666666664,
+       "wrong": 0.20625,
+       "threshold": 0.8467034697532654,
+       "cal_wrong": 0.07586206896551724
+      },
+      {
+       "correct": 0.438,
+       "wrong": 0.16,
+       "threshold": 0.8889961370938941,
+       "cal_wrong": 0.07678571428571429
+      },
+      {
+       "correct": 0.37142857142857144,
+       "wrong": 0.0375,
+       "threshold": 0.9508273601531982,
+       "cal_wrong": 0.078
+      },
+      {
+       "correct": 0.41923076923076924,
+       "wrong": 0.05,
+       "threshold": 0.9423681497573853,
+       "cal_wrong": 0.09259259259259259
+      },
+      {
+       "correct": 0.4185185185185185,
+       "wrong": 0.16296296296296298,
+       "threshold": 0.8622003793716431,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.453448275862069,
+       "wrong": 0.08103448275862069,
+       "threshold": 0.9257796746266039,
+       "cal_wrong": 0.09583333333333334
+      },
+      {
+       "correct": 0.4083333333333333,
+       "wrong": 0.10625,
+       "threshold": 0.9070415112036694,
+       "cal_wrong": 0.09655172413793103
+      },
+      {
+       "correct": 0.43846153846153846,
+       "wrong": 0.10192307692307692,
+       "threshold": 0.910098671913147,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.43703703703703706,
+       "wrong": 0.10185185185185185,
+       "threshold": 0.9070415112036694,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.412,
+       "wrong": 0.24,
+       "threshold": 0.8311260455771338,
+       "cal_wrong": 0.09285714285714286
+      },
+      {
+       "correct": 0.4017857142857143,
+       "wrong": 0.007142857142857143,
+       "threshold": 0.9564328555819355,
+       "cal_wrong": 0.092
+      },
+      {
+       "correct": 0.375,
+       "wrong": 0.17307692307692307,
+       "threshold": 0.8889961370938941,
+       "cal_wrong": 0.06666666666666667
+      },
+      {
+       "correct": 0.42962962962962964,
+       "wrong": 0.03333333333333333,
+       "threshold": 0.9459175603299201,
+       "cal_wrong": 0.09807692307692308
+      },
+      {
+       "correct": 0.4166666666666667,
+       "wrong": 0.14814814814814814,
+       "threshold": 0.9030214940445332,
+       "cal_wrong": 0.06538461538461539
+      },
+      {
+       "correct": 0.375,
+       "wrong": 0.03653846153846154,
+       "threshold": 0.947995814341533,
+       "cal_wrong": 0.07962962962962963
+      },
+      {
+       "correct": 0.46111111111111114,
+       "wrong": 0.1259259259259259,
+       "threshold": 0.9030214940445332,
+       "cal_wrong": 0.09038461538461538
+      },
+      {
+       "correct": 0.38269230769230766,
+       "wrong": 0.08076923076923077,
+       "threshold": 0.9257796746266039,
+       "cal_wrong": 0.09444444444444444
+      },
+      {
+       "correct": 0.5230769230769231,
+       "wrong": 0.17692307692307693,
+       "threshold": 0.8383804846413528,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.37037037037037035,
+       "wrong": 0.07777777777777778,
+       "threshold": 0.9257796746266039,
+       "cal_wrong": 0.09807692307692308
+      },
+      {
+       "correct": 0.39285714285714285,
+       "wrong": 0.0375,
+       "threshold": 0.947995814341533,
+       "cal_wrong": 0.082
+      },
+      {
+       "correct": 0.464,
+       "wrong": 0.186,
+       "threshold": 0.8383804846413528,
+       "cal_wrong": 0.09464285714285714
+      },
+      {
+       "correct": 0.392,
+       "wrong": 0.142,
+       "threshold": 0.8950527310371399,
+       "cal_wrong": 0.08214285714285714
+      },
+      {
+       "correct": 0.4392857142857143,
+       "wrong": 0.05892857142857143,
+       "threshold": 0.938134733634659,
+       "cal_wrong": 0.098
+      },
+      {
+       "correct": 0.39444444444444443,
+       "wrong": 0.14074074074074075,
+       "threshold": 0.8852901126764997,
+       "cal_wrong": 0.09615384615384616
+      },
+      {
+       "correct": 0.4442307692307692,
+       "wrong": 0.04423076923076923,
+       "threshold": 0.9423681497573853,
+       "cal_wrong": 0.09814814814814815
+      },
+      {
+       "correct": 0.44193548387096776,
+       "wrong": 0.11774193548387096,
+       "threshold": 0.8950527310371399,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.45454545454545453,
+       "wrong": 0.10454545454545454,
+       "threshold": 0.9070415112036694,
+       "cal_wrong": 0.09838709677419355
+      },
+      {
+       "correct": 0.4068965517241379,
+       "wrong": 0.04482758620689655,
+       "threshold": 0.947995814341533,
+       "cal_wrong": 0.075
+      },
+      {
+       "correct": 0.45,
+       "wrong": 0.15416666666666667,
+       "threshold": 0.8765444159507751,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.4846153846153846,
+       "wrong": 0.18653846153846154,
+       "threshold": 0.8467034697532654,
+       "cal_wrong": 0.08518518518518518
+      },
+      {
+       "correct": 0.3851851851851852,
+       "wrong": 0.037037037037037035,
+       "threshold": 0.947995814341533,
+       "cal_wrong": 0.08076923076923077
+      },
+      {
+       "correct": 0.4625,
+       "wrong": 0.09107142857142857,
+       "threshold": 0.9213449653190903,
+       "cal_wrong": 0.094
+      },
+      {
+       "correct": 0.396,
+       "wrong": 0.104,
+       "threshold": 0.9070415112036694,
+       "cal_wrong": 0.09821428571428571
+      },
+      {
+       "correct": 0.3942307692307692,
+       "wrong": 0.08653846153846154,
+       "threshold": 0.9257796746266039,
+       "cal_wrong": 0.08888888888888889
+      },
+      {
+       "correct": 0.45185185185185184,
+       "wrong": 0.10185185185185185,
+       "threshold": 0.9070415112036694,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.4423076923076923,
+       "wrong": 0.12115384615384615,
+       "threshold": 0.8950527310371399,
+       "cal_wrong": 0.1
+      },
+      {
+       "correct": 0.4074074074074074,
+       "wrong": 0.08703703703703704,
+       "threshold": 0.9257796746266039,
+       "cal_wrong": 0.08846153846153847
+      },
+      {
+       "correct": 0.39375,
+       "wrong": 0.065625,
+       "threshold": 0.9423681497573853,
+       "cal_wrong": 0.08095238095238096
+      },
+      {
+       "correct": 0.43333333333333335,
+       "wrong": 0.1523809523809524,
+       "threshold": 0.8852901126764997,
+       "cal_wrong": 0.096875
+      }
+     ],
+     "ltt_query": [
+      {
+       "correct": 0.2706896551724138,
+       "wrong": 0.020689655172413793,
+       "threshold": 0.9745109888571727,
+       "cal_wrong": 0.041666666666666664
+      },
+      {
+       "correct": 0.42083333333333334,
+       "wrong": 0.16875,
+       "threshold": 0.9070415112036694,
+       "cal_wrong": 0.04482758620689655
+      },
+      {
+       "correct": 0.388,
+       "wrong": 0.08,
+       "threshold": 0.947995814341533,
+       "cal_wrong": 0.039285714285714285
+      },
+      {
+       "correct": 0.2392857142857143,
+       "wrong": 0.030357142857142857,
+       "threshold": 0.9704672769655155,
+       "cal_wrong": 0.042
+      },
+      {
+       "correct": 0.32884615384615384,
+       "wrong": 0.05,
+       "threshold": 0.965817391872406,
+       "cal_wrong": 0.044444444444444446
+      },
+      {
+       "correct": 0.2777777777777778,
+       "wrong": 0.040740740740740744,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.03461538461538462
+      },
+      {
+       "correct": 0.3,
+       "wrong": 0.022413793103448276,
+       "threshold": 0.9745109888571727,
+       "cal_wrong": 0.03958333333333333
+      },
+      {
+       "correct": 0.32708333333333334,
+       "wrong": 0.07708333333333334,
+       "threshold": 0.947995814341533,
+       "cal_wrong": 0.04310344827586207
+      },
+      {
+       "correct": 0.325,
+       "wrong": 0.04038461538461539,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.03518518518518519
+      },
+      {
+       "correct": 0.2740740740740741,
+       "wrong": 0.03518518518518519,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.04038461538461539
+      },
+      {
+       "correct": 0.352,
+       "wrong": 0.21,
+       "threshold": 0.8852901126764997,
+       "cal_wrong": 0.04285714285714286
+      },
+      {
+       "correct": 0.15,
+       "wrong": 0.0,
+       "threshold": 0.9852948188781738,
+       "cal_wrong": 0.042
+      },
+      {
+       "correct": 0.35,
+       "wrong": 0.1326923076923077,
+       "threshold": 0.9257796746266039,
+       "cal_wrong": 0.044444444444444446
+      },
+      {
+       "correct": 0.17962962962962964,
+       "wrong": 0.003703703703703704,
+       "threshold": 0.9812434941907472,
+       "cal_wrong": 0.04038461538461539
+      },
+      {
+       "correct": 0.3888888888888889,
+       "wrong": 0.07962962962962963,
+       "threshold": 0.947995814341533,
+       "cal_wrong": 0.03653846153846154
+      },
+      {
+       "correct": 0.27692307692307694,
+       "wrong": 0.032692307692307694,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.04259259259259259
+      },
+      {
+       "correct": 0.44074074074074077,
+       "wrong": 0.07407407407407407,
+       "threshold": 0.947995814341533,
+       "cal_wrong": 0.04230769230769231
+      },
+      {
+       "correct": 0.22115384615384615,
+       "wrong": 0.01730769230769231,
+       "threshold": 0.9745109888571727,
+       "cal_wrong": 0.04259259259259259
+      },
+      {
+       "correct": 0.36538461538461536,
+       "wrong": 0.04230769230769231,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.03333333333333333
+      },
+      {
+       "correct": 0.2351851851851852,
+       "wrong": 0.03333333333333333,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.04230769230769231
+      },
+      {
+       "correct": 0.23035714285714284,
+       "wrong": 0.01607142857142857,
+       "threshold": 0.9763646721839905,
+       "cal_wrong": 0.042
+      },
+      {
+       "correct": 0.376,
+       "wrong": 0.126,
+       "threshold": 0.9334845535362822,
+       "cal_wrong": 0.039285714285714285
+      },
+      {
+       "correct": 0.32,
+       "wrong": 0.096,
+       "threshold": 0.9459175603299201,
+       "cal_wrong": 0.0375
+      },
+      {
+       "correct": 0.28035714285714286,
+       "wrong": 0.02142857142857143,
+       "threshold": 0.9745109888571727,
+       "cal_wrong": 0.04
+      },
+      {
+       "correct": 0.3277777777777778,
+       "wrong": 0.07407407407407407,
+       "threshold": 0.947995814341533,
+       "cal_wrong": 0.04230769230769231
+      },
+      {
+       "correct": 0.3153846153846154,
+       "wrong": 0.025,
+       "threshold": 0.9704672769655155,
+       "cal_wrong": 0.046296296296296294
+      },
+      {
+       "correct": 0.17096774193548386,
+       "wrong": 0.014516129032258065,
+       "threshold": 0.9812434941907472,
+       "cal_wrong": 0.031818181818181815
+      },
+      {
+       "correct": 0.37272727272727274,
+       "wrong": 0.0659090909090909,
+       "threshold": 0.9532911671867853,
+       "cal_wrong": 0.037096774193548385
+      },
+      {
+       "correct": 0.28793103448275864,
+       "wrong": 0.022413793103448276,
+       "threshold": 0.9745109888571727,
+       "cal_wrong": 0.03958333333333333
+      },
+      {
+       "correct": 0.35208333333333336,
+       "wrong": 0.075,
+       "threshold": 0.947995814341533,
+       "cal_wrong": 0.04482758620689655
+      },
+      {
+       "correct": 0.40576923076923077,
+       "wrong": 0.1576923076923077,
+       "threshold": 0.910098671913147,
+       "cal_wrong": 0.046296296296296294
+      },
+      {
+       "correct": 0.2518518518518518,
+       "wrong": 0.022222222222222223,
+       "threshold": 0.9745109888571727,
+       "cal_wrong": 0.038461538461538464
+      },
+      {
+       "correct": 0.38035714285714284,
+       "wrong": 0.05178571428571429,
+       "threshold": 0.9593481232848348,
+       "cal_wrong": 0.04
+      },
+      {
+       "correct": 0.256,
+       "wrong": 0.036,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.039285714285714285
+      },
+      {
+       "correct": 0.27884615384615385,
+       "wrong": 0.032692307692307694,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.04259259259259259
+      },
+      {
+       "correct": 0.3907407407407407,
+       "wrong": 0.06296296296296296,
+       "threshold": 0.9532911671867853,
+       "cal_wrong": 0.03461538461538462
+      },
+      {
+       "correct": 0.35,
+       "wrong": 0.04807692307692308,
+       "threshold": 0.9593481232848348,
+       "cal_wrong": 0.044444444444444446
+      },
+      {
+       "correct": 0.2814814814814815,
+       "wrong": 0.040740740740740744,
+       "threshold": 0.9675211589547652,
+       "cal_wrong": 0.03461538461538462
+      },
+      {
+       "correct": 0.25625,
+       "wrong": 0.0359375,
+       "threshold": 0.9704672769655155,
+       "cal_wrong": 0.03571428571428571
+      },
+      {
+       "correct": 0.36666666666666664,
+       "wrong": 0.05238095238095238,
+       "threshold": 0.9532911671867853,
+       "cal_wrong": 0.046875
+      }
+     ],
+     "ltt_family": [
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      },
+      {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "threshold": null
+      }
+     ]
+    }
+   }
+  }
+ }
+}
