@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-time setup on the H200 node for h200/part3.py. No sudo. Safe to re-run.
-#   .venv            CUDA PyTorch (scripts/setup_env.sh) + requirements-judge.txt
+#   .venv            CUDA PyTorch + requirements.txt (scripts/setup_env.sh)
 #   models/bge-m3    the embedding model (~2.3 GB)
 #   .hf/             Hugging Face cache with Qwen/Qwen3-4B (~8 GB)
 # Optional, for a second run with the vLLM backend:  bash scripts/setup_judge_envs.sh  (builds .venv-vllm)
@@ -15,7 +15,6 @@ nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=cs
 echo ">> 1/3 Python environment (.venv)"
 bash scripts/setup_env.sh
 source .venv/bin/activate
-uv pip install -r requirements-judge.txt
 
 echo ">> 2/3 BGE-M3 -> models/bge-m3"
 if [ ! -d models/bge-m3 ]; then

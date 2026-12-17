@@ -1,8 +1,0 @@
-# PyTorch is installed by scripts/setup_env.sh from the index that matches the node's driver; do not add it here.
-sentence-transformers>=3.0
-faiss-cpu>=1.8
-numpy
-pyyaml
-pandas
-matplotlib
-huggingface_hub

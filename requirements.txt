@@ -1,14 +1,29 @@
-# models
-torch
-transformers
-accelerate
-sentence-transformers   # BGE-M3
-# cache
-faiss-cpu
-pyyaml
-# data extraction (Step 1)
+# Pinned to the environment of the reported H200 run (logs/h200_149/preflight.log, Python 3.12).
+# PyTorch: install the build for your CUDA first, for example
+#   pip install torch==2.12.1 --index-url https://download.pytorch.org/whl/cu130
+# then: pip install -r requirements.txt && pip install -e .
+torch==2.12.1
+transformers==5.24.0
+tokenizers==0.23.3
+safetensors==0.8.0
+accelerate==1.16.0
+bitsandbytes==0.51.0        # HF judge int8 / nf4 (CUDA only)
+sentence-transformers==6.3.0
+huggingface-hub==2.4.0
+faiss-cpu==1.16.0
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+pandas==3.1.1
+tabulate==0.10.0
+matplotlib==3.11.2
+pyyaml==6.0.4
+pytest==9.2.0
+
+# Not used for the reported numbers, so not pinned to a run:
+#   re-ingesting the raw corpus (scripts/ingest.py): pymupdf, python-docx, openpyxl
+#   uploading the dashboard to Weights & Biases (jobs/export_dashboard.py --wandb): wandb
 pymupdf
 python-docx
 openpyxl
-# tests
-pytest
+wandb

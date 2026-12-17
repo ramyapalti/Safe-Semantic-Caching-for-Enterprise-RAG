@@ -46,7 +46,9 @@ source .venv/bin/activate
 
 # 4. PyTorch first, from the matching index; then everything else from PyPI
 uv pip install "torch==${TORCH_VERSION}" --index-url "https://download.pytorch.org/whl/${TORCH_INDEX}"
-uv pip install -r requirements-gpu.txt
+# everything else, pinned (requirements.txt), without its torch line so the CUDA build above is kept
+uv pip install -r <(grep -v '^torch==' requirements.txt)
+uv pip install -e . --no-deps          # safecache from src/
 
 python - <<'EOF'
 import torch

@@ -1,0 +1,10 @@
+# Separate environment for the vLLM judge backend (scripts/setup_judge_envs.sh builds .venv-vllm).
+# vLLM pins its own torch; this is the version of the reported L4 and H200 runs.
+vllm==0.34.0
+sentence-transformers==6.3.0
+faiss-cpu==1.16.0
+scikit-learn==1.9.1
+pandas==3.1.1
+tabulate==0.10.0
+matplotlib==3.11.2
+pyyaml==6.0.4
