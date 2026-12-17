@@ -4,6 +4,7 @@ Start with the [README](../README.md), then [COMMANDS.md](../COMMANDS.md) for ev
 
 | File | What it is | Current? |
 |---|---|---|
+| [CODE_STRUCTURE.md](CODE_STRUCTURE.md) | the library module by module along the request path, every script grouped by stage, configs, tests | yes |
 | [EXPERIMENTS.md](EXPERIMENTS.md) | structure (baselines → improvements) → configs, scripts, results, status | yes |
 | [BRANCH_SUMMARY.md](BRANCH_SUMMARY.md) | which branch and author each file came from | yes |
 | [MERGE_PLAN.md](MERGE_PLAN.md) | how the branches were merged into `gpu-pipeline`, step by step, with the changes from the plan | yes |

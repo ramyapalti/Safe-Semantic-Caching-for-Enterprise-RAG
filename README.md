@@ -11,7 +11,7 @@ SafeCache sits in front of a retrieval-augmented generation (RAG) pipeline. When
 | Experiment dashboard (public) | W&B: `<public W&B project URL>`; static export: [`results/h200_149/dashboard/index.html`](results/h200_149/dashboard/index.html) |
 | Full results report | [`results/h200_149/report/REPORT.md`](results/h200_149/report/REPORT.md) |
 | Report and slides | [`deliverables/`](deliverables/) |
-| Every command | [COMMANDS.md](COMMANDS.md) · experiment map: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) |
+| Every command | [COMMANDS.md](COMMANDS.md) · experiment map: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) · code structure: [docs/CODE_STRUCTURE.md](docs/CODE_STRUCTURE.md) |
 
 ---
 
@@ -158,6 +158,8 @@ Every result is one run with its configuration, metrics and a tag: **`baseline`*
 - Rebuild / upload: `python jobs/export_dashboard.py --res results/h200_149 --logs logs/h200_149 [--wandb <project> --entity <team>]`
 
 ## 7. Repository layout
+
+Module-by-module walkthrough of the code and every script by stage: [docs/CODE_STRUCTURE.md](docs/CODE_STRUCTURE.md).
 
 ```
 configs/                base configs (default, local_149, h200_shared_149, gcp_*), scorer and judge settings
