@@ -1,0 +1,30 @@
+{
+ "experiment": "configs/experiments/c1_families_judge.yaml",
+ "title": "Cold cache: cosine families with and without the judge (top-5 and top-3)",
+ "vars": {
+  "setups": "cosine@0.87,cosine+slots@0.87,scorer+family_auto,scorer+slots+family_auto,baseline,judge4B@2%,ours",
+  "judge_cache": "results/h200_part3/2026-12-15_233245_hf-bf16/judge_cache/Qwen_Qwen3-4B_hf-none-bf16.json",
+  "out": "results/h200_149/cold/c1_families_judge",
+  "config": "configs/experiments/c1_families_judge.yaml"
+ },
+ "git_commit": "c811739",
+ "finished": "2026-12-17T15:50:42",
+ "ok": true,
+ "steps": [
+  {
+   "command": "python -m scripts.cold_cache --config configs/experiments/c1_families_judge.yaml --stages replay --device cpu --judge-cache results/h200_part3/2026-12-15_233245_hf-bf16/judge_cache/Qwen_Qwen3-4B_hf-none-bf16.json --setups cosine@0.87,cosine+slots@0.87,scorer+family_auto,scorer+slots+family_auto,baseline,judge4B@2%,ours --spots none --top-k 5 --out results/h200_149/cold/c1_families_judge/top5",
+   "rc": 0,
+   "seconds": 21.8
+  },
+  {
+   "command": "python -m scripts.cold_cache --config configs/experiments/c1_families_judge.yaml --stages replay --device cpu --judge-cache results/h200_part3/2026-12-15_233245_hf-bf16/judge_cache/Qwen_Qwen3-4B_hf-none-bf16.json --setups cosine@0.87,cosine+slots@0.87,scorer+family_auto,scorer+slots+family_auto,baseline,judge4B@2%,ours --spots none --top-k 3 --out results/h200_149/cold/c1_families_judge/top3",
+   "rc": 0,
+   "seconds": 19.8
+  },
+  {
+   "command": "python -m scripts.plot_cold --runs results/h200_149/cold/c1_families_judge/top5 results/h200_149/cold/c1_families_judge/top3 --out results/h200_149/cold/c1_families_judge/plots",
+   "rc": 0,
+   "seconds": 0.7
+  }
+ ]
+}

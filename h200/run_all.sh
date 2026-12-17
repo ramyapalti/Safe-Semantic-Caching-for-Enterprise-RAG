@@ -21,7 +21,7 @@ echo ">> GPU right now (timings are only clean when nobody else is computing):"
 nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv
 nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
 
-python -u h200/part3.py --out "$OUT" --backend "$BACKEND" --dtype "$DTYPE" \
+python -u -m scripts.cold_cache --out "$OUT" --backend "$BACKEND" --dtype "$DTYPE" \
   --stages "${STAGES:-check,prefill,timing,replay,live}" 2>&1 | tee "$OUT/run.log"
 
 tar czf "$OUT.tar.gz" -C "$(dirname "$OUT")" "$(basename "$OUT")"

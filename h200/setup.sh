@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup on the H200 node for h200/part3.py. No sudo. Safe to re-run.
+# One-time setup on the H200 node for scripts/cold_cache.py (was h200/part3.py). No sudo. Safe to re-run.
 #   .venv            CUDA PyTorch + requirements.txt (scripts/setup_env.sh)
 #   models/bge-m3    the embedding model (~2.3 GB)
 #   .hf/             Hugging Face cache with Qwen/Qwen3-4B (~8 GB)
@@ -25,5 +25,5 @@ echo ">> 3/3 Qwen/Qwen3-4B -> .hf"
 python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen3-4B')"
 
 echo ">> check"
-python -u h200/part3.py --stages check --out results/h200_part3/setup_check
+python -u -m scripts.cold_cache --stages check --out results/h200_part3/setup_check
 echo ">> setup done. Next: tmux new -s part3, then  bash h200/run_all.sh"

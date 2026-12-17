@@ -1,0 +1,23 @@
+# Baseline 2 improvements, cold cache: limited cache space (cache hold 10 / 25 / 50% of the questions) and spot checks.
+# Step 1: nine admission / eviction policies on the 5,000-query Zipf workload whose popular questions change over time
+#         (no judge; learned scorer + slot rules + automatic look-alike check), with and without random spot checks.
+# Step 2: baseline (cosine + judge) and ours (cosine + slots + judge) x 4 spot checks x {460-query streams, Zipf at
+#         10 / 25 / 50%}, replayed on CPU from the H200 judge scores (reproduces results/h200_part3/*/replay_summary.md).
+extends: ../../h200/config.yaml
+experiment:
+  title: "Cold cache: cache hold %, eviction policies and spot checks"
+  structure: "Baseline 2 / improvement: cache hold %, spot checks"
+  needs: cpu
+  vars:
+    fractions: [0.10, 0.25, 0.50]
+    judge_cache: results/h200_part3/2026-12-15_233245_hf-bf16/judge_cache/Qwen_Qwen3-4B_hf-none-bf16.json
+    out: results/h200_149/cold/c2_capacity_spotchecks
+  steps:
+    - module: scripts.cache_capacity
+      args: {config: configs/local_149.yaml, device: cpu, fractions: "{fractions}", audit-rates: [0.0, 0.02],
+             out: "{out}/policies"}
+    - module: scripts.cold_cache
+      args: {config: "{config}", stages: replay, device: cpu, judge-cache: "{judge_cache}", setups: "baseline,ours",
+             fractions: "{fractions}", out: "{out}/judge_spotchecks"}
+    - module: scripts.plot_cold
+      args: {runs: ["{out}/judge_spotchecks"], policies: "{out}/policies", out: "{out}/plots"}

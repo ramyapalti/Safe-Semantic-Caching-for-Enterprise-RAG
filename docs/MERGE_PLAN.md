@@ -102,14 +102,14 @@ Owner in brackets: each person should push their own steps from their own accoun
 - [x] 2. **Merge `sv-main`** (`git merge --no-ff`, clean).
 - [x] 3. **Merge `h200_testing_1512`** (`git merge --no-ff`, clean).
 - [x] 4. **Copy the `pipeline`-only files** (co-author starship204). `plots_clear.py` was renamed to `plot_clear.py`. `SafeCache`/`run_stream` take an optional `verifier` again, with a test. `h200_experiments.py` writes to `results/h200_pipeline_suite/`.
-- [ ] 5. **src layout** [Ramya]: `git mv safecache src/safecache` and `pyproject.toml`. Fix `sys.path` in `h200/part3.py`. Smoke test.
-- [ ] 6. **Configs** [Ramya]: base configs into `configs/base/`, with the `extends:` paths fixed. `configs/experiments/*.yaml` for W0–W7 and C0–C8. `configs/prompts.yaml`.
-- [ ] 7. **Scorer registry, `--scorers`/`--top-k`** [Ramya]: NEW `src/safecache/scorer_registry.py`. ADAPT `eval_scorers_canon`, `eval_judge_canon`, `canon_heldout`, `gate3_common`, `table_canon_best_config`, `plot_canon_*`. Top-2 selection.
-- [ ] 8. **Warm runners** [Ramya]: `scripts/run/10–16_*.sh`. Regenerate W0, W1, W2, W5 and W7 on CPU from the H200 caches.
-- [ ] 9. **Warm prompt variants** [starship204]: NEW `scripts/warm_prompt_variants.py` (port), H200 run if there is GPU time.
-- [ ] 10. **Cold cache** [Shubham, Rishabh]: `h200/part3.py` → `scripts/cold_cache.py` with `--scorer/--top-k/--setups/--quant`. C0 config. NEW `scripts/plot_cold.py`. `scripts/run/20–24_*.sh`.
+- [x] 5. **src layout** [Ramya]: `git mv safecache src/safecache`, `pyproject.toml` (`pip install -e .`), `src` on the path for `scripts/`, `pytest` and `jobs/run_all.sh`.
+- [x] 6. **Configs** [Ramya]: `configs/experiments/*.yaml`, one per experiment (W0–W6, C0–C3), run by NEW `scripts/run_experiment.py`. *Changed from the plan:* base configs stay in `configs/` (every `extends:` path and job script keeps working); prompts stay in `scripts/h200_experiments.py`.
+- [x] 7. **Scorer registry, `--scorers`/`--top-k`** [Ramya]: NEW `scripts/scorer_registry.py` (in `scripts/`, not `src/`, since it builds on the evaluation scripts). ADAPT `eval_scorers_canon`, `eval_judge_canon`, `canon_heldout`, `gate3_common`; NEW `plot_families_judge.py`. Top-2 selection writes `top_scorers.json`.
+- [x] 8. **Warm runs** [Ramya]: W0, W1, W2, W5 and W6 regenerated on CPU from the H200 caches into `results/h200_149/warm/`. *Changed from the plan:* `scripts/run/*.sh` wrappers replaced by `run_experiment.py` + YAML configs.
+- [ ] 9. **Warm prompt variants** [starship204]: config `w3_prompt_variants.yaml` runs `scripts/h200_experiments.py` (parts checks, sizes, phrasings) instead of a new port. Needs a GPU; no results yet.
+- [x] 10. **Cold cache** [Shubham, Rishabh]: `h200/part3.py` → `scripts/cold_cache.py` with `--setups/--extra-setups/--top-k/--quant/--judge-cache/--spots/--fractions`; `cache_capacity.py --out`; NEW `scripts/plot_cold.py`; configs C0–C3; results in `results/h200_149/cold/`. C0 top-3 equals the H200 top-5 run hit for hit; C2 replay equals the committed H200 summary. *Changed from the plan:* the cold simulator covers cosine, slots, learned scorer and auto look-alike setups, not all 14 families; C0 uses the torch store (exact, like faiss_cpu, which segfaults next to torch on macOS arm64).
 - [ ] 11. **Orchestrator, report, dashboard** [Rishabh]: `jobs/run_all.sh` with `CPU_ONLY=1`, `make_report.py` with warm/cold sections, `export_dashboard.py` with warm/cold tags. Public W&B project.
-- [ ] 12. **Pinned requirements** [Ramya]: versions from `logs/h200_149/preflight.log`; vLLM in `requirements-vllm.txt`.
+- [x] 12. **Pinned requirements** [Ramya]: versions from `logs/h200_149/preflight.log`; vLLM in `requirements-vllm.txt`.
 - [ ] 13. **Docs** [all]: `README.md` following the HPML template, `COMMANDS.md`, `docs/EXPERIMENTS.md`, older notes into `docs/archive/`.
 - [ ] 14. **Deliverables and license** [all]: report PDF and slides in `deliverables/`. The license is GPL-3.0 now and the course recommends MIT/Apache/BSD; change it only if everyone agrees.
 - [ ] 15. **Publish**: check the history (no file over 100 MB, nothing private), then `git push <new repo> gpu-pipeline:main`.

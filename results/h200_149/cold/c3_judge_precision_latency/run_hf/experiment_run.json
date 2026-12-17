@@ -1,0 +1,21 @@
+{
+ "experiment": "configs/experiments/c3_judge_precision_latency.yaml",
+ "title": "Cold cache on the GPU: latency, live replay and memory for one judge precision",
+ "vars": {
+  "backend": "hf",
+  "dtype": "bf16",
+  "quant": "none",
+  "out": "results/h200_149/cold/c3_judge_precision_latency/run_hf",
+  "config": "configs/experiments/c3_judge_precision_latency.yaml"
+ },
+ "git_commit": "c811739",
+ "finished": "2026-12-17T15:53:50",
+ "ok": true,
+ "steps": [
+  {
+   "command": "python -m scripts.plot_cold --runs results/h200_part3/2026-12-15_233245_hf-bf16 results/h200_part3/2026-12-16_004827_vllm-fp16 --out results/h200_149/cold/c3_judge_precision_latency/plots",
+   "rc": 0,
+   "seconds": 0.8
+  }
+ ]
+}

@@ -1,6 +1,12 @@
-"""Part 3 of the architecture deck on the H200: every cold-start and limited-cache experiment, for the
-baseline (cosine + Qwen3-4B judge) and ours (cosine + slot rules + Qwen3-4B judge), with and without spot
-checks, plus real GPU latency. See h200/README.md for how to run it.
+"""Baseline 2, cold cache (the cache starts empty): every cold-start and limited-cache experiment, with and without
+spot checks, plus real GPU latency. Was h200/part3.py (sv-main); see h200/README.md for the H200 run.
+
+Setups (--setups, comma separated) are combinations of components: a cosine floor t on the dense top-k candidates
+(--top-k), the learned scorer (threshold s), the slot rules, the automatic look-alike check and a judge (model, prompt,
+P(Yes) threshold). Names: baseline (cosine + Qwen3-4B judge), ours (cosine + slot rules + judge), cosine@0.87 and
+cosine+slots@0.87 (no judge, today's cutoff), and every setup in scripts/end_to_end.py SETUPS. More with
+--extra-setups FILE.yaml ({name: {t: 0.6, s: null, slots: true, family_auto: false, judge: [model, min, 1e-8]}}).
+Spot checks (--spots): none, random 2%, sure but alone, judge unsure. Capacities (--fractions): share of the questions.
 
 Stages (--stages, comma separated, run in this order):
   check    GPU, memory, other processes on the GPU, package versions -> env.json
@@ -17,7 +23,11 @@ Stages (--stages, comma separated, run in this order):
            cosine search, slot rules, judge; nothing reused across queries) -> live_queries.csv (one row per
            query), live_summary.md. RAG itself is not run: a miss adds the RAG time of the deployment.
 
-Accuracy needs no GPU once judge_cache exists: `--stages replay` reruns it on any machine.
+Accuracy needs no GPU once judge_cache exists: `--stages replay` reruns it on any machine, and --judge-cache reads
+the scores of an earlier run, so a new setup is replayed into a new folder:
+  python -m scripts.cold_cache --stages replay --device cpu --out results/h200_149/cold/c1 \\
+      --judge-cache results/h200_part3/2026-12-15_233245_hf-bf16/judge_cache/Qwen_Qwen3-4B_hf-none-bf16.json \\
+      --setups baseline,ours,cosine@0.87,cosine+slots@0.87 --top-k 3
 """
 import argparse
 import itertools
@@ -42,14 +52,17 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 from safecache.config import load_config                                       # noqa: E402
 from safecache.lookalikes import LookalikeCheck                                  # noqa: E402
 from scripts.cache_capacity import make_stream, run                              # noqa: E402
-from scripts.end_to_end import SETUPS, bench_streams, judged_cache_class         # noqa: E402
+from scripts.end_to_end import NO, SETUPS, bench_streams, judged_cache_class     # noqa: E402
 from scripts.warm_ablation import md_table, scorer_matrix, setup                 # noqa: E402
 
-HERE = Path(__file__).resolve().parent
+HERE = ROOT / "h200"                     # the H200 run folder: config.yaml, laptop judge scores
 LAPTOP_SCORES = HERE / "laptop_judge_scores_Qwen3-4B_bf16.json"
 # baseline = the company's assumed pipeline (cosine + judge); ours = cosine + slot rules + judge.
 # Thresholds were chosen on the laptop (Apple M5, bf16) in the warm cache at a 5% wrong-hit limit.
-PART3 = {"baseline": SETUPS["judge4B"], "ours": SETUPS["starship204"]}
+NAMED = {"baseline": SETUPS["judge4B"], "ours": SETUPS["starship204"],
+         "cosine@0.87": {"t": 0.87, "s": NO, "slots": False, "family_auto": False},
+         "cosine+slots@0.87": {"t": 0.87, "s": NO, "slots": True, "family_auto": False}, **SETUPS}
+PART3 = {k: NAMED[k] for k in ("baseline", "ours")}   # the setups this run uses (--setups replaces it)
 # name: (share of hits checked, mode, rule settings)
 SPOT = {"none": (0.0, "random", {}),
         "random 2%": (0.02, "random", {}),
@@ -160,18 +173,25 @@ def make(args):
     from safecache.judge import make_judge
     log(f"loading {args.model} ({args.backend}, {args.dtype}) on {args.device}")
     t0 = time.perf_counter()
-    j = make_judge(args.model, backend=args.backend, device=args.device, dtype=args.dtype,
+    j = make_judge(args.model, backend=args.backend, device=args.device, dtype=args.dtype, quant=args.quant,
                    gpu_memory_utilization=args.gpu_memory_utilization)
     log(f"  loaded in {time.perf_counter() - t0:.0f}s")
     return j
 
 
 def judge_tag(args):
-    return f"{args.backend}-none-{args.dtype}"
+    return f"{args.backend}-{args.quant}-{args.dtype}"
 
 
 def cache_path(args):
+    if args.judge_cache:
+        return Path(args.judge_cache)
     return Path(args.out) / "judge_cache" / f"{args.model.replace('/', '_')}_{judge_tag(args)}.json"
+
+
+def with_judge(gate, args):
+    """The setup's judge runs on --model (its prompt and threshold are kept); setups without a judge stay without."""
+    return {**gate, "judge": (args.model, *gate["judge"][1:])} if gate.get("judge") else gate
 
 
 def candidate_pairs(d, floor):
@@ -349,7 +369,10 @@ def summarize(df, key_of, n_q, extra=None):
 
 
 def stage_replay(args, out, d, P, look):
-    t = json.loads((out / "timing.json").read_text()) if (out / "timing.json").exists() else {}
+    tf = out / "timing.json"
+    if not tf.exists() and args.judge_cache:          # replay of an earlier run's scores: use that run's timing
+        tf = Path(args.judge_cache).resolve().parent.parent / "timing.json"
+    t = json.loads(tf.read_text()) if tf.exists() else {}
     ms = t.get("ms_per_candidate", {})
     if not ms:
         log("no timing.json: replay reports accuracy only (judge time 0)")
@@ -360,7 +383,7 @@ def stage_replay(args, out, d, P, look):
     for workload in args.workloads:
         for (seed, stream, cost, cap), (name, gate), (spot, (rate, mode, kw)) in itertools.product(
                 jobs_for(d, workload, args.seeds, args.zipf_queries), PART3.items(), SPOT.items()):
-            gate = {**gate, "judge": (args.model, *gate["judge"][1:])}
+            gate = with_judge(gate, args)
             policy = "unlimited" if cap is None else "group_gdsf"
             r = run(d, P, look, stream, cost, gate, policy, cap, sim_args(workload, kw, 1000), seed, rate, mode, cls)
             rows.append({"workload": workload, "setup": name, "spot": spot, "seed": seed,
@@ -472,7 +495,7 @@ def stage_live(args, out, d, P, look):
         seeds = args.seeds if workload == "bench" else args.seeds[:1]
         for (seed, stream, cost, cap), (name, gate), (spot, (rate, mode, kw)) in itertools.product(
                 jobs_for(d, workload, seeds, args.live_zipf_queries), PART3.items(), spots.items()):
-            gate = {**gate, "judge": (args.model, *gate["judge"][1:])}
+            gate = with_judge(gate, args)
             policy = "unlimited" if cap is None else "group_gdsf"
             LiveCache.tags = {"workload": workload, "setup": name, "spot": spot, "seed": seed,
                               "capacity": str(cap or "unlimited")}
@@ -519,6 +542,31 @@ def live_summary(out, q, runs, n_q):
     log(f"wrote {out / 'live_summary.md'}")
 
 
+def configure(args):
+    """Apply --setups / --extra-setups / --spots / --fractions / --top-k to the module-level tables the stages use."""
+    global PART3, SPOT, FRACTIONS
+    named = dict(NAMED)
+    if args.extra_setups:
+        import yaml
+        for name, g in (yaml.safe_load(Path(args.extra_setups).read_text()) or {}).items():
+            g = dict(g)
+            g["s"] = NO if g.get("s") is None else float(g["s"])
+            if g.get("judge"):
+                g["judge"] = (g["judge"][0], g["judge"][1], float(g["judge"][2]))
+            named[name] = {"slots": False, "family_auto": False, **g}
+    names = [x.strip() for x in args.setups.split(",") if x.strip()]
+    bad = [n for n in names if n not in named]
+    if bad:
+        raise SystemExit(f"unknown setup(s) {bad}; choose from {sorted(named)} or add them with --extra-setups")
+    PART3 = {n: named[n] for n in names}
+    spots = [x.strip() for x in args.spots.split(",") if x.strip()]
+    if [x for x in spots if x not in SPOT]:
+        raise SystemExit(f"unknown spot check in {spots}; choose from {list(SPOT)}")
+    SPOT = {k: SPOT[k] for k in spots}
+    FRACTIONS = tuple(args.fractions)
+    SIM["k"] = args.top_k
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=str(HERE / "config.yaml"))
@@ -538,7 +586,16 @@ def main():
     ap.add_argument("--live-spots", nargs="*", default=["none", "sure but alone", "judge unsure"],
                     help="random 2%% is left out of live runs: its accuracy is in the replay")
     ap.add_argument("--seed-cache", help="dry run only: start the judge cache from another machine's scores")
+    ap.add_argument("--quant", default="none", help="judge precision. hf: none|int8|nf4  vllm: none|fp8|awq|gptq")
+    ap.add_argument("--judge-cache", help="read (and extend) this judge-score file instead of <out>/judge_cache/")
+    ap.add_argument("--setups", default="baseline,ours", help="comma separated, from " + str(sorted(NAMED)).replace("%", "%%"))
+    ap.add_argument("--extra-setups", help="YAML with more setups: {name: {t, s, slots, family_auto, judge}}")
+    ap.add_argument("--top-k", type=int, default=SIM["k"], help="dense candidates per query (default 5)")
+    ap.add_argument("--spots", default=",".join(SPOT), help="spot checks to replay, comma separated, from " + str(list(SPOT)).replace("%", "%%"))
+    ap.add_argument("--fractions", type=float, nargs="*", default=list(FRACTIONS),
+                    help="zipf workload: cache capacity as a share of the questions")
     args = ap.parse_args()
+    configure(args)
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -549,7 +606,7 @@ def main():
     if set(stages) - {"check"}:
         cfg = load_config(args.config)
         dev = args.device if set(stages) & {"timing", "live"} else "cpu"
-        d = setup(cfg, dev, 5, 0.75, 0.05)
+        d = setup(cfg, dev, args.top_k, 0.75, 0.05)
         d["model_path"] = cfg["embedding"]["model_path"]
         P = scorer_matrix(d)
         groups = {a: g for g, a in enumerate(sorted(set(d["answer_of"].values())))}

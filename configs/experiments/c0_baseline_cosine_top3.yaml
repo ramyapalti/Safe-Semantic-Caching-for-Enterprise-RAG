@@ -1,0 +1,29 @@
+# Baseline 2, cold cache: plain cosine on the dense top-3 candidates, the cache starts empty.
+# 460-query streams (every phrasing once, 5 seeds), threshold sweep, 3 s simulated RAG cost per miss.
+# Reuses the H200 fp32 embeddings (--embeddings), so it runs on CPU in a few minutes and the hit/wrong numbers match
+# a GPU run; latencies in these files are then not meaningful (use results/h200_149/cuda_fp32_torch for those).
+extends: ../local_149.yaml
+runtime:
+  device: cpu
+store:
+  backend: torch   # exact cosine like faiss_cpu; faiss_cpu next to torch segfaults on macOS arm64
+prefilter:
+  top_k: 3
+paths:
+  results: results/h200_149/cold/c0_baseline_cosine_top3
+experiment:
+  title: "Baseline 2 (cold cache): cosine, top-3 candidates, threshold sweep"
+  structure: "Baseline 2"
+  needs: cpu
+  vars:
+    seeds: [0, 1, 2, 3, 4]
+    thresholds: [0.70, 0.75, 0.80, 0.85, 0.87, 0.90, 0.92, 0.95, 0.98]
+    embeddings: results/h200_149/embeddings/cuda_fp32.npz
+    out: results/h200_149/cold/c0_baseline_cosine_top3
+  steps:
+    - module: scripts.run_baselines
+      args: {config: "{config}", device: cpu, store: torch, seeds: "{seeds}", thresholds: "{thresholds}",
+             embeddings: "{embeddings}", workers: 1}
+    - module: scripts.make_plots
+      args: {results: "{out}"}
+      allow_fail: true

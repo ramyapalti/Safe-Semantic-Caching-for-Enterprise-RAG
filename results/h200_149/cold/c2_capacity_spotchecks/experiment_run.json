@@ -1,0 +1,34 @@
+{
+ "experiment": "configs/experiments/c2_capacity_spotchecks.yaml",
+ "title": "Cold cache: cache hold %, eviction policies and spot checks",
+ "vars": {
+  "fractions": [
+   0.1,
+   0.25,
+   0.5
+  ],
+  "judge_cache": "results/h200_part3/2026-12-15_233245_hf-bf16/judge_cache/Qwen_Qwen3-4B_hf-none-bf16.json",
+  "out": "results/h200_149/cold/c2_capacity_spotchecks",
+  "config": "configs/experiments/c2_capacity_spotchecks.yaml"
+ },
+ "git_commit": "c811739",
+ "finished": "2026-12-17T15:52:09",
+ "ok": true,
+ "steps": [
+  {
+   "command": "python -m scripts.cache_capacity --config configs/local_149.yaml --device cpu --fractions 0.1 0.25 0.5 --audit-rates 0.0 0.02 --out results/h200_149/cold/c2_capacity_spotchecks/policies",
+   "rc": 0,
+   "seconds": 37.6
+  },
+  {
+   "command": "python -m scripts.cold_cache --config configs/experiments/c2_capacity_spotchecks.yaml --stages replay --device cpu --judge-cache results/h200_part3/2026-12-15_233245_hf-bf16/judge_cache/Qwen_Qwen3-4B_hf-none-bf16.json --setups baseline,ours --fractions 0.1 0.25 0.5 --out results/h200_149/cold/c2_capacity_spotchecks/judge_spotchecks",
+   "rc": 0,
+   "seconds": 20.4
+  },
+  {
+   "command": "python -m scripts.plot_cold --runs results/h200_149/cold/c2_capacity_spotchecks/judge_spotchecks --out results/h200_149/cold/c2_capacity_spotchecks/plots",
+   "rc": 0,
+   "seconds": 0.6
+  }
+ ]
+}

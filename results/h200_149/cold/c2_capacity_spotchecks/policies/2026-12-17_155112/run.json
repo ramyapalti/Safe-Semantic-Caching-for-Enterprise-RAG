@@ -1,0 +1,64 @@
+{
+  "config": "configs/local_149.yaml",
+  "device": "cpu",
+  "k": 5,
+  "queries": 5000,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "alpha": 1.0,
+  "phases": 4,
+  "shift": 0.3,
+  "cost_median": 3.0,
+  "fractions": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "decay": 500,
+  "window": 1000,
+  "freq_cos": 0.85,
+  "near": 0.75,
+  "min_w": 0.05,
+  "warmup": 1000,
+  "policies": [
+    "random",
+    "fifo",
+    "lru",
+    "lfu",
+    "gdsf",
+    "tinylfu",
+    "risk_gdsf",
+    "group_gdsf",
+    "dedup_gdsf"
+  ],
+  "audit_rates": [
+    0.0,
+    0.02
+  ],
+  "audit_modes": [
+    "random"
+  ],
+  "out": "results/h200_149/cold/c2_capacity_spotchecks/policies",
+  "audit_margin": 0.5,
+  "gates": {
+    "scorer+slots+family_auto": {
+      "t": 0.5,
+      "s": 0.9677,
+      "slots": true
+    },
+    "scorer+family_auto": {
+      "t": 0.5,
+      "s": 0.9834,
+      "slots": false
+    }
+  },
+  "capacities": [
+    null,
+    15,
+    37,
+    74
+  ]
+}

@@ -1,0 +1,23 @@
+# Baseline 2 improvements, cold cache: components in front of the judge, on the same streams as the baseline.
+# Setups (scripts/cold_cache.py): cosine@0.87 and cosine+slots@0.87 (no judge, today's cutoff), scorer+slots+family_auto
+# and scorer+family_auto (learned scorer and automatic look-alike check, no judge), baseline = cosine + Qwen3-4B judge,
+# ours = cosine + slot rules + Qwen3-4B judge, judge4B@2% = a stricter judge threshold.
+# Replays the H200 judge scores of the committed Part 3 run (HF bf16) on CPU, at top-5 and top-3. No spot checks here.
+extends: ../../h200/config.yaml
+experiment:
+  title: "Cold cache: cosine families with and without the judge (top-5 and top-3)"
+  structure: "Baseline 2 / improvement: families + judge"
+  needs: cpu
+  vars:
+    setups: "cosine@0.87,cosine+slots@0.87,scorer+family_auto,scorer+slots+family_auto,baseline,judge4B@2%,ours"
+    judge_cache: results/h200_part3/2026-12-15_233245_hf-bf16/judge_cache/Qwen_Qwen3-4B_hf-none-bf16.json
+    out: results/h200_149/cold/c1_families_judge
+  steps:
+    - module: scripts.cold_cache
+      args: {config: "{config}", stages: replay, device: cpu, judge-cache: "{judge_cache}", setups: "{setups}",
+             spots: none, top-k: 5, out: "{out}/top5"}
+    - module: scripts.cold_cache
+      args: {config: "{config}", stages: replay, device: cpu, judge-cache: "{judge_cache}", setups: "{setups}",
+             spots: none, top-k: 3, out: "{out}/top3"}
+    - module: scripts.plot_cold
+      args: {runs: ["{out}/top5", "{out}/top3"], out: "{out}/plots"}

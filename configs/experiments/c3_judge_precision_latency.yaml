@@ -1,0 +1,26 @@
+# Baseline 2, cold cache on a GPU: request-path latency (embedding, cosine search, judge per candidate; p50 / p95 / p99),
+# the live replay with real judge calls on every query, and GPU memory, for one judge precision.
+# Committed runs: results/h200_part3/2026-12-15_233245_hf-bf16 (HF bf16) and 2026-12-16_004827_vllm-fp16 (vLLM fp16).
+# Other precisions: --set backend=hf --set quant=nf4 (or int8), --set backend=vllm --set quant=fp8 (vLLM needs
+# .venv-vllm: run h200/run_all.sh with BACKEND=vllm instead). Needs about 11 GB of GPU memory and about 1 hour.
+# With --cpu-only only the last step runs: it plots the two committed H200 runs.
+extends: ../../h200/config.yaml
+experiment:
+  title: "Cold cache on the GPU: latency, live replay and memory for one judge precision"
+  structure: "Baseline 2 / improvement: quantization, trade-offs (latency, TTFT, memory)"
+  vars:
+    backend: hf
+    dtype: bf16
+    quant: none
+    out: results/h200_149/cold/c3_judge_precision_latency/run_hf
+  steps:
+    - module: scripts.cold_cache
+      needs: gpu
+      args: {config: "{config}", stages: "check,prefill,timing,replay,live", device: cuda, backend: "{backend}",
+             dtype: "{dtype}", quant: "{quant}", out: "{out}"}
+    - module: scripts.plot_cold
+      needs: gpu
+      args: {runs: ["{out}"], out: "{out}/plots"}
+    - module: scripts.plot_cold
+      args: {runs: [results/h200_part3/2026-12-15_233245_hf-bf16, results/h200_part3/2026-12-16_004827_vllm-fp16],
+             out: results/h200_149/cold/c3_judge_precision_latency/plots}

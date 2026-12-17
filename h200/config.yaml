@@ -1,4 +1,4 @@
-# Part 3 on the H200 (h200/part3.py): the 149-question set with the GPU settings of configs/h200.yaml.
+# Part 3 on the H200 (scripts/cold_cache.py, was h200/part3.py): the 149-question set with the GPU settings of configs/h200.yaml.
 extends: ../configs/h200.yaml
 
 paths:

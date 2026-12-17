@@ -298,13 +298,14 @@ def main():
     ap.add_argument("--policies", nargs="*", default=POLICIES)
     ap.add_argument("--audit-rates", type=float, nargs="*", default=[0.0])
     ap.add_argument("--audit-modes", nargs="*", default=["random"])
+    ap.add_argument("--out", default=str(OUT), help="folder for the <timestamp>/ run folder")
     ap.add_argument("--audit-margin", type=float, default=0.5,
                     help="borderline = scorer score below s + margin x (1 - s)")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
     stamp = datetime.now().strftime("%Y-%m-%d_%H%M%S")
-    out = OUT / stamp
+    out = Path(args.out) / stamp
     out.mkdir(parents=True, exist_ok=True)
     d = setup(cfg, args.device, args.k, args.near, args.min_w)
     t0 = time.perf_counter()
