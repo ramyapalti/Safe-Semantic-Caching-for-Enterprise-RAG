@@ -1,0 +1,33 @@
+53 questions -> 212 queries written to data/processed/bench_seed0.jsonl
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 49459.34it/s]
+212 table phrasings, 0 extra stream texts, top-k 5
+
+== validate: simulator vs real run_stream ==
+WARNING validate_s0_t0.87: 92 cache lookups/writes raised errors and were counted as misses. Re-run with SAFECACHE_RAISE=1 to see them.
+                            pipeline  seed  real_right  sim_right  real_wrong  sim_wrong  real_blocked_by_recheck
+         cosine + slots, cutoff 0.87     0       0.000      0.283         0.0     0.0094                        0
+perfect checker + slots, cutoff 0.60     0       0.717      0.717         0.0     0.0000                        0
+If real and sim differ by more than ~1 point, check write rejections / recheck in run_stream.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3995.05it/s]
+judge Qwen/Qwen3-0.6B on cuda
+
+== warm cache: prompts, answer check, paraphrase density ==
+  judge [strict_q]: scoring 573 new pairs
+  judge [plain_q]: scoring 573 new pairs
+  judge [fewshot_q]: scoring 573 new pairs
+  judge [strict_a]: scoring 254 new pairs
+  judge [combined]: scoring 573 new pairs
+573 pairs go to the judge: 510 true paraphrases, 58 look-alikes
+  judge [strict_a]: scoring 176 new pairs
+  judge [combined]: scoring 510 new pairs
+  judge [strict_q]: scoring 94 new pairs
+  judge [strict_a]: scoring 56 new pairs
+  judge [strict_q]: scoring 69 new pairs
+  judge [strict_a]: scoring 19 new pairs
+  judge [strict_q]: scoring 52 new pairs
+  judge [strict_a]: scoring 12 new pairs
+  judge [strict_q]: scoring 61 new pairs
+  judge [strict_q]: scoring 20 new pairs
+  judge [strict_q]: scoring 12 new pairs
+
+wrote results/experiments/ (figures, README.md, summary.json, CSVs)

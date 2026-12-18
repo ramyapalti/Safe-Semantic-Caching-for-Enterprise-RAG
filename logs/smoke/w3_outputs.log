@@ -1,0 +1,11 @@
+results/h200_pipeline_suite/summary.json
+
+results/h200_pipeline_suite/figures:
+00_run_time.png
+01_prompt_ablation.png
+02_question_vs_answer_check.png
+03_judge_size.png
+04_warm_cache_tradeoff.png
+08_phrasings_stored_accuracy.png
+09_phrasings_stored_memory.png
+10_search_time_vs_cache_size.png

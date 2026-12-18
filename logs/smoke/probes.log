@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 56441.80it/s]
+none         t=0.75  wrong-hit rate 85%
+none         t=0.80  wrong-hit rate 62%
+      ('p001', 0.97, '[Q-8ab60415]')
+      ('p002', 0.972, '[Q-adc3302a]')
+      ('p003', 0.973, '[Q-cf82dd50]')
+      ('p004', 0.953, "[Q-8ca43e74]")
+      ('p005', 0.894, '[Q-a51f48ae]')
+      ('p006', 0.928, '[Q-c422dc1c]')
+      ('p009', 0.834, "[Q-37eef93b]")
+      ('p010', 0.92, '[Q-4882bf8d]')
+none         t=0.85  wrong-hit rate 54%
+none         t=0.90  wrong-hit rate 46%
+slots        t=0.75  wrong-hit rate 23%
+slots        t=0.80  wrong-hit rate 8%
+      ('p010', 0.861, "[Q-56fba8ab]")
+slots        t=0.85  wrong-hit rate 8%
+slots        t=0.90  wrong-hit rate 0%
+slots+ans    t=0.75  wrong-hit rate 23%
+slots+ans    t=0.80  wrong-hit rate 8%
+      ('p010', 0.861, "[Q-56fba8ab]")
+slots+ans    t=0.85  wrong-hit rate 8%
+slots+ans    t=0.90  wrong-hit rate 0%

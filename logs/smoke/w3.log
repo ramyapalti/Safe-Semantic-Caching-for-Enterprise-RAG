@@ -1,0 +1,57 @@
+[environment] 0.0 min, peak GPU memory 0.0 GB
+53 questions -> 212 queries written to data/processed/bench_seed0.jsonl
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 44113.75it/s]
+[load data and embedder] 0.0 min, peak GPU memory 3.0 GB
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 12156.61it/s]
+judge Qwen/Qwen3-0.6B: loaded in 1 s, 1.2 GB
+[load judge Qwen/Qwen3-0.6B] 0.0 min, peak GPU memory 3.5 GB
+figure: 10_search_time_vs_cache_size
+[latency: embedding, search, judge prompts] 0.2 min, peak GPU memory 4.3 GB
+  Qwen/Qwen3-0.6B [q_current]: 1379 pairs, 311 pairs/s
+  Qwen/Qwen3-0.6B [q_current]: 249 pairs, 611 pairs/s
+  Qwen/Qwen3-0.6B [q_short]: 1379 pairs, 857 pairs/s
+  Qwen/Qwen3-0.6B [q_short]: 249 pairs, 988 pairs/s
+  Qwen/Qwen3-0.6B [q_minimal]: 1379 pairs, 1050 pairs/s
+  Qwen/Qwen3-0.6B [q_fewshot]: 1379 pairs, 287 pairs/s
+  Qwen/Qwen3-0.6B [q_fewshot]: 249 pairs, 330 pairs/s
+  Qwen/Qwen3-0.6B [a_current]: 743 pairs, 552 pairs/s
+  Qwen/Qwen3-0.6B [a_current]: 296 pairs, 615 pairs/s
+  Qwen/Qwen3-0.6B [a_short]: 743 pairs, 811 pairs/s
+  Qwen/Qwen3-0.6B [a_short]: 296 pairs, 962 pairs/s
+  Qwen/Qwen3-0.6B [qa_combined]: 1379 pairs, 489 pairs/s
+  Qwen/Qwen3-0.6B [qa_combined]: 865 pairs, 510 pairs/s
+figure: 01_prompt_ablation
+figure: 02_question_vs_answer_check
+[prompt ablation and question vs answer check] 0.4 min, peak GPU memory 16.4 GB
+[judge size: Qwen3-0.6B] 0.1 min, peak GPU memory 16.4 GB
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 11418.82it/s]
+judge Qwen/Qwen3-1.7B: loaded in 1 s, 3.4 GB
+  Qwen/Qwen3-1.7B [q_current]: 1379 pairs, 465 pairs/s
+  Qwen/Qwen3-1.7B [q_current]: 249 pairs, 458 pairs/s
+  Qwen/Qwen3-1.7B [a_current]: 743 pairs, 462 pairs/s
+[judge size: Qwen3-1.7B] 0.2 min, peak GPU memory 16.4 GB
+figure: 03_judge_size
+figure: 04_warm_cache_tradeoff
+[warm cache sweep] 0.0 min, peak GPU memory 3.5 GB
+  Qwen/Qwen3-0.6B [q_current]: 259 pairs, 604 pairs/s
+  Qwen/Qwen3-0.6B [q_current]: 201 pairs, 609 pairs/s
+  Qwen/Qwen3-0.6B [a_current]: 208 pairs, 540 pairs/s
+  Qwen/Qwen3-0.6B [q_current]: 59 pairs, 502 pairs/s
+  Qwen/Qwen3-0.6B [q_current]: 53 pairs, 501 pairs/s
+  Qwen/Qwen3-0.6B [a_current]: 36 pairs, 419 pairs/s
+  Qwen/Qwen3-0.6B [q_current]: 120 pairs, 552 pairs/s
+  Qwen/Qwen3-0.6B [q_current]: 104 pairs, 567 pairs/s
+  Qwen/Qwen3-0.6B [a_current]: 76 pairs, 433 pairs/s
+  Qwen/Qwen3-0.6B [q_current]: 90 pairs, 538 pairs/s
+  Qwen/Qwen3-0.6B [q_current]: 78 pairs, 526 pairs/s
+  Qwen/Qwen3-0.6B [a_current]: 56 pairs, 488 pairs/s
+  Qwen/Qwen3-0.6B [q_current]: 9 pairs, 186 pairs/s
+  Qwen/Qwen3-0.6B [q_current]: 9 pairs, 427 pairs/s
+  Qwen/Qwen3-0.6B [q_current]: 39 pairs, 464 pairs/s
+  Qwen/Qwen3-0.6B [q_current]: 37 pairs, 375 pairs/s
+  Qwen/Qwen3-0.6B [a_current]: 15 pairs, 273 pairs/s
+figure: 08_phrasings_stored_accuracy
+figure: 09_phrasings_stored_memory
+[phrasings stored per question + memory] 0.1 min, peak GPU memory 22.9 GB
+figure: 00_run_time
+wrote results/h200_pipeline_suite/ (figures, README.md, telemetry)

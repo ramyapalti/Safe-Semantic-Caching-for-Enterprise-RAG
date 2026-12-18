@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 58144.76it/s]
+fold 0: 104 test phrasings; adapter trained on 108
+fold 1: 108 test phrasings; adapter trained on 104
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3979.52it/s]
+1361 candidate pairs, 1361 to judge on cuda with Qwen/Qwen3-0.6B
+  judged 128/1361
+  judged 256/1361
+  judged 384/1361
+  judged 512/1361
+  judged 640/1361
+  judged 768/1361
+  judged 896/1361
+  judged 1024/1361
+  judged 1152/1361
+  judged 1280/1361
+  judged 1361/1361
+
+upper bound (a paraphrase is cached): 100.0%
+
+               pipeline  correct@2%  correct@5%  wrong@5%  miss@5%  t@5%  tau@5%  judge_calls@5%  correct@10%
+                 cosine       0.000       0.009     0.038    0.953  0.97     NaN           0.000        0.057
+         cosine + slots       0.453       0.929     0.033    0.038  0.70     NaN           0.000        0.929
+         cosine + judge       0.259       0.434     0.033    0.533  0.84     0.9           1.429        0.594
+ cosine + slots + judge       0.599       0.929     0.033    0.038  0.70     0.3           0.962        0.929
+                adapter       0.009       0.137     0.047    0.816  0.97     NaN           0.000        0.264
+        adapter + judge       0.368       0.410     0.042    0.547  0.84     0.9           1.448        0.528
+adapter + slots + judge       0.542       0.792     0.047    0.160  0.77     0.3           0.840        0.858
+
+best pipeline at 5%: cosine + slots
+wrote results/final/

@@ -1,0 +1,15 @@
+20 paraphrase pairs, 20 look-alike pairs; 40 not compared yet
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3519.48it/s]
+  compared 32/40
+  compared 40/40
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 268/311 [00:00<00:00, 2669.98it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 2863.48it/s]
+
+unparsed outputs: 0/40
+paired comparison: says 'same' for 95% of paraphrases and 85% of look-alikes
+   any slot 'different': paraphrases 0%, look-alikes 15%
+   look-alike slots marked different: {'time': 3}
+   paraphrase slots wrongly marked different: {}
+Yes/No judge at 0.5: says yes for 100% of paraphrases and 100% of look-alikes
+cost: 0.16 s per pair batched, 2.21 s for one pair
+topics: [('company earnings', 9), ('hazardous materials regulations', 4), ('business transactions', 4), ('company contracts', 2), ('agriculture', 2), ('market data', 2), ('company transactions', 2), ('company shipments', 1)]
+wrote results/local/frames/2026-12-18_002417_pairs_Qwen_Qwen3-0.6B.json

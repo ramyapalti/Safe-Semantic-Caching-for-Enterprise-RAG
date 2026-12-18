@@ -1,0 +1,28 @@
+212 phrasings, 212 without a frame yet
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3209.73it/s]
+  framed 32/212
+  framed 64/212
+  framed 96/212
+  framed 128/212
+  framed 160/212
+  framed 192/212
+  framed 212/212
+unusable frames: 0/212
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 34857.44it/s]
+
+topic identical: paraphrases 13%, look-alikes 16% (topic cosine 0.69 / 0.69)
+word rule, any slot: flags 98% of look-alike pairs, 96% of paraphrase pairs
+   subject    look-alikes 66%  paraphrases 39%
+   attribute  look-alikes 68%  paraphrases 81%
+   time       look-alikes 51%  paraphrases 29%
+   place      look-alikes 39%  paraphrases 30%
+   qualifiers look-alikes 1%  paraphrases 1%
+embedding rule, AUC 0.585
+   cutoff 0.50: look-alikes 68%  paraphrases 53%
+   cutoff 0.60: look-alikes 83%  paraphrases 73%
+   cutoff 0.70: look-alikes 91%  paraphrases 89%
+   cutoff 0.75: look-alikes 93%  paraphrases 93%
+   cutoff 0.80: look-alikes 96%  paraphrases 96%
+   cutoff 0.85: look-alikes 98%  paraphrases 99%
+   cutoff 0.90: look-alikes 100%  paraphrases 99%
+wrote results/local/frames/2026-12-18_002402_Qwen_Qwen3-0.6B.json

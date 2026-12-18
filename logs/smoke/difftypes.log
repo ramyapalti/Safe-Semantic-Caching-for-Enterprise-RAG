@@ -1,0 +1,28 @@
+WARNING: no difference label for [('q026', 'q143'), ('q113', 'q114'), ('q066', 'q146'), ('q054', 'q057'), ('q079', 'q080'), ('q110', 'q121'), ('q055', 'q056'), ('q131', 'q136'), ('q040', 'q085'), ('q071', 'q145'), ('q068', 'q069'), ('q099', 'q100'), ('q055', 'q058'), ('q063', 'q064'), ('q111', 'q121'), ('q090', 'q149'), ('q123', 'q138'), ('q070', 'q144'), ('q095', 'q096'), ('q119', 'q121'), ('q078', 'q079'), ('q111', 'q119'), ('q117', 'q118'), ('q045', 'q095'), ('q097', 'q147'), ('q088', 'q089'), ('q016', 'q094'), ('q107', 'q108'), ('q074', 'q075'), ('q072', 'q073'), ('q110', 'q119'), ('q091', 'q141'), ('q107', 'q109'), ('q078', 'q080'), ('q109', 'q140'), ('q086', 'q087'), ('q026', 'q142'), ('q046', 'q096'), ('q056', 'q058'), ('q107', 'q112'), ('q109', 'q112'), ('q040', 'q133'), ('q041', 'q095'), ('q091', 'q092'), ('q015', 'q142'), ('q042', 'q096'), ('q107', 'q140'), ('q042', 'q095'), ('q041', 'q096'), ('q039', 'q133'), ('q017', 'q094'), ('q103', 'q139'), ('q042', 'q045'), ('q083', 'q137'), ('q041', 'q045'), ('q046', 'q095'), ('q076', 'q077'), ('q041', 'q046'), ('q042', 'q046'), ('q045', 'q096'), ('q118', 'q135'), ('q081', 'q082'), ('q027', 'q143'), ('q110', 'q111'), ('q027', 'q142'), ('q059', 'q060'), ('q112', 'q140'), ('q108', 'q109'), ('q092', 'q141'), ('q142', 'q143'), ('q085', 'q133'), ('q116', 'q148'), ('q039', 'q085'), ('q108', 'q112'), ('q015', 'q143'), ('q108', 'q140'), ('q117', 'q135')] -> add them to DIFF
+no stream_wrong_hits.csv -> run scripts.analyze_hard_negatives --runs ... first
+wrote results/hard_negatives/diff_types/d2_margin_by_type.png
+wrote results/hard_negatives/diff_types/d3_cosine_vs_word_overlap.png
+wrote results/hard_negatives/diff_types/d4_warm_cache_errors_by_type.png
+
+== cosine vs word overlap ==
+                         group      n  mean_word_overlap  mean_cos  pearson_r_cos_vs_overlap
+                    unrelated 103766              0.047     0.421                     0.630
+look-alike (different answer)   1268              0.245     0.714                     0.661
+     paraphrase (same answer)    536              0.294     0.814                     0.592
+
+== by difference type ==
+               n_pairs  median_margin  median_max_cross  warm_cache_wrong
+primary                                                                 
+date              5.0         -0.136             0.966              15.0
+period            7.0         -0.116             0.945              21.0
+product           6.0         -0.164             0.899              20.0
+company          13.0         -0.131             0.784               7.0
+region            2.0         -0.181             0.863               8.0
+basis             1.0         -0.201             0.905               2.0
+metric            2.0         -0.171             0.857               4.0
+qualifier         1.0         -0.267             0.939               7.0
+intent            3.0         -0.077             0.882               NaN
+cross-family      NaN            NaN               NaN              25.0
+unlabeled        77.0         -0.048             0.798              60.0
+
+wrote results/hard_negatives/diff_types/

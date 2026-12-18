@@ -1,0 +1,189 @@
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 47468.03it/s]
+149 questions, 460 phrasings, 74 families; encoded in 5.7s
+bench scorer+family_auto           seed 0 cap      None spot 0.0  correct 0.194 wrong 0.041 saved 0.58s judge/q 0.00 (0s)
+bench scorer+family_auto           seed 0 cap      None spot 0.02 correct 0.191 wrong 0.039 saved 0.57s judge/q 0.00 (0s)
+  loading Qwen/Qwen3-4B for pairs missing from the cache
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 12445.45it/s]
+bench starship204                  seed 0 cap      None spot 0.0  correct 0.539 wrong 0.043 saved 1.62s judge/q 0.98 (33s)
+bench starship204                  seed 0 cap      None spot 0.02 correct 0.528 wrong 0.043 saved 1.58s judge/q 0.98 (0s)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:263: RuntimeWarning: Mean of empty slice
+  f"{name}_correct": round(float(np.isin(h, (1, 2)).mean()), 4),
+/home/rkarmakar/safecache-smoke/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:264: RuntimeWarning: Mean of empty slice
+  f"{name}_wrong": round(float((h == 3).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:266: RuntimeWarning: Mean of empty slice
+  f"{name}_exact": round(float((h == 1).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:267: RuntimeWarning: Mean of empty slice
+  f"{name}_semantic_correct": round(float((h == 2).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:268: RuntimeWarning: Mean of empty slice
+  f"{name}_saved_s_per_query": round(float(saved_s[sl].mean()), 3),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:270: RuntimeWarning: Mean of empty slice
+  out[f"{name}_spot_checked"] = round(float((h == 4).mean()), 4)
+zipf  scorer+family_auto           seed 0 cap        15 spot 0.0  correct nan wrong nan saved nans judge/q 0.00 (0s)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:263: RuntimeWarning: Mean of empty slice
+  f"{name}_correct": round(float(np.isin(h, (1, 2)).mean()), 4),
+/home/rkarmakar/safecache-smoke/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:264: RuntimeWarning: Mean of empty slice
+  f"{name}_wrong": round(float((h == 3).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:266: RuntimeWarning: Mean of empty slice
+  f"{name}_exact": round(float((h == 1).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:267: RuntimeWarning: Mean of empty slice
+  f"{name}_semantic_correct": round(float((h == 2).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:268: RuntimeWarning: Mean of empty slice
+  f"{name}_saved_s_per_query": round(float(saved_s[sl].mean()), 3),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:270: RuntimeWarning: Mean of empty slice
+  out[f"{name}_spot_checked"] = round(float((h == 4).mean()), 4)
+zipf  scorer+family_auto           seed 0 cap        15 spot 0.02 correct nan wrong nan saved nans judge/q 0.00 (0s)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:263: RuntimeWarning: Mean of empty slice
+  f"{name}_correct": round(float(np.isin(h, (1, 2)).mean()), 4),
+/home/rkarmakar/safecache-smoke/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:264: RuntimeWarning: Mean of empty slice
+  f"{name}_wrong": round(float((h == 3).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:266: RuntimeWarning: Mean of empty slice
+  f"{name}_exact": round(float((h == 1).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:267: RuntimeWarning: Mean of empty slice
+  f"{name}_semantic_correct": round(float((h == 2).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:268: RuntimeWarning: Mean of empty slice
+  f"{name}_saved_s_per_query": round(float(saved_s[sl].mean()), 3),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:270: RuntimeWarning: Mean of empty slice
+  out[f"{name}_spot_checked"] = round(float((h == 4).mean()), 4)
+zipf  starship204                  seed 0 cap        15 spot 0.0  correct nan wrong nan saved nans judge/q 0.42 (3s)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:263: RuntimeWarning: Mean of empty slice
+  f"{name}_correct": round(float(np.isin(h, (1, 2)).mean()), 4),
+/home/rkarmakar/safecache-smoke/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:264: RuntimeWarning: Mean of empty slice
+  f"{name}_wrong": round(float((h == 3).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:266: RuntimeWarning: Mean of empty slice
+  f"{name}_exact": round(float((h == 1).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:267: RuntimeWarning: Mean of empty slice
+  f"{name}_semantic_correct": round(float((h == 2).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:268: RuntimeWarning: Mean of empty slice
+  f"{name}_saved_s_per_query": round(float(saved_s[sl].mean()), 3),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:270: RuntimeWarning: Mean of empty slice
+  out[f"{name}_spot_checked"] = round(float((h == 4).mean()), 4)
+zipf  starship204                  seed 0 cap        15 spot 0.02 correct nan wrong nan saved nans judge/q 0.42 (0s)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:263: RuntimeWarning: Mean of empty slice
+  f"{name}_correct": round(float(np.isin(h, (1, 2)).mean()), 4),
+/home/rkarmakar/safecache-smoke/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:264: RuntimeWarning: Mean of empty slice
+  f"{name}_wrong": round(float((h == 3).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:266: RuntimeWarning: Mean of empty slice
+  f"{name}_exact": round(float((h == 1).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:267: RuntimeWarning: Mean of empty slice
+  f"{name}_semantic_correct": round(float((h == 2).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:268: RuntimeWarning: Mean of empty slice
+  f"{name}_saved_s_per_query": round(float(saved_s[sl].mean()), 3),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:270: RuntimeWarning: Mean of empty slice
+  out[f"{name}_spot_checked"] = round(float((h == 4).mean()), 4)
+zipf  scorer+family_auto           seed 0 cap        37 spot 0.0  correct nan wrong nan saved nans judge/q 0.00 (0s)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:263: RuntimeWarning: Mean of empty slice
+  f"{name}_correct": round(float(np.isin(h, (1, 2)).mean()), 4),
+/home/rkarmakar/safecache-smoke/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:264: RuntimeWarning: Mean of empty slice
+  f"{name}_wrong": round(float((h == 3).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:266: RuntimeWarning: Mean of empty slice
+  f"{name}_exact": round(float((h == 1).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:267: RuntimeWarning: Mean of empty slice
+  f"{name}_semantic_correct": round(float((h == 2).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:268: RuntimeWarning: Mean of empty slice
+  f"{name}_saved_s_per_query": round(float(saved_s[sl].mean()), 3),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:270: RuntimeWarning: Mean of empty slice
+  out[f"{name}_spot_checked"] = round(float((h == 4).mean()), 4)
+zipf  scorer+family_auto           seed 0 cap        37 spot 0.02 correct nan wrong nan saved nans judge/q 0.00 (0s)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:263: RuntimeWarning: Mean of empty slice
+  f"{name}_correct": round(float(np.isin(h, (1, 2)).mean()), 4),
+/home/rkarmakar/safecache-smoke/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:264: RuntimeWarning: Mean of empty slice
+  f"{name}_wrong": round(float((h == 3).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:266: RuntimeWarning: Mean of empty slice
+  f"{name}_exact": round(float((h == 1).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:267: RuntimeWarning: Mean of empty slice
+  f"{name}_semantic_correct": round(float((h == 2).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:268: RuntimeWarning: Mean of empty slice
+  f"{name}_saved_s_per_query": round(float(saved_s[sl].mean()), 3),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:270: RuntimeWarning: Mean of empty slice
+  out[f"{name}_spot_checked"] = round(float((h == 4).mean()), 4)
+zipf  starship204                  seed 0 cap        37 spot 0.0  correct nan wrong nan saved nans judge/q 0.55 (3s)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:263: RuntimeWarning: Mean of empty slice
+  f"{name}_correct": round(float(np.isin(h, (1, 2)).mean()), 4),
+/home/rkarmakar/safecache-smoke/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:264: RuntimeWarning: Mean of empty slice
+  f"{name}_wrong": round(float((h == 3).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:266: RuntimeWarning: Mean of empty slice
+  f"{name}_exact": round(float((h == 1).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:267: RuntimeWarning: Mean of empty slice
+  f"{name}_semantic_correct": round(float((h == 2).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:268: RuntimeWarning: Mean of empty slice
+  f"{name}_saved_s_per_query": round(float(saved_s[sl].mean()), 3),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:270: RuntimeWarning: Mean of empty slice
+  out[f"{name}_spot_checked"] = round(float((h == 4).mean()), 4)
+zipf  starship204                  seed 0 cap        37 spot 0.02 correct nan wrong nan saved nans judge/q 0.55 (0s)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:263: RuntimeWarning: Mean of empty slice
+  f"{name}_correct": round(float(np.isin(h, (1, 2)).mean()), 4),
+/home/rkarmakar/safecache-smoke/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:264: RuntimeWarning: Mean of empty slice
+  f"{name}_wrong": round(float((h == 3).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:266: RuntimeWarning: Mean of empty slice
+  f"{name}_exact": round(float((h == 1).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:267: RuntimeWarning: Mean of empty slice
+  f"{name}_semantic_correct": round(float((h == 2).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:268: RuntimeWarning: Mean of empty slice
+  f"{name}_saved_s_per_query": round(float(saved_s[sl].mean()), 3),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:270: RuntimeWarning: Mean of empty slice
+  out[f"{name}_spot_checked"] = round(float((h == 4).mean()), 4)
+zipf  scorer+family_auto           seed 0 cap        74 spot 0.0  correct nan wrong nan saved nans judge/q 0.00 (0s)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:263: RuntimeWarning: Mean of empty slice
+  f"{name}_correct": round(float(np.isin(h, (1, 2)).mean()), 4),
+/home/rkarmakar/safecache-smoke/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:264: RuntimeWarning: Mean of empty slice
+  f"{name}_wrong": round(float((h == 3).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:266: RuntimeWarning: Mean of empty slice
+  f"{name}_exact": round(float((h == 1).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:267: RuntimeWarning: Mean of empty slice
+  f"{name}_semantic_correct": round(float((h == 2).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:268: RuntimeWarning: Mean of empty slice
+  f"{name}_saved_s_per_query": round(float(saved_s[sl].mean()), 3),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:270: RuntimeWarning: Mean of empty slice
+  out[f"{name}_spot_checked"] = round(float((h == 4).mean()), 4)
+zipf  scorer+family_auto           seed 0 cap        74 spot 0.02 correct nan wrong nan saved nans judge/q 0.00 (0s)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:263: RuntimeWarning: Mean of empty slice
+  f"{name}_correct": round(float(np.isin(h, (1, 2)).mean()), 4),
+/home/rkarmakar/safecache-smoke/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:264: RuntimeWarning: Mean of empty slice
+  f"{name}_wrong": round(float((h == 3).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:266: RuntimeWarning: Mean of empty slice
+  f"{name}_exact": round(float((h == 1).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:267: RuntimeWarning: Mean of empty slice
+  f"{name}_semantic_correct": round(float((h == 2).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:268: RuntimeWarning: Mean of empty slice
+  f"{name}_saved_s_per_query": round(float(saved_s[sl].mean()), 3),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:270: RuntimeWarning: Mean of empty slice
+  out[f"{name}_spot_checked"] = round(float((h == 4).mean()), 4)
+zipf  starship204                  seed 0 cap        74 spot 0.0  correct nan wrong nan saved nans judge/q 0.62 (2s)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:263: RuntimeWarning: Mean of empty slice
+  f"{name}_correct": round(float(np.isin(h, (1, 2)).mean()), 4),
+/home/rkarmakar/safecache-smoke/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:264: RuntimeWarning: Mean of empty slice
+  f"{name}_wrong": round(float((h == 3).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:266: RuntimeWarning: Mean of empty slice
+  f"{name}_exact": round(float((h == 1).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:267: RuntimeWarning: Mean of empty slice
+  f"{name}_semantic_correct": round(float((h == 2).mean()), 4),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:268: RuntimeWarning: Mean of empty slice
+  f"{name}_saved_s_per_query": round(float(saved_s[sl].mean()), 3),
+/home/rkarmakar/safecache-smoke/scripts/cache_capacity.py:270: RuntimeWarning: Mean of empty slice
+  out[f"{name}_spot_checked"] = round(float((h == 4).mean()), 4)
+zipf  starship204                  seed 0 cap        74 spot 0.02 correct nan wrong nan saved nans judge/q 0.62 (0s)
+wrote results/local/end_to_end/2026-12-18_002003/

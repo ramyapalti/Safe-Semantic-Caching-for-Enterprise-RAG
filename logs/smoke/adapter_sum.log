@@ -1,0 +1,14 @@
+mean over seeds:
+                                    lookalike_win  correct@2%  correct@5%  correct@10%  +tslots@2%  +tslots@5%
+swap lookalikes positives sim                                                                                
+all  False      False     adapter          0.582       0.000       0.014        0.085       0.173       0.183
+                          cosine           0.591       0.024       0.034        0.094       0.173       0.193
+
+adapter minus cosine, {'swap': 'all', 'lookalikes': False, 'positives': False}
+                mean  std  seeds_won  n
+lookalike_win -0.010  NaN          0  1
+correct@2%    -0.024  NaN          0  1
+correct@5%    -0.019  NaN          0  1
+correct@10%   -0.009  NaN          0  1
++tslots@2%     0.000  NaN          0  1
++tslots@5%    -0.010  NaN          0  1

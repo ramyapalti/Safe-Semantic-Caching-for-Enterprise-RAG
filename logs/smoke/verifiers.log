@@ -1,0 +1,28 @@
+53 questions, 212 phrasings; phrasings per subset: {'look-alike family': 208, 'standalone': 4}
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 61108.65it/s]
+  none                 1040 pairs, 0.00 ms/pair (incl. model load; CE scores cached)
+  slots                1040 pairs, 0.01 ms/pair (incl. model load; CE scores cached)
+  slots_strict         1040 pairs, 0.01 ms/pair (incl. model load; CE scores cached)
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 13112.66it/s]
+  ce@0.5               1040 pairs, 0.32 ms/pair (incl. model load; CE scores cached)
+  ce@0.8               1040 pairs, 0.00 ms/pair (incl. model load; CE scores cached)
+  slots+ce@0.5         1040 pairs, 0.01 ms/pair (incl. model load; CE scores cached)
+
+== at t=0.80 ==
+             correct                                wrong                              precision                             
+subset           all look-alike family standalone     all look-alike family standalone       all look-alike family standalone
+verifier                                                                                                                     
+none          0.5566            0.5577        0.5  0.3868            0.3942        0.0    0.5900            0.5859        1.0
+slots         0.8396            0.8462        0.5  0.0283            0.0288        0.0    0.9674            0.9670        1.0
+slots_strict  0.7830            0.7885        0.5  0.0283            0.0288        0.0    0.9651            0.9647        1.0
+ce@0.5        0.2830            0.2885        0.0  0.0377            0.0385        0.0    0.8824            0.8824        NaN
+ce@0.8        0.1887            0.1923        0.0  0.0236            0.0240        0.0    0.8889            0.8889        NaN
+slots+ce@0.5  0.2877            0.2933        0.0  0.0047            0.0048        0.0    0.9839            0.9839        NaN
+
+== best coverage with precision >= 0.95 (all queries) ==
+     verifier  threshold  correct  wrong  precision
+slots+ce@0.5       0.65   0.2877 0.0047     0.9839
+slots_strict       0.60   0.9057 0.0330     0.9648
+       slots       0.60   0.9528 0.0330     0.9665
+
+wrote results/verifiers/

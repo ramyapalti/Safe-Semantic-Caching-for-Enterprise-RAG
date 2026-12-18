@@ -1,0 +1,15 @@
+PASS  python: 3.12.16
+PASS  packages: numpy 2.5.5, yaml 6.0.4, torch 2.12.1+cu130, faiss 1.16.0, sentence_transformers 6.3.0, pandas 3.1.1, matplotlib 3.11.2
+PASS  GPU: 1x NVIDIA H200, 150.1 GB, driver 580.173.02, torch 2.12.1+cu130 built for CUDA 13.0
+PASS  GPU free memory: 149.6 of 150.1 GB free (BGE-M3 needs ~3-4 GB; bench_scaling skips sizes that don't fit)
+PASS  other GPU processes: none: the GPU is yours, timings are clean
+PASS  matmul speed: fp32 51.3 TFLOP/s, bf16 797.0 TFLOP/s (H200 alone: roughly 50+ fp32 and 600+ bf16; much lower = shared or throttled)
+PASS  data acl: data/processed/acl.jsonl, 93 rows
+PASS  data miss_answers: data/processed/miss_answers.jsonl, 53 rows
+PASS  model: models/bge-m3
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 60012.91it/s]
+PASS  embed: bge-m3 on cuda:0 (fp32): 12.6 ms per call of 2 questions
+PASS  store faiss_cpu: top hit (7, 1.0)
+PASS  store torch: top hit (7, 1.0000001192092896)
+
+all checks passed (WARN lines are informational); report saved to results/h200/env_report.json

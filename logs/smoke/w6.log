@@ -1,0 +1,104 @@
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 49726.28it/s]
+149 questions, 460 phrasings, 74 families; encoded in 2.9s
+{
+ "queries": 460,
+ "upper_bound": 0.987,
+ "none": {
+  "perfect_judge_at_low": 0.9478,
+  "lookalikes_removed": 0.0,
+  "paraphrases_removed": 0.0
+ },
+ "slots": {
+  "perfect_judge_at_low": 0.9261,
+  "lookalikes_removed": 0.6226,
+  "paraphrases_removed": 0.0553
+ },
+ "fam_oracle": {
+  "perfect_judge_at_low": 0.9478,
+  "lookalikes_removed": 1.0,
+  "paraphrases_removed": 0.0
+ },
+ "fam_auto": {
+  "perfect_judge_at_low": 0.9239,
+  "lookalikes_removed": 0.4079,
+  "paraphrases_removed": 0.0174
+ },
+ "slots+fam_oracle": {
+  "perfect_judge_at_low": 0.9261,
+  "lookalikes_removed": 1.0,
+  "paraphrases_removed": 0.0553
+ },
+ "slots+fam_auto": {
+  "perfect_judge_at_low": 0.9022,
+  "lookalikes_removed": 0.7627,
+  "paraphrases_removed": 0.0727
+ }
+}
+learned scorer scored in-fold in 2s
+  Qwen/Qwen3-0.6B: scoring 2786 question pairs and 1244 answer pairs on cuda
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 12632.22it/s]
+    q: 256/2786  1s
+    q: 512/2786  2s
+    q: 768/2786  3s
+    q: 1024/2786  4s
+    q: 1280/2786  4s
+    q: 1536/2786  5s
+    q: 1792/2786  6s
+    q: 2048/2786  7s
+    q: 2304/2786  7s
+    q: 2560/2786  8s
+    q: 2786/2786  9s
+    a: 256/1244  9s
+    a: 512/1244  10s
+    a: 768/1244  11s
+    a: 1024/1244  12s
+    a: 1244/1244  12s
+none              scorer=False none               cv@5%=0.074/0.050 in@5%=0.070  (101 combos, 0s)
+none              scorer=False Qwen3-0.6B:q       cv@5%=0.383/0.052 in@5%=0.394  (3240 combos, 0s)
+none              scorer=False Qwen3-0.6B:a       cv@5%=0.078/0.054 in@5%=0.109  (2106 combos, 0s)
+none              scorer=False Qwen3-0.6B:min     cv@5%=0.263/0.061 in@5%=0.270  (2430 combos, 0s)
+none              scorer=True  none               cv@5%=0.267/0.050 in@5%=0.298  (1040 combos, 0s)
+none              scorer=True  Qwen3-0.6B:q       cv@5%=0.424/0.067 in@5%=0.435  (33600 combos, 2s)
+none              scorer=True  Qwen3-0.6B:a       cv@5%=0.267/0.061 in@5%=0.298  (21840 combos, 1s)
+none              scorer=True  Qwen3-0.6B:min     cv@5%=0.339/0.080 in@5%=0.337  (25200 combos, 1s)
+slots             scorer=False none               cv@5%=0.409/0.050 in@5%=0.404  (101 combos, 0s)
+slots             scorer=False Qwen3-0.6B:q       cv@5%=0.567/0.063 in@5%=0.576  (3078 combos, 0s)
+slots             scorer=False Qwen3-0.6B:a       cv@5%=0.491/0.074 in@5%=0.493  (1944 combos, 0s)
+slots             scorer=False Qwen3-0.6B:min     cv@5%=0.496/0.076 in@5%=0.474  (2592 combos, 0s)
+slots             scorer=True  none               cv@5%=0.535/0.054 in@5%=0.526  (1040 combos, 0s)
+slots             scorer=True  Qwen3-0.6B:q       cv@5%=0.622/0.067 in@5%=0.626  (31920 combos, 2s)
+slots             scorer=True  Qwen3-0.6B:a       cv@5%=0.598/0.065 in@5%=0.604  (20160 combos, 1s)
+slots             scorer=True  Qwen3-0.6B:min     cv@5%=0.596/0.065 in@5%=0.602  (26880 combos, 1s)
+fam_oracle        scorer=False none               cv@5%=0.911/0.052 in@5%=0.911  (101 combos, 0s)
+fam_oracle        scorer=False Qwen3-0.6B:q       cv@5%=0.902/0.052 in@5%=0.913  (3159 combos, 0s)
+fam_oracle        scorer=False Qwen3-0.6B:a       cv@5%=0.893/0.050 in@5%=0.911  (1944 combos, 0s)
+fam_oracle        scorer=False Qwen3-0.6B:min     cv@5%=0.893/0.050 in@5%=0.911  (2430 combos, 0s)
+fam_oracle        scorer=True  none               cv@5%=0.909/0.059 in@5%=0.915  (1040 combos, 0s)
+fam_oracle        scorer=True  Qwen3-0.6B:q       cv@5%=0.902/0.061 in@5%=0.917  (32760 combos, 2s)
+fam_oracle        scorer=True  Qwen3-0.6B:a       cv@5%=0.891/0.057 in@5%=0.915  (20160 combos, 1s)
+fam_oracle        scorer=True  Qwen3-0.6B:min     cv@5%=0.891/0.057 in@5%=0.915  (25200 combos, 1s)
+fam_auto          scorer=False none               cv@5%=0.115/0.054 in@5%=0.120  (101 combos, 0s)
+fam_auto          scorer=False Qwen3-0.6B:q       cv@5%=0.433/0.063 in@5%=0.435  (3159 combos, 0s)
+fam_auto          scorer=False Qwen3-0.6B:a       cv@5%=0.185/0.057 in@5%=0.198  (2025 combos, 0s)
+fam_auto          scorer=False Qwen3-0.6B:min     cv@5%=0.337/0.050 in@5%=0.339  (2673 combos, 0s)
+fam_auto          scorer=True  none               cv@5%=0.370/0.048 in@5%=0.389  (1040 combos, 0s)
+fam_auto          scorer=True  Qwen3-0.6B:q       cv@5%=0.459/0.063 in@5%=0.487  (32760 combos, 2s)
+fam_auto          scorer=True  Qwen3-0.6B:a       cv@5%=0.341/0.052 in@5%=0.389  (21000 combos, 1s)
+fam_auto          scorer=True  Qwen3-0.6B:min     cv@5%=0.352/0.067 in@5%=0.389  (27720 combos, 1s)
+slots+fam_oracle  scorer=False none               cv@5%=0.906/0.050 in@5%=0.915  (101 combos, 0s)
+slots+fam_oracle  scorer=False Qwen3-0.6B:q       cv@5%=0.898/0.054 in@5%=0.909  (3159 combos, 0s)
+slots+fam_oracle  scorer=False Qwen3-0.6B:a       cv@5%=0.906/0.048 in@5%=0.909  (2106 combos, 0s)
+slots+fam_oracle  scorer=False Qwen3-0.6B:min     cv@5%=0.906/0.048 in@5%=0.909  (2673 combos, 0s)
+slots+fam_oracle  scorer=True  none               cv@5%=0.915/0.048 in@5%=0.917  (1040 combos, 0s)
+slots+fam_oracle  scorer=True  Qwen3-0.6B:q       cv@5%=0.909/0.048 in@5%=0.909  (32760 combos, 2s)
+slots+fam_oracle  scorer=True  Qwen3-0.6B:a       cv@5%=0.909/0.048 in@5%=0.909  (21840 combos, 1s)
+slots+fam_oracle  scorer=True  Qwen3-0.6B:min     cv@5%=0.909/0.048 in@5%=0.909  (27720 combos, 1s)
+slots+fam_auto    scorer=False none               cv@5%=0.498/0.050 in@5%=0.496  (101 combos, 0s)
+slots+fam_auto    scorer=False Qwen3-0.6B:q       cv@5%=0.622/0.063 in@5%=0.622  (3159 combos, 0s)
+slots+fam_auto    scorer=False Qwen3-0.6B:a       cv@5%=0.626/0.065 in@5%=0.630  (1944 combos, 0s)
+slots+fam_auto    scorer=False Qwen3-0.6B:min     cv@5%=0.624/0.065 in@5%=0.633  (2430 combos, 0s)
+slots+fam_auto    scorer=True  none               cv@5%=0.598/0.054 in@5%=0.591  (1040 combos, 0s)
+slots+fam_auto    scorer=True  Qwen3-0.6B:q       cv@5%=0.663/0.054 in@5%=0.676  (32760 combos, 2s)
+slots+fam_auto    scorer=True  Qwen3-0.6B:a       cv@5%=0.607/0.074 in@5%=0.646  (20160 combos, 1s)
+slots+fam_auto    scorer=True  Qwen3-0.6B:min     cv@5%=0.607/0.074 in@5%=0.646  (25200 combos, 1s)
+wrote /home/rkarmakar/smoke/w6/2026-12-18_000305/

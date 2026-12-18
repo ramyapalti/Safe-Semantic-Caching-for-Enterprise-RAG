@@ -1,0 +1,106 @@
+00:12:26 stages ['check', 'prefill', 'timing', 'replay', 'live'] -> /home/rkarmakar/smoke/c3_hf_nf4
+fatal: not a git repository (or any of the parent directories): .git
+00:12:26 GPU: NVIDIA H200 | used 4.0 of 143771.0 MB | busy 0.0% | torch 2.12.1+cu130 cuda 13.0
+00:12:26 processes on the GPU: none listed
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 47410.39it/s]
+149 questions, 460 phrasings, 74 families; encoded in 2.5s
+00:12:31 === prefill
+00:12:31 prefill: 8754 candidate pairs at cosine >= 0.6; to score: 8754 question prompts, 4215 answer prompts (batch 32)
+00:12:31 loading Qwen/Qwen3-0.6B (hf, bf16) on cuda
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/311 [00:00<00:07, 39.01it/s]Loading weights:  39%|███▊      | 120/311 [00:00<00:00, 688.72it/s]Loading weights:  82%|████████▏ | 254/311 [00:00<00:00, 978.99it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 896.99it/s]
+00:12:32   loaded in 1s
+00:12:33   q: 512/8754  1s
+00:12:34   q: 1024/8754  2s
+00:12:35   q: 1536/8754  3s
+00:12:36   q: 2048/8754  4s
+00:12:37   q: 2560/8754  5s
+00:12:38   q: 3072/8754  6s
+00:12:39   q: 3584/8754  7s
+00:12:39   q: 4096/8754  7s
+00:12:40   q: 4608/8754  8s
+00:12:41   q: 5120/8754  9s
+00:12:42   q: 5632/8754  10s
+00:12:43   q: 6144/8754  11s
+00:12:44   q: 6656/8754  12s
+00:12:44   q: 7168/8754  12s
+00:12:45   q: 7680/8754  13s
+00:12:46   q: 8192/8754  14s
+00:12:47   q: 8704/8754  15s
+00:12:47   q: 8754/8754  15s
+00:12:48   a: 512/4215  16s
+00:12:49   a: 1024/4215  17s
+00:12:50   a: 1536/4215  18s
+00:12:51   a: 2048/4215  19s
+00:12:52   a: 2560/4215  20s
+00:12:53   a: 3072/4215  21s
+00:12:53   a: 3584/4215  21s
+00:12:54   a: 4096/4215  22s
+00:12:55   a: 4215/4215  23s
+00:12:55 prefill done: 573 prompts/s
+00:12:55 === prefill done in 24s
+00:12:55 === timing
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 56354.52it/s]
+00:12:57 embedding, one query: {'n': 50, 'mean_ms': 7.335, 'p50_ms': 6.076, 'p95_ms': 6.811, 'p99_ms': 34.951}
+00:12:57 cosine top-5 over 460 cached: {'n': 50, 'mean_ms': 0.061, 'p50_ms': 0.061, 'p95_ms': 0.065, 'p99_ms': 0.072}
+00:12:57 cosine top-5 over 10000 cached: {'n': 50, 'mean_ms': 0.101, 'p50_ms': 0.098, 'p95_ms': 0.108, 'p99_ms': 0.141}
+00:12:57 cosine top-5 over 100000 cached: {'n': 50, 'mean_ms': 0.212, 'p50_ms': 0.212, 'p95_ms': 0.217, 'p99_ms': 0.221}
+00:12:57 loading Qwen/Qwen3-0.6B (hf, bf16) on cuda
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   6%|▋         | 20/311 [00:00<00:01, 199.38it/s]Loading weights:  49%|████▉     | 153/311 [00:00<00:00, 860.64it/s]Loading weights:  93%|█████████▎| 288/311 [00:00<00:00, 1083.23it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 979.74it/s] 
+00:12:58   loaded in 1s
+00:13:05 judge q_one_pass: {'n': 50, 'mean_ms': 37.547, 'p50_ms': 28.56, 'p95_ms': 56.677, 'p99_ms': 58.038}
+00:13:05 judge q_both_orders_batch2: {'n': 50, 'mean_ms': 37.459, 'p50_ms': 29.005, 'p95_ms': 57.501, 'p99_ms': 61.208}
+00:13:05 judge a_one_pass: {'n': 50, 'mean_ms': 37.643, 'p50_ms': 27.676, 'p95_ms': 57.087, 'p99_ms': 69.99}
+00:13:05 judge min_per_candidate: {'n': 50, 'mean_ms': 75.102, 'p50_ms': 75.023, 'p95_ms': 112.104, 'p99_ms': 113.924}
+00:13:05 === timing done in 10s
+00:13:05 === replay
+00:13:05 replay bench baseline none            seed 0 cap      None: correct 0.352 wrong 0.389 spot 0.000 judge/q 0.74
+00:13:05 replay bench baseline random 2%       seed 0 cap      None: correct 0.354 wrong 0.372 spot 0.015 judge/q 0.74
+00:13:05 replay bench baseline sure but alone  seed 0 cap      None: correct 0.346 wrong 0.387 spot 0.009 judge/q 0.75
+00:13:05 replay bench baseline judge unsure    seed 0 cap      None: correct 0.352 wrong 0.389 spot 0.000 judge/q 0.74
+00:13:05 replay bench ours     none            seed 0 cap      None: correct 0.433 wrong 0.302 spot 0.000 judge/q 0.73
+00:13:05 replay bench ours     random 2%       seed 0 cap      None: correct 0.430 wrong 0.293 spot 0.015 judge/q 0.74
+00:13:05 replay bench ours     sure but alone  seed 0 cap      None: correct 0.430 wrong 0.302 spot 0.002 judge/q 0.76
+00:13:05 replay bench ours     judge unsure    seed 0 cap      None: correct 0.433 wrong 0.302 spot 0.000 judge/q 0.73
+00:13:05 replay zipf  baseline none            seed 0 cap        15: correct 0.406 wrong 0.198 spot 0.000 judge/q 0.40
+00:13:05 replay zipf  baseline random 2%       seed 0 cap        15: correct 0.490 wrong 0.098 spot 0.006 judge/q 0.38
+00:13:05 replay zipf  baseline sure but alone  seed 0 cap        15: correct 0.396 wrong 0.196 spot 0.012 judge/q 0.40
+00:13:05 replay zipf  baseline judge unsure    seed 0 cap        15: correct 0.406 wrong 0.198 spot 0.000 judge/q 0.40
+00:13:05 replay zipf  ours     none            seed 0 cap        15: correct 0.496 wrong 0.152 spot 0.000 judge/q 0.45
+00:13:05 replay zipf  ours     random 2%       seed 0 cap        15: correct 0.490 wrong 0.144 spot 0.014 judge/q 0.45
+00:13:05 replay zipf  ours     sure but alone  seed 0 cap        15: correct 0.460 wrong 0.152 spot 0.036 judge/q 0.46
+00:13:05 replay zipf  ours     judge unsure    seed 0 cap        15: correct 0.496 wrong 0.152 spot 0.000 judge/q 0.45
+00:13:05 replay zipf  baseline none            seed 0 cap        37: correct 0.520 wrong 0.282 spot 0.000 judge/q 0.58
+00:13:05 replay zipf  baseline random 2%       seed 0 cap        37: correct 0.508 wrong 0.270 spot 0.020 judge/q 0.58
+00:13:05 replay zipf  baseline sure but alone  seed 0 cap        37: correct 0.460 wrong 0.280 spot 0.058 judge/q 0.58
+00:13:06 replay zipf  baseline judge unsure    seed 0 cap        37: correct 0.520 wrong 0.282 spot 0.000 judge/q 0.58
+00:13:06 replay zipf  ours     none            seed 0 cap        37: correct 0.500 wrong 0.314 spot 0.000 judge/q 0.64
+00:13:06 replay zipf  ours     random 2%       seed 0 cap        37: correct 0.602 wrong 0.204 spot 0.016 judge/q 0.62
+00:13:06 replay zipf  ours     sure but alone  seed 0 cap        37: correct 0.476 wrong 0.314 spot 0.024 judge/q 0.70
+00:13:06 replay zipf  ours     judge unsure    seed 0 cap        37: correct 0.500 wrong 0.314 spot 0.000 judge/q 0.64
+00:13:06 replay zipf  baseline none            seed 0 cap        74: correct 0.612 wrong 0.326 spot 0.000 judge/q 0.68
+00:13:06 replay zipf  baseline random 2%       seed 0 cap        74: correct 0.614 wrong 0.300 spot 0.018 judge/q 0.66
+00:13:06 replay zipf  baseline sure but alone  seed 0 cap        74: correct 0.554 wrong 0.324 spot 0.060 judge/q 0.68
+00:13:06 replay zipf  baseline judge unsure    seed 0 cap        74: correct 0.612 wrong 0.326 spot 0.000 judge/q 0.68
+00:13:06 replay zipf  ours     none            seed 0 cap        74: correct 0.622 wrong 0.288 spot 0.000 judge/q 0.66
+00:13:06 replay zipf  ours     random 2%       seed 0 cap        74: correct 0.614 wrong 0.272 spot 0.020 judge/q 0.65
+00:13:06 replay zipf  ours     sure but alone  seed 0 cap        74: correct 0.618 wrong 0.288 spot 0.004 judge/q 0.77
+00:13:06 replay zipf  ours     judge unsure    seed 0 cap        74: correct 0.622 wrong 0.288 spot 0.000 judge/q 0.66
+00:13:06 replay: 0 pairs were missing from the prefill and scored on demand
+00:13:06 agreement with laptop scores (judge min per candidate): {'candidates': 8754, 'mean_abs_diff': 0.5708321882307554, 'spearman': 0.270973135075175, 'flips': {'1e-08': 0.851496458761709, '3e-08': 0.8574366004112406, '0.0001': 0.890792780443226, '0.01': 0.9048435001142335, '0.5': 0.7176148046607266, '0.9': 0.05654557916381083}}
+00:13:06 === replay done in 1s
+00:13:06 === live
+00:13:06 loading Qwen/Qwen3-0.6B (hf, bf16) on cuda
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   4%|▍         | 12/311 [00:00<00:02, 118.92it/s]Loading weights:  44%|████▍     | 137/311 [00:00<00:00, 779.85it/s]Loading weights:  87%|████████▋ | 270/311 [00:00<00:00, 1026.26it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 938.43it/s] 
+00:13:07   loaded in 1s
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 47864.25it/s]
+00:13:32 live bench baseline none            seed 0 cap      None: 460 queries in 23s; semantic hit p50 62.0 ms
+00:13:55 live bench ours     none            seed 0 cap      None: 460 queries in 22s; semantic hit p50 61.7 ms
+00:14:02 live zipf  baseline none            seed 0 cap        15: 300 queries in 7s; semantic hit p50 61.6 ms
+00:14:09 live zipf  ours     none            seed 0 cap        15: 300 queries in 7s; semantic hit p50 61.7 ms
+00:14:19 live zipf  baseline none            seed 0 cap        37: 300 queries in 9s; semantic hit p50 61.7 ms
+00:14:27 live zipf  ours     none            seed 0 cap        37: 300 queries in 9s; semantic hit p50 61.7 ms
+00:14:37 live zipf  baseline none            seed 0 cap        74: 300 queries in 10s; semantic hit p50 61.5 ms
+00:14:47 live zipf  ours     none            seed 0 cap        74: 300 queries in 10s; semantic hit p50 61.7 ms
+00:14:47 wrote /home/rkarmakar/smoke/c3_hf_nf4/live_summary.md
+00:14:47 === live done in 101s
+00:14:47 all done

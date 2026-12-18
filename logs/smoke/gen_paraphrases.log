@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 12763.86it/s]
+1/149 questions, 0 kept of 2, 3s
+11/149 questions, 12 kept of 22, 12s
+21/149 questions, 21 kept of 42, 20s
+31/149 questions, 35 kept of 62, 27s
+41/149 questions, 44 kept of 82, 35s
+51/149 questions, 50 kept of 102, 42s
+61/149 questions, 62 kept of 122, 50s
+71/149 questions, 74 kept of 142, 57s
+81/149 questions, 84 kept of 162, 65s
+91/149 questions, 92 kept of 182, 71s
+101/149 questions, 95 kept of 201, 77s
+111/149 questions, 108 kept of 221, 83s
+121/149 questions, 118 kept of 241, 90s
+131/149 questions, 130 kept of 261, 96s
+141/149 questions, 141 kept of 281, 102s
+kept 150 of 297 rewrites (51%); drop reasons:
+reason
+duplicate         117
+details differ     30
+wrote data/generated/miss_answers_149_aug.jsonl and the review CSV

@@ -1,0 +1,38 @@
+== smoke run 2026-12-17 23:59:05  steps: 1 2 3 4 5 6 7 8
+name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+NVIDIA H200, 0 MiB, 143771 MiB, 0 %
+pytest rc=0 3s
+check_env rc=0 7s
+run_all_quick rc=141 167s
+w3 rc=0 60s
+w3_outputs rc=0 0s
+w6 rc=0 50s
+c3_hf_none rc=0 107s
+c3_hf_int8 rc=0 404s
+c3_hf_nf4 rc=0 145s
+c3_plot rc=0 2s
+c3_vllm_fp8 rc=0 171s
+awq rc=0 69s
+gptq rc=0 70s
+end_to_end rc=0 53s
+gen_paraphrases rc=0 112s
+gen_families rc=0 42s
+frames rc=0 36s
+pair_frames rc=0 15s
+experiments rc=0 28s
+verifiers rc=0 8s
+eval_final rc=0 13s
+probes rc=0 7s
+adapter rc=0 7s
+adapter_sum rc=0 0s
+hardneg rc=0 7s
+difftypes rc=0 2s
+== output files
+  env.json: 4 found
+  timing.json: 4 found
+  replay_summary.md: 4 found
+  live_runs.csv: 4 found
+  c3 plots: 4 PNGs
+  canon JSONs: 2 of 2
+== failures
+run_all_quick rc=141 167s

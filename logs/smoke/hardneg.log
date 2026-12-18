@@ -1,0 +1,285 @@
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 39481.27it/s]
+117 look-alike pairs; 90 cannot be separated by ANY single threshold
+  q013 vs q029: max cross 0.831 >= min intra 0.450
+     "[Q-cf887788]"
+     "[Q-f4a5b886]"
+  q026 vs q143: max cross 0.908 >= min intra 0.602
+     "[Q-7080e596]"
+     "[Q-587500ca]"
+  q028 vs q029: max cross 0.736 >= min intra 0.450
+     "[Q-598d67fb]"
+     "[Q-f4a5b886]"
+  q043 vs q044: max cross 0.939 >= min intra 0.672
+     "[Q-aa2c914e]"
+     "[Q-ac638b5c]"
+  q052 vs q053: max cross 0.835 >= min intra 0.570
+     "[Q-3264c817]"
+     "[Q-e3ad2c16]"
+  q113 vs q114: max cross 0.935 >= min intra 0.696
+     "[Q-78275781]"
+     "[Q-2c2c29bd]"
+  q035 vs q036: max cross 0.957 >= min intra 0.720
+     "[Q-be1fcf0e]"
+     "[Q-8d3043a2]"
+  q014 vs q029: max cross 0.685 >= min intra 0.450
+     "[Q-acd6db26]"
+     "[Q-5d72da94]"
+  q066 vs q146: max cross 0.910 >= min intra 0.688
+     "[Q-de45fed7]"
+     "[Q-c7aa99a7]"
+  q005 vs q006: max cross 0.966 >= min intra 0.748
+     "[Q-8ab60415]"
+     "[Q-e39f36b0]"
+  q048 vs q049: max cross 0.859 >= min intra 0.644
+     "[Q-ea835cea]"
+     "[Q-ea17bc04]"
+  q054 vs q057: max cross 0.921 >= min intra 0.715
+     "[Q-cc6f9ff0]"
+     "[Q-e375fdd8]"
+  q001 vs q002: max cross 0.905 >= min intra 0.704
+     "[Q-ccde5fa6]"
+     "[Q-0e0bf6fc]"
+  q037 vs q038: max cross 0.978 >= min intra 0.780
+     "[Q-17d604e7]"
+     "[Q-cc406297]"
+  q079 vs q080: max cross 0.667 >= min intra 0.475
+     "[Q-874e71ed]"
+     "[Q-d72d24f3]"
+  q019 vs q020: max cross 0.890 >= min intra 0.701
+     "[Q-b6dd6996]"
+     "[Q-899df385]"
+  q110 vs q121: max cross 0.900 >= min intra 0.713
+     "[Q-3ae0b659]"
+     "[Q-e5beed50]"
+  q055 vs q056: max cross 0.798 >= min intra 0.613
+     "[Q-807efffb]"
+     "[Q-35a64ed9]"
+  q131 vs q136: max cross 0.869 >= min intra 0.693
+     "[Q-88bc7eaa]"
+     "[Q-07ba7910]"
+  q007 vs q008: max cross 0.955 >= min intra 0.779
+     "[Q-8ca43e74]"
+     "[Q-d867ec79]"
+  q040 vs q085: max cross 0.817 >= min intra 0.644
+     "[Q-3956733b]"
+     "[Q-15d04732]"
+  q071 vs q145: max cross 0.891 >= min intra 0.719
+     "[Q-db9ad575]"
+     "[Q-93902fa2]"
+  q005 vs q012: max cross 0.919 >= min intra 0.748
+     "[Q-8ab60415]"
+     "[Q-20a9836f]"
+  q003 vs q004: max cross 0.951 >= min intra 0.782
+     "[Q-672959ec]"
+     "[Q-a26def66]"
+  q068 vs q069: max cross 0.832 >= min intra 0.669
+     "[Q-578d5d2c]"
+     "[Q-b8e6c419]"
+  q045 vs q046: max cross 0.907 >= min intra 0.749
+     "[Q-9ac05a27]"
+     "[Q-6418485b]"
+  q099 vs q100: max cross 0.863 >= min intra 0.706
+     "[Q-9d1abf5b]"
+     "[Q-52a5fd64]"
+  q030 vs q032: max cross 0.857 >= min intra 0.702
+     "[Q-286f8c0d]"
+     "[Q-8372cfd8]"
+  q013 vs q014: max cross 0.802 >= min intra 0.652
+     "[Q-cf887788]"
+     "[Q-bfbb5b18]"
+  q055 vs q058: max cross 0.761 >= min intra 0.613
+     "[Q-7790bd06]"
+     "[Q-e3bf65b2]"
+  q018 vs q020: max cross 0.845 >= min intra 0.701
+     "[Q-bd353e79]"
+     "[Q-899df385]"
+  q009 vs q047: max cross 0.924 >= min intra 0.780
+     "[Q-70194159]"
+     "[Q-e4c2e809]"
+  q063 vs q064: max cross 0.825 >= min intra 0.684
+     "[Q-87a4f187]"
+     "[Q-d875eefa]"
+  q031 vs q032: max cross 0.842 >= min intra 0.702
+     "[Q-3351d9c1]"
+     "[Q-8372cfd8]"
+  q009 vs q010: max cross 0.933 >= min intra 0.794
+     "[Q-2285d35d]"
+     "[Q-f3f8a83c]"
+  q111 vs q121: max cross 0.849 >= min intra 0.713
+     "[Q-5b3fce70]"
+     "[Q-e5beed50]"
+  q050 vs q051: max cross 0.978 >= min intra 0.842
+     "[Q-ebf75670]"
+     "[Q-decb4c6c]"
+  q090 vs q149: max cross 0.860 >= min intra 0.729
+     "[Q-14e5c709]"
+     "[Q-745494db]"
+  q024 vs q025: max cross 0.839 >= min intra 0.708
+     "[Q-6fde2599]"
+     "[Q-d1c283ec]"
+  q123 vs q138: max cross 0.801 >= min intra 0.671
+     "[Q-379626c6]"
+     "[Q-34d0488f]"
+  q041 vs q042: max cross 0.854 >= min intra 0.727
+     "[Q-2e1c9452]"
+     "[Q-db1a22d0]"
+  q070 vs q144: max cross 0.847 >= min intra 0.720
+     "[Q-42881374]"
+     "[Q-aff1307d]"
+  q039 vs q040: max cross 0.768 >= min intra 0.644
+     "[Q-15c22a51]"
+     "[Q-442fb09f]"
+  q095 vs q096: max cross 0.874 >= min intra 0.752
+     "[Q-dbc884a6]"
+     "[Q-29aba4bd]"
+  q018 vs q019: max cross 0.945 >= min intra 0.829
+     "[Q-bd353e79]"
+     "[Q-b6dd6996]"
+  q119 vs q121: max cross 0.813 >= min intra 0.699
+     "[Q-66930fba]"
+     "[Q-ff1585e3]"
+  q078 vs q079: max cross 0.582 >= min intra 0.475
+     "[Q-da75141d]"
+     "[Q-874e71ed]"
+  q111 vs q119: max cross 0.799 >= min intra 0.699
+     "[Q-5b3fce70]"
+     "[Q-b109f120]"
+  q033 vs q034: max cross 0.972 >= min intra 0.873
+     "[Q-89b47872]"
+     "[Q-2004c812]"
+  q117 vs q118: max cross 0.926 >= min intra 0.828
+     "[Q-e3d8429e]"
+     "[Q-65a72f23]"
+  q010 vs q047: max cross 0.877 >= min intra 0.780
+     "[Q-a646e81f]"
+     "[Q-e4c2e809]"
+  q045 vs q095: max cross 0.845 >= min intra 0.749
+     "[Q-39bf0e12]"
+     "[Q-55d64103]"
+  q016 vs q017: max cross 0.963 >= min intra 0.873
+     "[Q-42274f10]"
+     "[Q-35484abd]"
+  q097 vs q147: max cross 0.850 >= min intra 0.761
+     "[Q-1356b522]"
+     "[Q-24d40b23]"
+  q005 vs q021: max cross 0.835 >= min intra 0.748
+     "[Q-8ab60415]"
+     "[Q-4ef42278]"
+  q088 vs q089: max cross 0.683 >= min intra 0.598
+     "[Q-3e836bc2]"
+     "[Q-3f500496]"
+  q016 vs q094: max cross 0.950 >= min intra 0.866
+     "[Q-56fba8ab]"
+     "[Q-3823a6ce]"
+  q006 vs q012: max cross 0.882 >= min intra 0.804
+     "[Q-e39f36b0]"
+     "[Q-20a9836f]"
+  q107 vs q108: max cross 0.889 >= min intra 0.813
+     "[Q-3ecae4fd]"
+     "[Q-c9d51752]"
+  q074 vs q075: max cross 0.695 >= min intra 0.622
+     "[Q-a65e679d]"
+     "[Q-7e119fae]"
+  q015 vs q026: max cross 0.672 >= min intra 0.602
+     "[Q-7ca42825]"
+     "[Q-45967aa8]"
+  q013 vs q028: max cross 0.722 >= min intra 0.652
+     "[Q-cf887788]"
+     "[Q-598d67fb]"
+  q026 vs q027: max cross 0.669 >= min intra 0.602
+     "[Q-45967aa8]"
+     "[Q-ad8f4c78]"
+  q072 vs q073: max cross 0.799 >= min intra 0.733
+     "[Q-041dacd3]"
+     "[Q-4af661c5]"
+  q110 vs q119: max cross 0.763 >= min intra 0.699
+     "[Q-3ae0b659]"
+     "[Q-b109f120]"
+  q091 vs q141: max cross 0.806 >= min intra 0.745
+     "[Q-9a85a099]"
+     "[Q-5ff5fa01]"
+  q107 vs q109: max cross 0.873 >= min intra 0.813
+     "[Q-0c57e300]"
+     "[Q-ca1680fc]"
+  q022 vs q023: max cross 0.816 >= min intra 0.757
+     "[Q-771a0a64]"
+     "[Q-4c65ca75]"
+  q078 vs q080: max cross 0.719 >= min intra 0.661
+     "[Q-b836c372]"
+     "[Q-d72d24f3]"
+  q109 vs q140: max cross 0.920 >= min intra 0.863
+     "[Q-ca1680fc]"
+     "[Q-9063fa47]"
+  q006 vs q021: max cross 0.858 >= min intra 0.804
+     "[Q-f08b1a2b]"
+     "[Q-537cae52]"
+  q086 vs q087: max cross 0.944 >= min intra 0.890
+     "[Q-7477f748]"
+     "[Q-dd42cbda]"
+  q026 vs q142: max cross 0.652 >= min intra 0.602
+     "[Q-45967aa8]"
+     "[Q-1d4f24c9]"
+  q046 vs q096: max cross 0.801 >= min intra 0.752
+     "[Q-a4f1fa30]"
+     "[Q-29aba4bd]"
+  q056 vs q058: max cross 0.704 >= min intra 0.657
+     "[Q-53bfd506]"
+     "[Q-e3bf65b2]"
+  q107 vs q112: max cross 0.860 >= min intra 0.813
+     "[Q-3ecae4fd]"
+     "[Q-cf214f7b]"
+  q109 vs q112: max cross 0.908 >= min intra 0.863
+     "[Q-ca1680fc]"
+     "[Q-f8e91412]"
+  q040 vs q133: max cross 0.683 >= min intra 0.644
+     "[Q-6aedca10]"
+     "[Q-ddcf41ac]"
+  q041 vs q095: max cross 0.766 >= min intra 0.727
+     "[Q-2e1c9452]"
+     "[Q-55d64103]"
+  q030 vs q031: max cross 0.784 >= min intra 0.757
+     "[Q-4e3c0bc2]"
+     "[Q-cae24653]"
+  q091 vs q092: max cross 0.715 >= min intra 0.692
+     "[Q-9a85a099]"
+     "[Q-07a4ceba]"
+  q014 vs q028: max cross 0.771 >= min intra 0.750
+     "[Q-bfbb5b18]"
+     "[Q-598d67fb]"
+  q015 vs q142: max cross 0.916 >= min intra 0.898
+     "[Q-8534ffec]"
+     "[Q-1d4f24c9]"
+  q042 vs q096: max cross 0.770 >= min intra 0.752
+     "[Q-db1a22d0]"
+     "[Q-29aba4bd]"
+  q107 vs q140: max cross 0.829 >= min intra 0.813
+     "[Q-0c57e300]"
+     "[Q-9063fa47]"
+  q042 vs q095: max cross 0.795 >= min intra 0.780
+     "[Q-d7fe3e70]"
+     "[Q-fc755edc]"
+  q041 vs q096: max cross 0.740 >= min intra 0.727
+     "[Q-2e1c9452]"
+     "[Q-29aba4bd]"
+  q039 vs q133: max cross 0.729 >= min intra 0.717
+     "[Q-62631b75]"
+     "[Q-34301651]"
+  q017 vs q094: max cross 0.877 >= min intra 0.866
+     "[Q-76399b13]"
+     "[Q-3823a6ce]"
+  q103 vs q139: max cross 0.845 >= min intra 0.840
+     "[Q-c9c174c8]"
+     "[Q-8b6e741a]"
+
+warm cache (every other phrasing cached):
+  t=0.80 all                  correct 0.53 wrong 0.29 miss 0.18
+  t=0.80 look-alike families  correct 0.54 wrong 0.34 miss 0.13
+  t=0.80 no look-alike        correct 0.49 wrong 0.00 miss 0.51
+  t=0.85 all                  correct 0.40 wrong 0.23 miss 0.37
+  t=0.85 look-alike families  correct 0.43 wrong 0.26 miss 0.31
+  t=0.85 no look-alike        correct 0.18 wrong 0.00 miss 0.82
+  t=0.90 all                  correct 0.23 wrong 0.15 miss 0.61
+  t=0.90 look-alike families  correct 0.25 wrong 0.18 miss 0.57
+  t=0.90 no look-alike        correct 0.11 wrong 0.00 miss 0.89
+
+wrote results/hard_negatives/

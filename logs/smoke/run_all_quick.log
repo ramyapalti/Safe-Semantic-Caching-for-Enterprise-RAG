@@ -1,0 +1,527 @@
+run_all start 2026-12-17T23:59:15+00:00  stages: preflight baseline profile scorer canon bands diagnostic judge scaling cachebench report dashboard pack  quick=1  config=configs/_run_h200_149_quick.yaml  results=results/h200_149_quick
+canon: [Qwen/Qwen3-0.6B] x [hf:none vllm:fp8] + [] + [] | bands: [Qwen/Qwen3-0.6B] | diagnostic: Qwen/Qwen3-0.6B
+stream judge: [Qwen/Qwen2.5-1.5B-Instruct] | seeds: 0
+
+==================== stage preflight  2026-12-17T23:59:15+00:00  (GPU: 0 MB used, 0% busy)
+
+>>> [preflight/nvidia_smi] 2026-12-17 23:59:15  nvidia-smi
+Thu Dec 17 23:59:15 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.173.02             Driver Version: 580.173.02     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H200                    On  |   00000000:83:00.0 Off |                    0 |
+| N/A   33C    P0            129W /  700W |       0MiB / 143771MiB |      8%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+<<< [preflight/nvidia_smi] rc=0  1 s
+
+>>> [preflight/versions] 2026-12-17 23:59:16  bash -c '/home/rkarmakar/safecache-smoke/.venv/bin/python' -m pip list 2>/dev/null || uv pip list --python '/home/rkarmakar/safecache-smoke/.venv/bin/python'
+Package                Version
+---------------------- ------------
+accelerate             1.16.0
+annotated-doc          0.0.7
+annotated-types        0.8.0
+anyio                  4.16.0
+bitsandbytes           0.51.0
+click                  8.5.1
+cloudpickle            3.1.3
+contourpy              1.4.0
+cuda-bindings          13.4.4
+cuda-pathfinder        1.8.4
+cuda-toolkit           13.0.2
+cycler                 0.12.1
+faiss-cpu              1.16.0
+filelock               4.2.4
+fonttools              4.68.0
+fsspec                 2026.9.0
+h11                    0.16.0
+hf-xet                 1.8.0
+httpcore2              2.16.2
+httpx2                 2.16.2
+huggingface-hub        2.4.0
+idna                   3.20
+iniconfig              2.3.1
+jinja2                 3.1.6
+joblib                 1.6.0
+kiwisolver             1.5.1
+markdown-it-py         4.3.0
+markupsafe             3.0.3
+matplotlib             3.11.2
+mdurl                  0.1.2
+mpmath                 1.3.0
+narwhals               2.29.0
+networkx               3.7
+numpy                  2.5.5
+nvidia-cublas          13.1.1.3
+nvidia-cuda-cupti      13.0.85
+nvidia-cuda-nvrtc      13.0.88
+nvidia-cuda-runtime    13.0.96
+nvidia-cudnn-cu13      9.20.0.48
+nvidia-cufft           12.0.0.61
+nvidia-cufile          1.15.1.6
+nvidia-curand          10.4.0.35
+nvidia-cusolver        12.0.4.66
+nvidia-cusparse        12.6.3.3
+nvidia-cusparselt-cu13 0.8.1
+nvidia-nccl-cu13       2.29.7
+nvidia-nvjitlink       13.0.88
+nvidia-nvshmem-cu13    3.4.5
+nvidia-nvtx            13.0.85
+packaging              26.3
+pandas                 3.1.1
+pillow                 13.0.0
+pluggy                 1.7.0
+psutil                 7.2.2
+pydantic               2.14.4
+pydantic-core          2.50.5
+pygments               2.21.0
+pyparsing              3.3.3
+pytest                 9.2.0
+python-dateutil        4.0.0
+pyyaml                 6.0.4
+regex                  2026.11.19
+rich                   15.0.0
+safetensors            0.8.0
+scikit-learn           1.9.1
+scipy                  1.18.1
+sentence-transformers  6.3.0
+setuptools             78.1.0
+shellingham            1.5.4
+sympy                  1.14.0
+tabulate               0.10.0
+threadpoolctl          3.8.0
+tokenizers             0.23.3
+torch                  2.12.1+cu130
+tqdm                   4.70.1
+transformers           5.24.0
+triton                 3.7.1
+truststore             0.10.5
+typer                  0.29.2
+typing-extensions      4.16.0
+typing-inspection      0.4.5
+tzdata                 2026.6
+<<< [preflight/versions] rc=0  0 s
+
+>>> [preflight/check_env] 2026-12-17 23:59:16  /home/rkarmakar/safecache-smoke/.venv/bin/python -m scripts.check_env --config configs/_run_h200_149_quick.yaml
+PASS  python: 3.12.16
+PASS  packages: numpy 2.5.5, yaml 6.0.4, torch 2.12.1+cu130, faiss 1.16.0, sentence_transformers 6.3.0, pandas 3.1.1, matplotlib 3.11.2
+PASS  GPU: 1x NVIDIA H200, 150.1 GB, driver 580.173.02, torch 2.12.1+cu130 built for CUDA 13.0
+PASS  GPU free memory: 149.6 of 150.1 GB free (BGE-M3 needs ~3-4 GB; bench_scaling skips sizes that don't fit)
+PASS  other GPU processes: none: the GPU is yours, timings are clean
+PASS  matmul speed: fp32 51.4 TFLOP/s, bf16 797.4 TFLOP/s (H200 alone: roughly 50+ fp32 and 600+ bf16; much lower = shared or throttled)
+PASS  data acl: data/processed/acl.jsonl, 93 rows
+PASS  data miss_answers: data/processed/miss_answers_149.jsonl, 149 rows
+PASS  model: models/bge-m3
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 47846.10it/s]
+PASS  embed: bge-m3 on cuda:0 (fp32): 10.8 ms per call of 2 questions
+PASS  store faiss_cpu: top hit (7, 1.0)
+PASS  store torch: top hit (7, 1.0000001192092896)
+
+all checks passed (WARN lines are informational); report saved to results/h200_149_quick/env_report.json
+<<< [preflight/check_env] rc=0  7 s
+
+>>> [preflight/tests] 2026-12-17 23:59:23  /home/rkarmakar/safecache-smoke/.venv/bin/python -m pytest -q tests
+...................................                                      [100%]
+35 passed in 2.13s
+<<< [preflight/tests] rc=0  2 s
+==================== stage preflight OK in 0 min 10 s
+
+==================== stage baseline  2026-12-17T23:59:25+00:00  (GPU: 0 MB used, 0% busy)
+
+>>> [baseline/sweep] 2026-12-17 23:59:25  /home/rkarmakar/safecache-smoke/.venv/bin/python -m scripts.run_baselines --config configs/_run_h200_149_quick.yaml --seeds 0 --thresholds 0.70 0.80 0.85 0.90 0.95 --workers 1
+149 questions -> 460 queries written to data/processed/bench149_seed0.jsonl
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 54729.61it/s]
+[cuda:0] none_s0: hit_rate 0.000, wrong_hits 0
+[cuda:0] exact_s0: hit_rate 0.000, wrong_hits 0
+[cuda:0] cosine_t0.70_s0: hit_rate 0.722, wrong_hits 170
+[cuda:0] cosine_t0.80_s0: hit_rate 0.537, wrong_hits 110
+[cuda:0] cosine_t0.85_s0: hit_rate 0.376, wrong_hits 76
+[cuda:0] cosine_t0.90_s0: hit_rate 0.224, wrong_hits 52
+[cuda:0] cosine_t0.95_s0: hit_rate 0.074, wrong_hits 13
+mode    threshold  hit_rate  min-max        wrong_hits  saved_at_5s
+cosine  0.7       0.722     0.722-0.722      170.00  3.601
+cosine  0.8       0.537     0.537-0.537      110.00  2.677
+cosine  0.85      0.376     0.376-0.376       76.00  1.872
+cosine  0.9       0.224     0.224-0.224       52.00  1.111
+cosine  0.95      0.074     0.074-0.074       13.00  0.362
+exact             0.000     0.000-0.000        0.00  -0.000
+none              0.000     0.000-0.000        0.00  -0.000
+saved summary to results/h200_149_quick/cuda_fp32_torch/2026-12-17_235950_baseline_summary.csv
+<<< [baseline/sweep] rc=0  26 s
+
+>>> [baseline/precision_parity] 2026-12-17 23:59:51  /home/rkarmakar/safecache-smoke/.venv/bin/python -m scripts.precompute_embeddings --config configs/_run_h200_149_quick.yaml --dtypes fp32 tf32 bf16 fp16
+encoding on CPU (fp32 reference)...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 36296.24it/s]
+encoding on cuda:0 (fp32)...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 38734.33it/s]
+encoding on cuda:0 (tf32)...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 28442.62it/s]
+encoding on cuda:0 (bf16)...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 33973.58it/s]
+encoding on cuda:0 (fp16)...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 47704.14it/s]
+
+460 phrasings, reference = cpu_fp32
+  cuda_fp32  min same-text cos 1.000000 | max pair drift 9.54e-07 | pairs flipped at 0.80/0.85/0.90: 0/0/0
+  cuda_tf32  min same-text cos 0.999998 | max pair drift 2.64e-04 | pairs flipped at 0.80/0.85/0.90: 0/0/0
+  cuda_bf16  min same-text cos 0.999362 | max pair drift 4.72e-03 | pairs flipped at 0.80/0.85/0.90: 1/2/0
+  cuda_fp16  min same-text cos 0.999999 | max pair drift 4.20e-04 | pairs flipped at 0.80/0.85/0.90: 0/0/0
+wrote results/h200_149_quick/embeddings/
+<<< [baseline/precision_parity] rc=0  22 s
+
+>>> [baseline/hard_negatives] 2026-12-18 00:00:13  /home/rkarmakar/safecache-smoke/.venv/bin/python -m scripts.analyze_hard_negatives --config configs/_run_h200_149_quick.yaml --runs results/h200_149_quick/cuda_fp32_torch/*_cosine_t*_s*.json --out results/h200_149_quick/hard_negatives
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 51535.82it/s]
+117 look-alike pairs; 90 cannot be separated by ANY single threshold
+  q013 vs q029: max cross 0.831 >= min intra 0.450
+     "[Q-cf887788]"
+     "[Q-f4a5b886]"
+  q026 vs q143: max cross 0.908 >= min intra 0.602
+     "[Q-7080e596]"
+     "[Q-587500ca]"
+  q028 vs q029: max cross 0.736 >= min intra 0.450
+     "[Q-598d67fb]"
+     "[Q-f4a5b886]"
+  q043 vs q044: max cross 0.939 >= min intra 0.672
+     "[Q-aa2c914e]"
+     "[Q-ac638b5c]"
+  q052 vs q053: max cross 0.835 >= min intra 0.570
+     "[Q-3264c817]"
+     "[Q-e3ad2c16]"
+  q113 vs q114: max cross 0.935 >= min intra 0.696
+     "[Q-78275781]"
+     "[Q-2c2c29bd]"
+  q035 vs q036: max cross 0.957 >= min intra 0.720
+     "[Q-be1fcf0e]"
+     "[Q-8d3043a2]"
+  q014 vs q029: max cross 0.685 >= min intra 0.450
+     "[Q-acd6db26]"
+     "[Q-5d72da94]"
+  q066 vs q146: max cross 0.910 >= min intra 0.688
+     "[Q-de45fed7]"
+     "[Q-c7aa99a7]"
+  q005 vs q006: max cross 0.966 >= min intra 0.748
+     "[Q-8ab60415]"
+     "[Q-e39f36b0]"
+  q048 vs q049: max cross 0.859 >= min intra 0.644
+     "[Q-ea835cea]"
+     "[Q-ea17bc04]"
+  q054 vs q057: max cross 0.921 >= min intra 0.715
+     "[Q-cc6f9ff0]"
+     "[Q-e375fdd8]"
+  q001 vs q002: max cross 0.905 >= min intra 0.704
+     "[Q-ccde5fa6]"
+     "[Q-0e0bf6fc]"
+  q037 vs q038: max cross 0.978 >= min intra 0.780
+     "[Q-17d604e7]"
+     "[Q-cc406297]"
+  q079 vs q080: max cross 0.667 >= min intra 0.475
+     "[Q-874e71ed]"
+     "[Q-d72d24f3]"
+  q019 vs q020: max cross 0.890 >= min intra 0.701
+     "[Q-b6dd6996]"
+     "[Q-899df385]"
+  q110 vs q121: max cross 0.900 >= min intra 0.713
+     "[Q-3ae0b659]"
+     "[Q-e5beed50]"
+  q055 vs q056: max cross 0.798 >= min intra 0.613
+     "[Q-807efffb]"
+     "[Q-35a64ed9]"
+  q131 vs q136: max cross 0.869 >= min intra 0.693
+     "[Q-88bc7eaa]"
+     "[Q-07ba7910]"
+  q007 vs q008: max cross 0.955 >= min intra 0.779
+     "[Q-8ca43e74]"
+     "[Q-d867ec79]"
+  q040 vs q085: max cross 0.817 >= min intra 0.644
+     "[Q-3956733b]"
+     "[Q-15d04732]"
+  q071 vs q145: max cross 0.891 >= min intra 0.719
+     "[Q-db9ad575]"
+     "[Q-93902fa2]"
+  q005 vs q012: max cross 0.919 >= min intra 0.748
+     "[Q-8ab60415]"
+     "[Q-20a9836f]"
+  q003 vs q004: max cross 0.951 >= min intra 0.782
+     "[Q-672959ec]"
+     "[Q-a26def66]"
+  q068 vs q069: max cross 0.832 >= min intra 0.669
+     "[Q-578d5d2c]"
+     "[Q-b8e6c419]"
+  q045 vs q046: max cross 0.907 >= min intra 0.749
+     "[Q-9ac05a27]"
+     "[Q-6418485b]"
+  q099 vs q100: max cross 0.863 >= min intra 0.706
+     "[Q-9d1abf5b]"
+     "[Q-52a5fd64]"
+  q030 vs q032: max cross 0.857 >= min intra 0.702
+     "[Q-286f8c0d]"
+     "[Q-8372cfd8]"
+  q013 vs q014: max cross 0.802 >= min intra 0.652
+     "[Q-cf887788]"
+     "[Q-bfbb5b18]"
+  q055 vs q058: max cross 0.761 >= min intra 0.613
+     "[Q-7790bd06]"
+     "[Q-e3bf65b2]"
+  q018 vs q020: max cross 0.845 >= min intra 0.701
+     "[Q-bd353e79]"
+     "[Q-899df385]"
+  q009 vs q047: max cross 0.924 >= min intra 0.780
+     "[Q-70194159]"
+     "[Q-e4c2e809]"
+  q063 vs q064: max cross 0.825 >= min intra 0.684
+     "[Q-87a4f187]"
+     "[Q-d875eefa]"
+  q031 vs q032: max cross 0.842 >= min intra 0.702
+     "[Q-3351d9c1]"
+     "[Q-8372cfd8]"
+  q009 vs q010: max cross 0.933 >= min intra 0.794
+     "[Q-2285d35d]"
+     "[Q-f3f8a83c]"
+  q111 vs q121: max cross 0.849 >= min intra 0.713
+     "[Q-5b3fce70]"
+     "[Q-e5beed50]"
+  q050 vs q051: max cross 0.978 >= min intra 0.842
+     "[Q-ebf75670]"
+     "[Q-decb4c6c]"
+  q090 vs q149: max cross 0.860 >= min intra 0.729
+     "[Q-14e5c709]"
+     "[Q-745494db]"
+  q024 vs q025: max cross 0.839 >= min intra 0.708
+     "[Q-6fde2599]"
+     "[Q-d1c283ec]"
+  q123 vs q138: max cross 0.801 >= min intra 0.671
+     "[Q-379626c6]"
+     "[Q-34d0488f]"
+  q041 vs q042: max cross 0.854 >= min intra 0.727
+     "[Q-2e1c9452]"
+     "[Q-db1a22d0]"
+  q070 vs q144: max cross 0.847 >= min intra 0.720
+     "[Q-42881374]"
+     "[Q-aff1307d]"
+  q039 vs q040: max cross 0.768 >= min intra 0.644
+     "[Q-15c22a51]"
+     "[Q-442fb09f]"
+  q095 vs q096: max cross 0.874 >= min intra 0.752
+     "[Q-dbc884a6]"
+     "[Q-29aba4bd]"
+  q018 vs q019: max cross 0.945 >= min intra 0.829
+     "[Q-bd353e79]"
+     "[Q-b6dd6996]"
+  q119 vs q121: max cross 0.813 >= min intra 0.699
+     "[Q-66930fba]"
+     "[Q-ff1585e3]"
+  q078 vs q079: max cross 0.582 >= min intra 0.475
+     "[Q-da75141d]"
+     "[Q-874e71ed]"
+  q111 vs q119: max cross 0.799 >= min intra 0.699
+     "[Q-5b3fce70]"
+     "[Q-b109f120]"
+  q033 vs q034: max cross 0.972 >= min intra 0.873
+     "[Q-89b47872]"
+     "[Q-2004c812]"
+  q117 vs q118: max cross 0.926 >= min intra 0.828
+     "[Q-e3d8429e]"
+     "[Q-65a72f23]"
+  q010 vs q047: max cross 0.877 >= min intra 0.780
+     "[Q-a646e81f]"
+     "[Q-e4c2e809]"
+  q045 vs q095: max cross 0.845 >= min intra 0.749
+     "[Q-39bf0e12]"
+     "[Q-55d64103]"
+  q016 vs q017: max cross 0.963 >= min intra 0.873
+     "[Q-42274f10]"
+     "[Q-35484abd]"
+  q097 vs q147: max cross 0.850 >= min intra 0.761
+     "[Q-1356b522]"
+     "[Q-24d40b23]"
+  q005 vs q021: max cross 0.835 >= min intra 0.748
+     "[Q-8ab60415]"
+     "[Q-4ef42278]"
+  q088 vs q089: max cross 0.683 >= min intra 0.598
+     "[Q-3e836bc2]"
+     "[Q-3f500496]"
+  q016 vs q094: max cross 0.950 >= min intra 0.866
+     "[Q-56fba8ab]"
+     "[Q-3823a6ce]"
+  q006 vs q012: max cross 0.882 >= min intra 0.804
+     "[Q-e39f36b0]"
+     "[Q-20a9836f]"
+  q107 vs q108: max cross 0.889 >= min intra 0.813
+     "[Q-3ecae4fd]"
+     "[Q-c9d51752]"
+  q074 vs q075: max cross 0.695 >= min intra 0.622
+     "[Q-a65e679d]"
+     "[Q-7e119fae]"
+  q015 vs q026: max cross 0.672 >= min intra 0.602
+     "[Q-7ca42825]"
+     "[Q-45967aa8]"
+  q013 vs q028: max cross 0.722 >= min intra 0.652
+     "[Q-cf887788]"
+     "[Q-598d67fb]"
+  q026 vs q027: max cross 0.669 >= min intra 0.602
+     "[Q-45967aa8]"
+     "[Q-ad8f4c78]"
+  q072 vs q073: max cross 0.799 >= min intra 0.733
+     "[Q-041dacd3]"
+     "[Q-4af661c5]"
+  q110 vs q119: max cross 0.763 >= min intra 0.699
+     "[Q-3ae0b659]"
+     "[Q-b109f120]"
+  q091 vs q141: max cross 0.806 >= min intra 0.745
+     "[Q-9a85a099]"
+     "[Q-5ff5fa01]"
+  q107 vs q109: max cross 0.873 >= min intra 0.813
+     "[Q-0c57e300]"
+     "[Q-ca1680fc]"
+  q022 vs q023: max cross 0.816 >= min intra 0.757
+     "[Q-771a0a64]"
+     "[Q-4c65ca75]"
+  q078 vs q080: max cross 0.719 >= min intra 0.661
+     "[Q-b836c372]"
+     "[Q-d72d24f3]"
+  q109 vs q140: max cross 0.920 >= min intra 0.863
+     "[Q-ca1680fc]"
+     "[Q-9063fa47]"
+  q006 vs q021: max cross 0.858 >= min intra 0.804
+     "[Q-f08b1a2b]"
+     "[Q-537cae52]"
+  q086 vs q087: max cross 0.944 >= min intra 0.890
+     "[Q-7477f748]"
+     "[Q-dd42cbda]"
+  q026 vs q142: max cross 0.652 >= min intra 0.602
+     "[Q-45967aa8]"
+     "[Q-1d4f24c9]"
+  q046 vs q096: max cross 0.801 >= min intra 0.752
+     "[Q-a4f1fa30]"
+     "[Q-29aba4bd]"
+  q056 vs q058: max cross 0.704 >= min intra 0.657
+     "[Q-53bfd506]"
+     "[Q-e3bf65b2]"
+  q107 vs q112: max cross 0.860 >= min intra 0.813
+     "[Q-3ecae4fd]"
+     "[Q-cf214f7b]"
+  q109 vs q112: max cross 0.908 >= min intra 0.863
+     "[Q-ca1680fc]"
+     "[Q-f8e91412]"
+  q040 vs q133: max cross 0.683 >= min intra 0.644
+     "[Q-6aedca10]"
+     "[Q-ddcf41ac]"
+  q041 vs q095: max cross 0.766 >= min intra 0.727
+     "[Q-2e1c9452]"
+     "[Q-55d64103]"
+  q030 vs q031: max cross 0.784 >= min intra 0.757
+     "[Q-4e3c0bc2]"
+     "[Q-cae24653]"
+  q091 vs q092: max cross 0.715 >= min intra 0.692
+     "[Q-9a85a099]"
+     "[Q-07a4ceba]"
+  q014 vs q028: max cross 0.771 >= min intra 0.750
+     "[Q-bfbb5b18]"
+     "[Q-598d67fb]"
+  q015 vs q142: max cross 0.916 >= min intra 0.898
+     "[Q-8534ffec]"
+     "[Q-1d4f24c9]"
+  q042 vs q096: max cross 0.770 >= min intra 0.752
+     "[Q-db1a22d0]"
+     "[Q-29aba4bd]"
+  q107 vs q140: max cross 0.829 >= min intra 0.813
+     "[Q-0c57e300]"
+     "[Q-9063fa47]"
+  q042 vs q095: max cross 0.795 >= min intra 0.780
+     "[Q-d7fe3e70]"
+     "[Q-fc755edc]"
+  q041 vs q096: max cross 0.740 >= min intra 0.727
+     "[Q-2e1c9452]"
+     "[Q-29aba4bd]"
+  q039 vs q133: max cross 0.729 >= min intra 0.717
+     "[Q-62631b75]"
+     "[Q-34301651]"
+  q017 vs q094: max cross 0.877 >= min intra 0.866
+     "[Q-76399b13]"
+     "[Q-3823a6ce]"
+  q103 vs q139: max cross 0.845 >= min intra 0.840
+     "[Q-c9c174c8]"
+     "[Q-8b6e741a]"
+
+warm cache (every other phrasing cached):
+  t=0.80 all                  correct 0.53 wrong 0.29 miss 0.18
+  t=0.80 look-alike families  correct 0.54 wrong 0.34 miss 0.13
+  t=0.80 no look-alike        correct 0.49 wrong 0.00 miss 0.51
+  t=0.85 all                  correct 0.40 wrong 0.23 miss 0.37
+  t=0.85 look-alike families  correct 0.43 wrong 0.26 miss 0.31
+  t=0.85 no look-alike        correct 0.18 wrong 0.00 miss 0.82
+  t=0.90 all                  correct 0.23 wrong 0.15 miss 0.61
+  t=0.90 look-alike families  correct 0.25 wrong 0.18 miss 0.57
+  t=0.90 no look-alike        correct 0.11 wrong 0.00 miss 0.89
+
+421 wrong hits: 366 from declared look-alikes, 148 although the right question was already cached
+70 (run, question) cases where the question was never written to the cache
+
+wrote results/h200_149_quick/hard_negatives/
+<<< [baseline/hard_negatives] rc=0  7 s
+
+>>> [baseline/plots] 2026-12-18 00:00:20  /home/rkarmakar/safecache-smoke/.venv/bin/python -m scripts.make_plots --results results/h200_149_quick/cuda_fp32_torch --hn results/h200_149_quick/hard_negatives
+using results/h200_149_quick/cuda_fp32_torch/2026-12-17_235950_baseline_summary.csv
+wrote results/h200_149_quick/cuda_fp32_torch/figures/1_threshold_sweep.png
+wrote results/h200_149_quick/cuda_fp32_torch/figures/2_precision_vs_coverage.png
+wrote results/h200_149_quick/cuda_fp32_torch/figures/3_query_outcomes.png
+wrote results/h200_149_quick/cuda_fp32_torch/figures/4_time_saved.png
+wrote results/h200_149_quick/cuda_fp32_torch/figures/5_latency_breakdown.png
+wrote results/h200_149_quick/cuda_fp32_torch/figures/8_hit_score_distribution.png
+wrote results/h200_149_quick/cuda_fp32_torch/figures/6_similarity_distributions.png
+wrote results/h200_149_quick/cuda_fp32_torch/figures/7a_heatmap_worst_pair.png
+wrote results/h200_149_quick/cuda_fp32_torch/figures/7b_heatmap_quarter_vs_ytd.png
+wrote results/h200_149_quick/cuda_fp32_torch/figures/9_warm_cache_static.png
+<<< [baseline/plots] rc=0  1 s
+==================== stage baseline OK in 0 min 56 s
+
+==================== stage profile  2026-12-18T00:00:22+00:00  (GPU: 0 MB used, 0% busy)
+
+>>> [profile/profile] 2026-12-18 00:00:22  /home/rkarmakar/safecache-smoke/.venv/bin/python -m scripts.profile_hit_path --config configs/_run_h200_149_quick.yaml --device cuda:0 --judge-model Qwen/Qwen2.5-1.5B-Instruct --out results/h200_149_quick/profile --queries 100 --encoder-batches 1 32 --judge-quants none nf4 --judge-batches 1 16
+peaks: {"matmul_fp32_tflops": 51.28507413115084, "matmul_bf16_tflops": 801.140483564534, "copy_bandwidth_gbs": 4194.700872021795}
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 42758.85it/s]
+/home/rkarmakar/safecache-smoke/.venv/lib/python3.12/site-packages/torch/profiler/profiler.py:272: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+USDT:2026-12-18 00:00:30 790508:790508 ActivityProfilerController.cpp:415] profiler_start
+USDT:2026-12-18 00:00:30 790508:790508 ActivityProfilerController.cpp:455] profiler_stop
+embed fp32: p50 embed 7.75 ms, lookup 0.239 ms, hits 69/100
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 35133.74it/s]
+USDT:2026-12-18 00:00:40 790508:790508 ActivityProfilerController.cpp:415] profiler_start
+USDT:2026-12-18 00:00:40 790508:790508 ActivityProfilerController.cpp:455] profiler_stop
+embed bf16: p50 embed 8.85 ms, lookup 0.265 ms, hits 69/100
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  40%|███▉      | 135/338 [00:00<00:00, 1267.15it/s]Loading weights:  83%|████████▎ | 279/338 [00:00<00:00, 1334.11it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1369.31it/s]
+USDT:2026-12-18 00:00:49 790508:790508 ActivityProfilerController.cpp:415] profiler_start
+USDT:2026-12-18 00:00:49 790508:790508 ActivityProfilerController.cpp:455] profiler_stop
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   1%|          | 3/338 [00:00<00:11, 28.76it/s]Loading weights:  19%|█▉        | 64/338 [00:00<00:00, 360.94it/s]Loading weights:  37%|███▋      | 125/338 [00:00<00:00, 466.19it/s]Loading weights:  57%|█████▋    | 191/338 [00:00<00:00, 540.11it/s]Loading weights:  75%|███████▌  | 255/338 [00:00<00:00, 569.61it/s]Loading weights:  93%|█████████▎| 313/338 [00:00<00:00, 512.94it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 485.74it/s]
+USDT:2026-12-18 00:00:54 790508:790508 ActivityProfilerController.cpp:415] profiler_start
+USDT:2026-12-18 00:00:54 790508:790508 ActivityProfilerController.cpp:455] profiler_stop
+wrote results/h200_149_quick/profile
+<<< [profile/profile] rc=0  37 s
+==================== stage profile OK in 0 min 37 s
+
+==================== stage scorer  2026-12-18T00:00:59+00:00  (GPU: 0 MB used, 0% busy)
+
+>>> [scorer/eval_scorers] 2026-12-18 00:00:59  /home/rkarmakar/safecache-smoke/.venv/bin/python -m scripts.eval_scorers --config configs/_run_h200_149_quick.yaml --device cuda:0 --out results/h200_149_quick/scorers
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 41714.73it/s]
+encoded in 3.6s
+fitting family-grouped logistic regression ...
+Plain cosine (baseline)            correct@wrong<=1%: 0.011  @2%: 0.030  @5%: 0.079  best net +0.01s  held-out@5%: 0.082 correct / 0.051 wrong  (13s)
+Mean-centred cosine                correct@wrong<=1%: 0.013  @2%: 0.028  @5%: 0.077  best net +0.01s  (4s)
+ColBERT late interaction           correct@wrong<=1%: 0.002  @2%: 0.016  @5%: 0.063  best net +0.01s  (4s)
+Sparse weighted Jaccard            correct@wrong<=1%: 0.000  @2%: 0.002  @5%: 0.016  best net +0.00s  (4s)
+M3 hybrid, default weights         correct@wrong<=1%: 0.000  @2%: 0.004  @5%: 0.063  best net +0.00s  (4s)
+Cosine + date/period veto          correct@wrong<=1%: 0.042  @2%: 0.075  @5%: 0.126  best net +0.07s  held-out@5%: 0.138 correct / 0.066 wrong  (14s)
+Cosine + date/period/name veto     correct@wrong<=1%: 0.051  @2%: 0.075  @5%: 0.123  best net +0.08s  (5s)

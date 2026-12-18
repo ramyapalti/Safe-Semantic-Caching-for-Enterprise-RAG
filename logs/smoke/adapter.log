@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 54122.73it/s]
+212 phrasings, 1174 swaps (negatives), 0 rewrites (positives)
+212 phrasings, 1174 synthetic minimal pairs, 23 family groups, look-alike labels in training: False
+         lookalike_win  correct@2%  correct@5%  correct@10%  +tslots@2%  +tslots@5%
+sim                                                                                
+adapter          0.582       0.000       0.014        0.085       0.173       0.183
+cosine           0.591       0.024       0.034        0.094       0.173       0.193

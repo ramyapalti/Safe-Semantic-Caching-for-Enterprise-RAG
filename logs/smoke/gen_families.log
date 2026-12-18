@@ -1,0 +1,10 @@
+147 boilerplate lines or paragraphs removed (repeated in 3+ documents)
+90 documents, 14 already used by existing questions; 3 passages selected
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3815.50it/s]
+  2/3 passages, 1 questions kept, 10 s per passage
+  3/3 passages, 1 questions kept, 12 s per passage
+
+kept 1 families with 0 look-alikes (1 questions, 3 phrasings)
+dropped: {'lookalike_duplicate_question': 1, 'lookalike_same_answer': 1, 'duplicate_question': 1, 'refers_to_source': 1}
+slots changed by look-alikes: {}
+wrote /home/rkarmakar/smoke/families.jsonl and /home/rkarmakar/smoke/families.review.md
