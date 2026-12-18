@@ -62,7 +62,7 @@ if [ "${CPU_ONLY:-0}" = 1 ]; then
     "$PY" -c "from huggingface_hub import snapshot_download; snapshot_download('BAAI/bge-m3', local_dir='models/bge-m3', ignore_patterns=['onnx/*', '*.onnx'])"
   fi
   "$PY" -m scripts.run_experiment configs/experiments/*.yaml --cpu-only
-  "$PY" jobs/make_report.py --res "$RES" --logs logs/h200_149 --l4 results/gcp_l4_149 --h200-53 results/h200/cuda_fp32_torch
+  "$PY" jobs/make_report.py --res "$RES" --logs logs/h200_149 --h200-53 results/h200/cuda_fp32_torch
   "$PY" jobs/export_dashboard.py --res "$RES" --logs logs/h200_149
   echo "report: $RES/report/REPORT.md   dashboard: $RES/dashboard/index.html"
   exit 0
@@ -405,7 +405,7 @@ stage_cachebench() {
 }
 
 stage_report() {
-  step report "$PY" jobs/make_report.py --res "$RES" --logs "$LOGS" --l4 results/gcp_l4_149 --h200-53 results/h200/cuda_fp32_torch
+  step report "$PY" jobs/make_report.py --res "$RES" --logs "$LOGS" --h200-53 results/h200/cuda_fp32_torch
 }
 
 stage_dashboard() {

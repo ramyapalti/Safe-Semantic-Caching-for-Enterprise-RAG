@@ -1,10 +1,13 @@
-# HPML Final Project: SafeCache, a Safe Semantic Cache in Front of RAG
+# HPML Final Project : SafeCache, a Safe Semantic Cache for Enterprise-RAG
 
 > **Course:** COMS 6998 High Performance Machine Learning, Columbia University
 > **Semester:** Fall 2026
 > **Instructor:** Dr. Kaoutar El Maghraoui
 
-SafeCache sits in front of a retrieval-augmented generation (RAG) pipeline. When a new question means the same as one already answered, it returns the saved answer and skips retrieval and generation. The risk is a **wrong hit**: a question that looks similar but asks something different (another year, product or metric) receives another question's answer. Every result is therefore reported as **correct hits at a fixed budget of wrong hits** (1%, 2% or 5% of queries), together with the latency, memory and GPU cost of reaching it.
+A retrieval-augmented generation (RAG) pipeline takes seconds to answer a question, as a large language model has to read the retrieved documents and write the answer. In an enterprise, users often ask the same thing in different words ("What was Q3 revenue?", "How much did we earn in Q3?"), and each time the full cost is paid again.
+
+SafeCache sits in front of the RAG pipeline. When a new question means the same as one already answered, it returns the saved answer in milliseconds and skips retrieval and generation.
+The risk is a **wrong hit**: a question that looks similar but asks something different (another year, product or metric) receives another question's answer. Every result is therefore reported as **correct hits at a fixed budget of wrong hits** (1%, 2% or 5% of queries), together with the latency, memory and GPU cost of reaching it.
 
 ---
 
@@ -12,19 +15,17 @@ SafeCache sits in front of a retrieval-augmented generation (RAG) pipeline. When
 
 - **Team ID:** 7
 - **Members:**
-  - Ramyasri Palti (`<UNI>`, GitHub: [@ramya-rp3402](https://github.com/ramya-rp3402)): scorer families, LLM judge and its precision/backend sweep, blend and band policies, branch merge (`judge` branch)
-  - Shubham Anil Varma (`<UNI>`, GitHub: `<@handle>`): warm-cache ablation, automatic look-alike check, cold cache, cache capacity and eviction, spot checks (`sv-main` branch)
-  - `<Full Name>` (`<UNI>`, GitHub: [@starship204](https://github.com/starship204)): data pipeline, slot rules and verifiers, cosine indices, prompt variants, adapter research track (`pipeline` branch)
-  - Rishabh Karmakar (`<UNI>`, GitHub: `<@handle>`): H200 runs and orchestration, profiling, report and dashboard export (`h200_testing_1512` branch)
+  - Ramyasri Palti (`rp3402`, GitHub: [@ramyapalti](https://github.com/ramyapalti)): Warm cache experiment scripts for Scorer families, LLM judge and its precision/backend sweep, blend and band policies for Judge Gate
+  - Shubham Anil Varma (`sv2918`, GitHub: [@shubham17varma](https://github.com/shubham17varma): Warm-cache ablation, Automatic look-alike check, Cold cache, cache capacity and eviction policies, spot checks 
+  - Vlad Pyltsov (`vp2517`, GitHub: [@starship204](https://github.com/starship204)): Data pipeline, Question-answers extraction, slot rules and verifiers, cosine indices, prompt variants, adapter research track
+  - Rishabh Karmakar (`rck2151`, GitHub: [@rishabh-karmakar](https://github.com/rishabh-karmakar)): H200 runs and orchestration, profiling, report and dashboard export, Interactive dashboard
 
-Where every file came from: [docs/BRANCH_SUMMARY.md](docs/BRANCH_SUMMARY.md).
 
 ### Contribution Statements
 
-*Each member writes their own statement: 2 to 4 sentences, in their own words, on what they built or measured, which files, and which workflow steps they led. Course staff ask questions about it at the presentation. The facts listed below each slot come from the commit history and are only there to help you cite your own work.*
-
-- **Ramyasri Palti:** `<statement, written by Ramyasri>`
-  - *Facts to cite:* `judge` branch; `src/safecache/{judge,scorer,m3,frames}.py`, `scripts/{eval_judge_canon,canon_heldout,eval_canon_variants,eval_canon_floor,eval_judge_bands,scorer_registry}.py`; experiments W0–W2, W4, W5; merge into `gpu-pipeline`.
+- **Ramyasri Palti:** 
+  - Worked on warm cache experiment scripts and plots for Scorer families, LLM Judge and its precision/backend sweep, Blend and Band policies for Judge Gate `src/safecache/{judge,scorer,m3,frames}.py`, `scripts/{eval_judge_canon,canon_heldout,eval_canon_variants,eval_canon_floor,eval_judge_bands,scorer_registry}.py`;
+ experiments W0–W2, W4, W5
 - **Shubham Anil Varma:** `<statement, written by Shubham>`
   - *Facts to cite:* `sv-main` branch (15 commits as author, 8 as co-author); `scripts/{warm_ablation,cache_capacity,end_to_end,cold_cache,generate_paraphrases}.py`, `src/safecache/lookalikes.py`, `h200/`; experiments W6, C1–C3.
 - **`<Full Name>` (starship204):** `<statement, written by starship204>`
@@ -37,80 +38,164 @@ Where every file came from: [docs/BRANCH_SUMMARY.md](docs/BRANCH_SUMMARY.md).
 | Item | Link |
 | --- | --- |
 | GitHub repository | [ramyapalti/Safe-Semantic-Caching-for-Enterprise-RAG](https://github.com/ramyapalti/Safe-Semantic-Caching-for-Enterprise-RAG) (public copy of the private development repository [Sentarian/Safe-Semantic-Caching-for-RAG](https://github.com/Sentarian/Safe-Semantic-Caching-for-RAG), branch `gpu-pipeline`) |
-| Experiment-tracking dashboard (public) | W&B: `<https://wandb.ai/<team>/safecache-hpml>`; static export: [`results/h200_149/dashboard/index.html`](results/h200_149/dashboard/index.html) |
+| Experiment-tracking dashboard (public) | W&B: [https://forge.coreweave.com/wandb/rck2151-columbia-university/safecache-hpml](https://forge.coreweave.com/wandb/rck2151-columbia-university/safecache-hpml); static export: [`results/h200_149/dashboard/index.html`](results/h200_149/dashboard/index.html) |
 | Final report | [`deliverables/Team7_HPML_Final_Report.pdf`](deliverables/) |
 | Final presentation | [`deliverables/Team7_HPML_Final_Presentation.pptx`](deliverables/) |
 | Full results report (every table) | [`results/h200_149/report/REPORT.md`](results/h200_149/report/REPORT.md) |
 | Every command / experiment map / code walkthrough | [COMMANDS.md](COMMANDS.md) · [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) · [docs/CODE_STRUCTURE.md](docs/CODE_STRUCTURE.md) |
 
-The report and presentation in `deliverables/` are the same files uploaded to CourseWorks.
 
 ---
 
 ## 1. Problem Statement
 
-**Workload and system.** The project targets **inference**: the request path of a RAG question-answering service over internal market and pricing documents. A semantic cache placed in front of retrieval and generation answers a repeated question from a store of earlier answers instead of running the full pipeline. A miss costs the full RAG call (taken as 3 s per query in the time-saved numbers).
+The project targets **inference** in a RAG question-answering service over enterprise documents, where the bottleneck is the inference latency of the RAG pipeline.
 
-**Why it matters.** Users rephrase the same question many ways, so exact-match caching misses most repeats. Embedding similarity catches rephrasings but also matches look-alike questions that differ only in a year, product or metric, and those wrong hits return a confidently wrong answer. The project's goal is to serve more correct hits within a fixed wrong-hit budget, and to keep the extra checks cheap enough in latency and GPU memory to stay worth it on the request path.
-
-`<Team: add one sentence naming the bottleneck you set out to address, from Section 3.>`
+Every RAG answer takes seconds, because a large language model has to read the retrieved documents and write the answer (11.4 s at the median over our 460 phrasings, [summary](results/rag_pipeline/summary.json)). Users often ask the same question in different words, and each time the full pipeline runs again on the GPU. Instead, a semantic cache in front of retrieval and generation answers a question that means the same as one answered earlier by returning the saved answer in milliseconds, without running the full pipeline.
+The project's goal is to serve more correct hits within a fixed wrong-hit budget, while keeping the latency and GPU memory added by the verification checks small relative to the RAG call that each hit avoids.
 
 ---
 
 ## 2. Model and Setup
 
 - **Models:**
-  - **Encoder:** BAAI/bge-m3 (568M parameters; dense, sparse and ColBERT heads), fp32 baseline.
-  - **LLM judges:** Qwen3-0.6B / 1.7B / 4B / 8B and Qwen2.5-3B-Instruct. Main judge: Qwen3-4B.
-  - **Learned scorer:** logistic regression over similarity and slot features (`src/safecache/scorer.py`).
-- **Frameworks:** PyTorch 2.12.1, Hugging Face transformers 5.24.0, sentence-transformers 6.3.0, bitsandbytes 0.51.0 (int8/nf4), vLLM 0.34.0 (fp16/fp8/AWQ/GPTQ, separate environment), FAISS 1.16.0, scikit-learn 1.9.1. Pinned in [`requirements.txt`](requirements.txt) and [`requirements-vllm.txt`](requirements-vllm.txt).
-- **Dataset** (team-built, 2.6 MB; not in this public copy, see the last point):
+  - **Encoder:** BAAI/bge-m3 (568M parameters, dense, sparse and ColBERT heads), fp32 baseline.
+  - **LLM judges:** Qwen3-0.6B / 1.7B / 4B  / 8B and Qwen2.5-3B-Instruct. 
+  - **Learned scorer:** logistic regression, 8 features (dense and centred cosine, 3 sparse-match scores, 2 slot-conflict flags, length ratio), 9 parameters (`src/safecache/scorer.py`).
+- **Frameworks:** PyTorch 2.12.1, Hugging Face transformers 5.24.0, sentence-transformers 6.3.0, bitsandbytes 0.51.0 (int8/nf4), vLLM 0.34.0 (fp16/fp8/AWQ/GPTQ), FAISS 1.16.0, scikit-learn 1.9.1. Pinned in [`requirements.txt`](requirements.txt) and [`requirements-vllm.txt`](requirements-vllm.txt).
+- **Dataset** ([`data/processed/`](data/processed/), 2.6 MB):
   - 149 canonical questions over the document corpus, each with a prepared answer and its source documents.
-  - 311 paraphrases (460 phrasings in all), grouped into 74 look-alike families: questions that differ only in a detail (`miss_answers_149.jsonl`).
+  - 311 paraphrases (460 phrasings in all), grouped into 74 look-alike families (questions that differ only in a detail)([`miss_answers_149.jsonl`](data/processed/miss_answers_149.jsonl)).
   - Five shuffled 460-query streams (`bench149_seed{0..4}.jsonl`).
-  - **Not in this public copy.** The questions, answers and source documents come from paid market reports and e-mails, so they cannot be published. [`data/mock/`](data/mock/) has the same files, fields, sizes and structure, with every company, person and number invented ([`scripts/make_mock_data.py`](scripts/make_mock_data.py)). The results in this README were measured on the real data. In `results/` and `logs/`, every real question, answer and report line is replaced by a code such as `[Q-1a2b3c4d]` (`Q` question, `A` answer, `D` report text, `F` a slot value extracted from a question); the same string has the same code in every file, and every number is unchanged.
-- **Changes from upstream:** none to the models. Everything in `src/safecache/` and `scripts/` is our own code. The judge reads P(Yes) from one forward pass instead of generating text.
+  - **Note**: The raw source documents and dataset folder are not committed as it is sensitive data. Instead, the repository includes [`data/mock/`](data/mock/), which has the same files and structure filled with invented data, for reviewing the format and running every script.
+- **Changes from upstream:** The models and libraries are used unmodified. RAG pipeline is untouched as the safe cache sits before the RAG pipeline.
 - **Hardware:**
   - 1× NVIDIA H200 (shared card), driver 580.173.02, CUDA 13.0, Python 3.12.
-  - Earlier sweeps ran on a GCP L4 ([`results/gcp_l4_149/`](results/gcp_l4_149/)).
-  - Development and CPU replays ran on an Apple M-series laptop.
 
-### 2.1 Request path
+### 2.1 Workloads and evaluation
 
-1. Embed the query with BGE-M3.
-2. Cosine search over the cached questions; keep the **top-k** candidates (k = 3 in both baselines).
-3. Checks on the candidates, depending on the setup:
-   - **slot rules**: drop a candidate whose year, month, quarter, number or name differs;
-   - **learned scorer**;
-   - **look-alike check**;
-   - **LLM judge**.
-4. Access and document-version re-check, then serve the answer or miss.
-
-A miss runs RAG and stores the new answer. The code walkthrough follows this path: [docs/CODE_STRUCTURE.md](docs/CODE_STRUCTURE.md).
-
-### 2.2 Protocols
-
-**Warm cache (Baseline 1).**
+**Warm cache.**
 - **Cache contents:** filled before any query with all 149 canonical questions.
-- **Queries:** the 311 paraphrases; each has exactly one correct cached entry.
+- **Queries:** the 311 paraphrases, each has exactly one correct cached entry.
 - **Held-out evaluation:**
   - The 74 look-alike families are split into 5 folds.
-  - For every wrong-hit budget, each setup's settings (thresholds, blend weight, band edges) are chosen on 4 folds and scored on the 5th, rotating through all 5.
-  - A family never appears in both the tuning and the scoring folds.
+  - For every wrong-hit budget, each setup's settings are chosen on 4 folds and scored on the 5th, rotating through all 5.
 - **Reported numbers:** correct hits and wrong hits as % of all 311 queries, plus judge calls per query.
 - **Experiments:** W0–W6 in [`configs/experiments/`](configs/experiments/).
 
-**Cold cache (Baseline 2).**
-- **Cache contents:** empty at the start. Every miss runs (simulated) RAG and stores the question with its answer, so later queries can hit it.
+**Cold cache.**
+- **Cache contents:** empty at the start. Every miss runs RAG and stores the question with its answer. The RAG call is simulated.
 - **Workloads:**
-  - **bench:** the five 460-query streams; every phrasing once, in shuffled order.
-  - **zipf:** 5,000 queries with Zipf popularity and shifts over time. The cache may hold only 10%, 25% or 50% of the questions, with eviction (LRU, LFU, GDSF and group-aware GDSF). Scores are counted after the first 1,000 queries.
-- **Where settings come from:** thresholds for the judge setups were picked on the warm cache (5% cap, or 2% for `judge4B@2%`), so the cold streams are not used to tune them. The plain-cosine baseline (C0) is a threshold sweep.
-- **Spot checks:** optionally run the full RAG pipeline on a served hit, either at random (2%), when the best candidate is "sure but alone", or when the judge is unsure. This catches wrong answers at the cost of extra full calls.
+  - **bench:** the five 460-query streams. Every phrasing once, in shuffled order.
+  - **zipf:** 5,000 queries in which a few questions are asked far more often than the rest, and the popular questions change three times during the run. The cache has room for only 10%, 25% or 50% of the 149 questions, so it must evict entries when full. The first 1,000 queries warm the cache up and are not scored.
 - **Reported numbers:** correct and wrong hits as % of all queries, judge calls per query, % spot-checked, and time saved per query.
 - **Experiments:** C0–C3.
 
-### 2.3 Judge score, blend and band
+---
+
+## 3. Baseline, Bottleneck and Optimizations
+
+| Step | Section |
+| --- | --- |
+| 01 Baseline | 3.1 |
+| 02 Measure | 3.2 |
+| 03 Bottleneck | 3.3 |
+| 04 Hypotheses and 05 Optimizations | 3.4 |
+| 06 Re-measure | 4 |
+| 07 Correctness and quality | 8.1 |
+| 08 Explain the result | 8.2 |
+
+### 3.1 Baseline (01)
+
+We have two baselines, one for the warm cache and one for the cold cache (Section 2.1). Both embed the query with BGE-M3, take the top-3 cached questions by **plain cosine similarity**, and serve the best one if its similarity is above a threshold. In every setup, a hit is served only after re-checking access rights and the document version, and a miss runs RAG and stores the new answer ([code walkthrough](docs/CODE_STRUCTURE.md)).
+
+**Baseline 1, warm cache** ([`w0_baseline_cosine_top3.yaml`](configs/experiments/w0_baseline_cosine_top3.yaml)):
+
+| Wrong-hit budget | Correct hits | Wrong hits | Judge calls / query |
+| --- | --- | --- | --- |
+| 1% | 19.9% | 1.6% | 0 |
+| 2% | 29.3% | 2.9% | 0 |
+| **5%** | **56.3%** | **5.1%** | 0 |
+
+**Baseline 2, cold cache** (460-query streams, 5 seeds, [`c0_baseline_cosine_top3.yaml`](configs/experiments/c0_baseline_cosine_top3.yaml)):
+
+| Cosine threshold | Correct hits | Wrong hits | Note |
+| --- | --- | --- | --- |
+| 0.87 | 18.1% | 13.8% | the threshold whose result the improved cold setups are compared against |
+| 0.95 | 4.7% | 2.7% | highest correct within a 5% wrong budget |
+| 0.98 | 0.2% | 0.0% | highest correct within a 2% wrong budget |
+
+The improved cold setups ran on 3 of the 5 streams (seeds 0–2), so Section 4 compares them with cosine at 0.87 over the same 3: 18.4% correct, 13.3% wrong.
+
+### 3.2 Measure
+
+| Metric | Definition | Where |
+| --- | --- | --- |
+| Correct hits | % of all queries answered from the cache with the right answer | every experiment |
+| Wrong hits | % of all queries answered from the cache with another question's answer, held to a 1%, 2% or 5% budget | every experiment |
+| Judge calls per query | Forward passes of the judge per query; the judge's cost on the request path | W2, W5, C1, C2 |
+| Hit-path latency | Per stage: embed, cosine lookup, access re-check; p50/p95/p99 over 200 warm-cache queries | `scripts/profile_hit_path.py` |
+| Judge latency and throughput | Time to score one (query, candidate) pair at batch 1, p50/p99 (= time to first token), and throughput in pairs scored per second at batch 1–64, for each model, precision and backend | `scripts/eval_judge_canon.py`, `scripts/profile_hit_path.py` |
+| GPU memory | `torch.cuda.max_memory_allocated` peak and weight size per judge precision; `nvidia-smi` every second over the whole run | `results/h200_149/profile/peaks.json`, `logs/h200_149/gpu_monitor.csv` |
+| Lookup scaling | Top-5 search time vs cache size (10k–1M vectors), FAISS CPU vs torch GPU, fp32/tf32/bf16/fp16 | `scripts/bench_scaling.py` |
+| Encoder throughput | BGE-M3 texts/s vs batch size and precision | `scripts/bench_scaling.py` |
+| Cold live latency | Embedding, search and judge time per request on the live replay, with real judge calls | `scripts/cold_cache.py --stages timing,live` |
+| Achieved FLOP/s and bandwidth | Roofline points for the encoder and the judge against measured peak matmul and copy rates | `scripts/profile_hit_path.py` |
+
+**How it is measured.**
+- Each stage is timed with `time.perf_counter`, with `torch.cuda.synchronize()` before reading the clock so GPU work is counted. Warm-up passes run before timing.
+- Percentiles come from 200–300 samples per cell.
+- `torch.profiler` traces for one embedding and one judge forward pass per precision are in [`results/h200_149/profile/traces/`](results/h200_149/profile/traces/) (open in https://ui.perfetto.dev); op tables in `results/h200_149/profile/ops_*.txt`.
+- The H200 was shared with other jobs. Each stage records GPU use before it starts, and the report subtracts it.
+
+**RAG pipeline without the cache** (460 phrasings, one at a time, `<model and hardware>`): end to end p50 11.4 s, p95 20.2 s, p99 27.1 s (3.6–31.8 s); first token p50 4.9 s, p95 12.5 s; about 110 words per answer ([summary.json](results/rag_pipeline/summary.json)).
+
+**Profile of the baseline (H200):**
+
+| What | Value | Source |
+| --- | --- | --- |
+| Hit path, encoder fp32, batch 1 (p50) | embed 7.66 ms, lookup 0.23 ms, re-check 0.02 ms, **total hit 7.91 ms** | [REPORT §12](results/h200_149/report/REPORT.md#12-profiling-where-the-time-goes) |
+| Judge Qwen3-4B, HF fp16, batch 1 | p50 20.7 ms, p99 62.5 ms, 199 pairs/s, peak 8.6 GB (weights 8.0 GB) | [REPORT §13](results/h200_149/report/REPORT.md#13-baseline-vs-optimized-readme-section-4-slides-9-11) |
+| Judge Qwen2.5-1.5B, HF fp16 (profiler run), batch 1 / 64 | 43.8 ms / 131.2 ms per batch; 23 / 488 pairs/s | [REPORT §12](results/h200_149/report/REPORT.md#12-profiling-where-the-time-goes) |
+| Cold live, Qwen3-4B HF bf16, per request (p50 / p99) | embed 6.9 / 9.6 ms; top-5 search over 100k entries 0.21 / 0.22 ms; judge per prompt 24.8 / 60.7 ms; both prompts per candidate 50.3 / 126.4 ms; peak 11.3 GB | `results/h200_part3/2026-12-15_233245_hf-bf16/timing.json` |
+| Lookup, top-5, batch 1 (p50) | torch GPU: 0.15 ms (10k), 0.27 ms (100k), 1.15 ms (1M) | `tables/scaling_search.csv` |
+| Encoder throughput, batch 512 (fp32 / tf32) | 1,885 / 7,610 texts/s; batch 1 ≈ 123 texts/s | `tables/scaling_embed.csv` |
+| Measured peaks on this card | matmul 51 TFLOP/s fp32, 801 TFLOP/s bf16; copy 4,203 GB/s | [REPORT §12](results/h200_149/report/REPORT.md#12-profiling-where-the-time-goes) |
+| Achieved, batch 1 | encoder fp32 4.0 TFLOP/s; judge (1.5B) fp16 12.0 TFLOP/s, 70.5 GB/s of weights | [REPORT §12](results/h200_149/report/REPORT.md#12-profiling-where-the-time-goes) (roofline) |
+| GPU use over the full run | mean utilization 11–32% per stage, peak memory 19.2 GB | [REPORT §2](results/h200_149/report/REPORT.md#2-gpu-use-over-the-run) |
+
+Figures: [hit path](results/h200_149/report/figures/profile_hit_path.png), [roofline](results/h200_149/report/figures/profile_roofline.png), [GPU timeline](results/h200_149/report/figures/gpu_timeline.png), [cold latency](results/h200_149/cold/c3_judge_precision_latency/plots/cold_latency.png).
+
+### 3.3 Bottleneck (03)
+
+The bottleneck of the workload is the inference latency of the RAG pipeline. A RAG answer takes 11.4 s at the median, while a cache hit takes 7.91 ms, so every correct hit saves one full RAG call.
+
+The bottleneck of the SafeCache baseline is answer quality at a fixed wrong-hit budget. The baseline needs very little compute, but it can answer only a few queries safely, so the task is to raise correct hits while adding as little GPU compute as possible. Plain cosine cannot tell paraphrases apart from look-alike questions, so raising the cutoff removes correct hits along with wrong ones.
+
+Evidence: [3.2 profile table](#32-measure), [REPORT §12](results/h200_149/report/REPORT.md#12-profiling-where-the-time-goes), [hit path](results/h200_149/report/figures/profile_hit_path.png), [roofline](results/h200_149/report/figures/profile_roofline.png), [GPU timeline](results/h200_149/report/figures/gpu_timeline.png).
+
+### 3.4 Hypotheses and Optimizations
+
+Optimizations 1, 2, 3, 6 and 7 target the quality bottleneck mentioned above. Optimization 3 adds the LLM judge, which raises quality but also adds GPU cost. Optimizations 4 and 5 lower the judge's cost, and optimization 9 lowers the encoder's cost.
+
+**Measured effect** is for Qwen3-4B, warm cache, top-3 unless noted.
+
+| # | Hypothesis | Optimization  | Target metric | Predicted effect | Measured effect |
+| --- | --- | --- | --- | --- | --- |
+| 1 | • Most wrong hits are look-alikes that differ in one detail (year/number/ name). An exact check on these details can reject them without a model | Slot rules drop a candidate whose time period, date, number, product, company, region or price basis differs from the query (`src/safecache/verify.py`) | • correct hits at a fixed wrong budget<br>• no added latency | • Fewer wrong hits at the same threshold, so more correct hits fit in each budget<br>• No measurable added latency | • Warm: correct @2% 29.3 → 49.8%, @5% 56.3 → 69.5%<br>• Cold: wrong 13.3 → 3.6% at the same threshold (correct 18.4 → 22.4%) |
+| 2 | Cosine score barely changes when one word differs (Q3 vs Q4), but word-level signals and a cross-encoder can catch it | Other scorer families: learned LR, ColBERT, sparse term overlap, cross-encoder, centred cosine (14 scorers compared in experiment W1) | correct hits at a fixed wrong budget | More correct hits than cosine at each budget. The learned scorer that combines cosine, sparse and slot-conflict features gives the most correct hits | • Best without the judge: cosine+slots: 49.8% @2%, 69.5% @5%<br>• Learned LR+slots: 43.7% @2%, 65.3% @5% |
+| 3 | An LLM that reads both questions together can judge whether they have the same meaning. Combining its P(Yes) with the scorer uses both signals | LLM judge (Qwen3-4B) on the top-3 candidates. Its P(Yes) is averaged with the scorer's score (blend) (W2) | • correct hits at a fixed wrong budget<br>• Judge calls per query  | A large gain in correct hits at every budget, at a cost of one to three judge calls per query | • Warm, cosine+slots + judge (blend): @1% 57.6%, @2% **75.6%**, @5% **83.3%**, 1.7 calls / query<br>• Cold: 55.2% correct, 3.5% wrong, 0.91 calls (cosine + judge without slots: 51.7% / 5.6%) |
+| 4 | • Lower precision stores fewer bytes per weight, which cuts GPU memory<br>• int8 and fp8 run on faster tensor cores, which should cut latency<br>• At batch 1 the judge is limited by per-call overhead, so a serving engine with less overhead cuts latency | Judge precision and serving backend: HF int8 / nf4, AWQ, vLLM fp8 / fp16 (W4) | • GPU memory<br>• judge latency<br>• throughput<br>• quality must hold | • int8 and nf4 cut memory 2–3×<br>• int8 cuts batch-1 latency by up to 2×<br>• vLLM cuts batch-1 latency several-fold<br>• Correct hits within about 2 percentage points of the fp16 judge | • HF nf4: peak memory 8.6 → 3.2 GB (2.7× less), p50 40.4 ms (2× slower than fp16)<br>• HF int8: p50 125 ms (6× slower than fp16)<br>• vLLM fp16: p50 20.7 → 7.5 ms (2.8×)<br>• vLLM fp8: 3.3× pairs/s<br>• Correct @2% from 1.9 percentage points lower to 1.0 higher than fp16, across the quantized judges<br>• Cold: judge time per candidate (both prompts) p50 50.3 → 22.8 ms (HF bf16 → vLLM fp16) |
+| 5 | The judge is needed only when the scorer is unsure | Band instead of blend: The judge is asked only when the scorer is unsure (W5) | judge calls per query | Half or fewer judge calls per query, with a small loss of correct hits | • Calls / query 1.70 (blend) → 1.17 at 1%, 0.96 at 2% and 0.32 at 5%<br>• Correct 57.6 → 58.8% @1%, 75.6 → 60.5% @2%, 83.3 → 73.6% @5%<br>• Warm only, not run on the cold cache |
+| 6 | Blocking candidates whose cached look-alikes have a different answer prevents wrong hits | Automatic look-alike check (`src/safecache/lookalikes.py`, W6) | wrong hits from look-alike families | Fewer wrong hits, so more correct hits within each budget, without a judge | • Warm (learned scorer + slots, no judge): 30.6 → 38.7% @2%, 53.5 → 59.8% @5%<br>• With the true families (upper bound): 83.9% @2%, 91.5% @5%<br>• Cold: 30.5% correct, 4.2% wrong (cosine+slots: 22.4% / 3.6%) |
+| 7 | Re-running RAG on the hits the cache is least sure of catches wrong answers before they are served | Spot checks in the cold cache (C2) | wrong hits served | Fewer wrong hits, at the cost of fewer hits served, since a re-run query counts as a miss | • Cosine+slots + judge: wrong 3.7 → 1.2% with "judge unsure" spot checks (15.7% of queries re-run)<br>• Correct 55.5 → 42.8% (top-5) |
+| 8 | When the cache is full, keeping frequently asked, costly answers, with no single answer filling the cache, saves the most | Cold cache with a size limit: it holds only 15, 37 or 74 entries (10%, 25% or 50% of the 149 questions), and an eviction policy picks the entry to drop when it is full. Group-aware GDSF is compared with LRU, LFU and others (C2) | correct hits when the cache is full | Group-aware GDSF serves more correct hits than LRU or LFU at the same capacity | • Cold (zipf workload, learned scorer + slots + look-alike check), correct (wrong) at 15 / 37 / 74 entries<br>• LRU: 33.0% (0.5%) / 51.5% (1.3%) / 65.8% (1.6%)<br>• LFU: 41.2% (0.2%) / 55.3% (2.5%) / 68.6% (2.6%)<br>• Group-aware GDSF: 42.3% (0.5%) / 55.8% (0.9%) / 68.2% (1.5%)<br>• [Plot](results/h200_149/report/figures/c2_capacity_spotchecks_plots_cold_policies_scorer_slots_family_auto.png) |
+| 9 | bf16/tf32 tensor cores should speed up the encoder at large batches, where it is compute-bound. A GPU search should stay fast as the cache grows, unlike FAISS on the CPU | Encoder precision bf16 / tf32, GPU lookup instead of FAISS CPU (profile, scaling) | • hit-path latency<br>• encoder throughput | • bf16 and tf32 raise large-batch throughput several-fold, but not batch-1 latency<br>• GPU lookup stays near 1 ms at 1M entries | • bf16 hit 9.13 ms vs fp32 7.91 ms at batch 1<br>• bf16 5.1× fp32 throughput at batch 128<br>• tf32 4× fp32 at batch 512<br>• GPU lookup 25× faster than FAISS CPU at 1M |
+| 10 | The judge prompt's wording, and storing several phrasings per question, change how well the judge separates look-alikes | Judge prompt variants and phrasings stored per question (W3) | correct hits at a fixed wrong budget | A few points of correct hits either way | • Config: [`w3_prompt_variants.yaml`](configs/experiments/w3_prompt_variants.yaml), which runs `scripts/h200_experiments.py`<br>• Only a small smoke test ran on the H200 (Qwen3-0.6B / 1.7B, 20 queries, [log](logs/smoke/w3.log)). The full Qwen3-4B run was not done, so no results are reported |
+
+Once the LLM judge is added (optimization 3), its cost becomes the next bottleneck. At batch 1 the judge reaches less than 2% of its compute peak and memory bandwidth, so its time goes to per-call overhead, while batch 64 gives 21× the throughput. The encoder, which is part of the baseline, shows the same pattern at 8% of the fp32 peak. Memory capacity is not a limit, since the Qwen3-4B judge needs only 8.6 GB. Optimizations 4, 5 and 9 target this cost.
+
+#### Judge score, blend and band
 
 All three decision rules are implemented in [`scripts/gate3_common.py`](scripts/gate3_common.py) and [`scripts/canon_heldout.py`](scripts/canon_heldout.py).
 
@@ -129,107 +214,12 @@ All three decision rules are implemented in [`scripts/gate3_common.py`](scripts/
   - Only inside the band [lo, hi) is the judge called, on at most K candidates, with threshold τ.
   - lo, hi, τ and K are picked per budget.
 - **scorer + judge.** For each budget and each training split, whichever of blend or band does better. The tables show which one won.
+- **Cold cache.** Thresholds for the judge setups were picked on the warm cache (5% cap, or 2% for `judge4B@2%`), so the cold streams are not used to tune them.
 
----
+#### Eviction and spot checks (cold cache)
 
-## 3. Baseline, Bottleneck and Optimizations
-
-Where each workflow step is in this README:
-
-| Step | Section |
-| --- | --- |
-| 01 Baseline | 3.1 |
-| 02 Measure | 3.2 |
-| 03 Bottleneck | 3.3 |
-| 04 Hypotheses and 05 Optimizations | 3.4 |
-| 06 Re-measure | 4 |
-| 07 Correctness and quality | 8.1 |
-| 08 Explain the result | 8.2 |
-
-### 3.1 Baseline (01)
-
-Both baselines use **plain cosine similarity over the top-3 dense BGE-M3 candidates**: no slot rules, scorer or judge, and the encoder in fp32.
-
-**Baseline 1, warm cache** (held out, % of 311 queries, [`w0_baseline_cosine_top3.yaml`](configs/experiments/w0_baseline_cosine_top3.yaml)):
-
-| Wrong-hit budget | Correct hits | Wrong hits | Judge calls / query |
-| --- | --- | --- | --- |
-| 1% | 19.9% | 1.6% | 0 |
-| 2% | 29.3% | 2.9% | 0 |
-| **5%** | **56.3%** | **5.1%** | 0 |
-
-**Baseline 2, cold cache** (460-query streams, 5 seeds, [`c0_baseline_cosine_top3.yaml`](configs/experiments/c0_baseline_cosine_top3.yaml)):
-
-| Cosine threshold | Correct hits | Wrong hits | Note |
-| --- | --- | --- | --- |
-| 0.87 | 18.1% | 13.8% | reference threshold used across the cold experiments |
-| 0.95 | 4.7% | 2.7% | highest correct within a 5% wrong budget |
-| 0.98 | 0.2% | 0.0% | highest correct within a 2% wrong budget |
-
-The C1 runs (3 seeds) give 18.4% / 13.3% for cosine at 0.87. That is the row used in the before/after tables. Without a judge, top-3 and top-5 give identical results, because only the best candidate decides.
-
-### 3.2 Measure (02)
-
-**What is measured.**
-
-| Metric | Definition | Where |
-| --- | --- | --- |
-| Correct hits / wrong hits | Share of all queries served with the right / a wrong cached answer, at a 1%, 2% or 5% wrong-hit budget (warm, held out) or on the streams (cold) | every experiment |
-| Judge calls per query | Forward passes of the judge per query; the judge's cost on the request path | W2, W5, C1, C2 |
-| Hit-path latency | Per stage: embed, cosine lookup, access re-check; p50/p95/p99 over 200 warm-cache queries | `scripts/profile_hit_path.py` |
-| Judge latency and throughput | Batch-1 p50/p99 latency (= time to first token) and pairs/s at batch 1–64, per model × precision × backend | `scripts/eval_judge_canon.py`, `scripts/profile_hit_path.py` |
-| GPU memory | `torch.cuda.max_memory_allocated` peak and weight size per judge precision; `nvidia-smi` every second over the whole run | `results/h200_149/profile/peaks.json`, `logs/h200_149/gpu_monitor.csv` |
-| Lookup scaling | Top-5 search time vs cache size (10k–1M vectors), FAISS CPU vs torch GPU, fp32/tf32/bf16/fp16 | `scripts/bench_scaling.py` |
-| Encoder throughput | BGE-M3 texts/s vs batch size and precision | `scripts/bench_scaling.py` |
-| Cold live latency | Embedding, search and judge time per request on the live replay, with real judge calls | `scripts/cold_cache.py --stages timing,live` |
-| Achieved FLOP/s and bandwidth | Roofline points for the encoder and the judge against measured peak matmul and copy rates | `scripts/profile_hit_path.py` |
-
-**How it is measured.**
-- Timers use `time.perf_counter` around each stage, with `torch.cuda.synchronize()` before reading the clock, so GPU work is counted. The embedder returns CPU arrays, which also waits for the GPU.
-- Warm-up passes run first: 10 queries for the cold timing stage, and a warm-up batch before judge timing.
-- Percentiles come from 200–300 samples per cell.
-- `torch.profiler` traces are saved for one embedding and one judge forward pass per precision ([`results/h200_149/profile/traces/`](results/h200_149/profile/traces/), open in https://ui.perfetto.dev). Op tables are in `results/h200_149/profile/ops_*.txt`.
-- The H200 is shared with other jobs. Each stage records GPU use before it starts, and the report subtracts it.
-
-**Measured on the H200** (baseline configuration unless noted):
-
-| What | Value | Source |
-| --- | --- | --- |
-| Hit path, encoder fp32, batch 1 (p50) | embed 7.66 ms, lookup 0.23 ms, re-check 0.02 ms, **total hit 7.91 ms** | REPORT §12 |
-| Hit path, encoder bf16 (p50) | embed 8.87 ms, total hit 9.13 ms | REPORT §12 |
-| Judge Qwen3-4B, HF fp16, batch 1 | p50 20.7 ms, p99 62.5 ms, 199 pairs/s, peak 8.6 GB (weights 8.0 GB) | REPORT §13 |
-| Judge Qwen3-8B, HF fp16, batch 1 | p50 21.3 ms, p99 59.7 ms, 139 pairs/s, peak 16.9 GB | REPORT §13 |
-| Judge Qwen2.5-1.5B, HF fp16 (profiler run), batch 1 / 64 | 43.8 ms / 131.2 ms per batch; 23 / 488 pairs/s | REPORT §12 |
-| Judge calls per query (warm, cosine+slots + judge at 2%) | 1.70 | W2 |
-| Cold live, Qwen3-4B HF bf16, per request (p50 / p99) | embed 6.9 / 9.6 ms; top-5 search over 100k entries 0.21 / 0.22 ms; judge per prompt 24.8 / 60.7 ms; both prompts per candidate 50.3 / 126.4 ms; peak 11.3 GB | `results/h200_part3/2026-12-15_233245_hf-bf16/timing.json` |
-| Lookup, top-5, batch 1 (p50) | torch GPU: 0.15 ms (10k), 0.27 ms (100k), 1.15 ms (1M). FAISS CPU: 1.26 / 2.29 / 29.0 ms | `tables/scaling_search.csv` |
-| Encoder throughput, batch 512 (fp32 / tf32) | 1,885 / 7,610 texts/s; batch 1 ≈ 123 texts/s | `tables/scaling_embed.csv` |
-| Measured peaks on this card | matmul 51 TFLOP/s fp32, 801 TFLOP/s bf16; copy 4,203 GB/s | REPORT §12 |
-| Achieved, batch 1 | encoder fp32 4.0 TFLOP/s; judge (1.5B) fp16 12.0 TFLOP/s, 70.5 GB/s of weights | REPORT §12 roofline |
-| GPU use over the full run | mean utilization 11–32% per stage, peak memory 19.2 GB | REPORT §2 |
-
-Figures: [hit path](results/h200_149/report/figures/profile_hit_path.png), [roofline](results/h200_149/report/figures/profile_roofline.png), [GPU timeline](results/h200_149/report/figures/gpu_timeline.png), [cold latency](results/h200_149/cold/c3_judge_precision_latency/plots/cold_latency.png).
-
-### 3.3 Bottleneck (03)
-
-`<Team, in your own words: the bottleneck, and the profiler evidence for it. Name it (compute, memory bandwidth, memory capacity, I/O, or the task-quality limit at a fixed wrong-hit budget) and cite the rows of 3.2 and the figures that show it.>`
-
-### 3.4 Hypotheses and Optimizations (04, 05)
-
-The **Target metric** column states which metric each change was designed to move. **Hypothesis** and **Predicted effect** are for the team to fill in. **Measured effect** is Qwen3-4B, warm held out, top-3 unless noted.
-
-| # | Optimization (what changed) | Target metric | Hypothesis | Predicted effect | Measured effect |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Slot rules on the candidates: drop a candidate whose year / month / quarter / number / name differs (`src/safecache/verify.py`) | correct hits at a fixed wrong budget; no added latency | `<team>` | `<team>` | correct @2%: 29.3 → 49.8%; @5%: 56.3 → 69.5%. Cold: wrong 13.3 → 3.6% at the same threshold (correct 18.4 → 22.4%) |
-| 2 | Other scorer families: learned LR, ColBERT, sparse, cross-encoder, centred cosine (14 in all, W1) | correct hits at a fixed wrong budget | `<team>` | `<team>` | best without the judge: cosine+slots (49.8% @2%). Learned LR+slots 43.7% @2%, 65.3% @5% |
-| 3 | LLM judge (Qwen3-4B) on the top-3 candidates, combined with the scorer as blend or band (W2, W5) | correct hits at a fixed wrong budget; adds judge calls | `<team>` | `<team>` | cosine+slots + judge: @1% 62.1%, @2% **75.6%**, @5% **83.3%**, 1.7 calls / query. Cold: 55.2% correct, 3.5% wrong, 0.91 calls |
-| 4 | Judge serving backend and precision: HF int8 / nf4, vLLM fp16 / fp8, AWQ (W4) | judge latency, throughput, GPU memory; quality must hold | `<team>` | `<team>` | vLLM fp16: p50 20.7 → 7.5 ms (2.8×). vLLM fp8: 3.3× pairs/s. HF nf4: peak memory 8.6 → 3.2 GB (2.7× less), p50 40.4 ms. HF int8: p50 125 ms. Correct @2% within −1.9…+1.0 pp of fp16 |
-| 5 | Band policy: judge only for borderline candidates (W5) | judge calls per query | `<team>` | `<team>` | calls / query 1.70 (blend) → 0.96 at 2% and 0.32 at 5%; correct 75.6 → 60.5% @2%, 83.3 → 73.6% @5% |
-| 6 | Automatic look-alike check (`src/safecache/lookalikes.py`, W6) | wrong hits from look-alike families | `<team>` | `<team>` | with learned scorer, no judge: slots 30.6 → slots+fam_auto 38.7% @2%, 53.5 → 59.8% @5%. Oracle families: 83.9% / 91.5% (upper bound) |
-| 7 | Spot checks in the cold cache (C2) | wrong hits served | `<team>` | `<team>` | ours: wrong 3.7 → 1.2% with "judge unsure" (15.7% of queries re-run), correct 55.5 → 42.8% (top-5) |
-| 8 | Cache size limit and eviction policy, group-aware GDSF (C2) | correct hits under a memory limit | `<team>` | `<team>` | see [cold capacity plot](results/h200_149/report/figures/c1_families_judge_plots_cold_capacity.png) and REPORT §B5–B6 |
-| 9 | Encoder precision bf16 / tf32, GPU lookup instead of FAISS CPU (profile, scaling) | hit-path latency, encoder throughput | `<team>` | `<team>` | bf16 hit 9.13 ms vs fp32 7.91 ms at batch 1; bf16 5.1× fp32 throughput at batch 128; tf32 4× fp32 at batch 512. GPU lookup 25× faster than FAISS CPU at 1M |
-| 10 | Judge prompt variants and phrasings stored per question (W3) | correct hits at a fixed wrong budget | `<team>` | `<team>` | script provided ([`w3_prompt_variants.yaml`](configs/experiments/w3_prompt_variants.yaml)); not run on the H200 yet |
+- **Eviction (row 8).** When the cache is full in the zipf workload, an entry is evicted by LRU, LFU, GDSF or group-aware GDSF.
+- **Spot checks (row 7).** Optionally run the full RAG pipeline on a served hit, either at random (2%), when the best candidate is "sure but alone", or when the judge is unsure. This catches wrong answers at the cost of extra full calls.
 
 ---
 
@@ -247,6 +237,10 @@ The **Target metric** column states which metric each change was designed to mov
 | Judge peak GPU memory (Qwen3-4B) | 8.6 GB (HF fp16) | 3.2 GB (HF nf4) | 2.7× less | same |
 | Judge weights in GPU memory (Qwen3-4B) | 8.0 GB (fp16) | 2.6 GB (nf4) | 3.1× less | same |
 | Hit-path latency p50 (no judge) | 7.91 ms (encoder fp32) | 9.13 ms (encoder bf16) | 1.15× slower | REPORT §12 |
+
+**Note:** time saved counts a fixed 3 s per miss, less than the measured RAG time (11.4 s at the median, [summary](results/rag_pipeline/summary.json)).
+
+**Note:** at 1% wrong, the optimized warm result (62.1%) picks blend or band per training split. Blend alone gives 57.6%, band alone 58.8%.
 
 **Judge precision vs quality** (Qwen3-4B; held-out correct hits with `learned LR+slots` + judge; latency at batch 1):
 
@@ -284,11 +278,10 @@ All five models × every precision: REPORT §9 and §13.
 ├── scripts/                  # one module per step: data, evaluation, sweeps, plots (python -m scripts.<name>)
 ├── jobs/                     # H200 orchestration (run_all.sh), report (make_report.py), dashboard (export_dashboard.py)
 ├── h200/                     # cold-cache job for the H200 (runs scripts/cold_cache.py)
-├── data/mock/                # mock benchmark (same structure, invented content); data/processed/ has only acl.jsonl here
+├── data/processed/           # documents, ACLs, questions, look-alike families, query streams
 ├── results/
 │   ├── h200_149/             # warm/, cold/, judge_canon/, profile/, report/, dashboard/, embeddings/
-│   ├── h200_part3/           # cold cache on the H200 (HF bf16, vLLM fp16): judge scores, timings, live replay
-│   └── gcp_l4_149/           # the same sweeps on a GCP L4
+│   └── h200_part3/           # cold cache on the H200 (HF bf16, vLLM fp16): judge scores, timings, live replay
 ├── logs/h200_149/            # run logs, stage timings, GPU monitor
 ├── tests/                    # 35 unit tests
 ├── docs/                     # branch summary, experiment map, code structure, older notes
@@ -338,7 +331,7 @@ pytest -q                                                       # 35 tests
 
 ### 6.2 Data
 
-The real benchmark data is not in this public copy (section 2). The mock copy in `data/mock/` (configs `configs/mock.yaml` and `configs/mock_149.yaml`) runs every CPU step; its numbers are not the reported results.
+The benchmark data is committed in `data/processed/` (2.6 MB).
 
 Models download from Hugging Face on first use:
 - `BAAI/bge-m3` goes into `models/bge-m3`. The CPU-only run downloads it automatically.
@@ -371,18 +364,14 @@ python -m scripts.bench_scaling --config configs/h200_shared_149.yaml
 
 ### 6.6 Quickstart: Headline Result
 
-The reported numbers come from the real benchmark, which this public copy does not include (section 2). Its summary tables are committed: `head -15 results/h200_149/report/REPORT.md` shows the headline numbers. The full CPU replay that re-creates them from the saved judge scores (`CPU_ONLY=1 bash jobs/run_all.sh`) needs the real questions, so it runs only in the private repository.
-
-On the mock data the same code runs on a CPU in about 2 minutes, plus a one-time 2.3 GB model download:
+These commands reproduce every table and figure, including the headline result, on a CPU in about 7 minutes, plus a one-time 2.3 GB model download:
 
 ```bash
-python -m scripts.eval_scorers_canon --config configs/mock_149.yaml --device cpu --scorers cosine --top-k 3 --ce none --out results/mock_149/w0   # Baseline 1 (warm)
-python -m scripts.eval_scorers_canon --config configs/mock_149.yaml --device cpu --scorers all --top-k 5 --ce none --out results/mock_149/w1    # scorer families
-python -m scripts.plot_scorers --dir results/mock_149/w1
-python -m scripts.run_baselines --config configs/mock_149.yaml --store torch --seeds 0 --thresholds 0.90 0.95 --workers 1                      # Baseline 2 (cold)
+CPU_ONLY=1 bash jobs/run_all.sh
+head -15 results/h200_149/report/REPORT.md        # the summary table with the headline numbers
 ```
 
-The mock numbers differ from the reported ones, because the data is invented. `--store torch` avoids a FAISS/PyTorch OpenMP hang seen on macOS.
+The run executes every config in `configs/experiments/` with `--cpu-only`, then the report and the static dashboard. Checked from a fresh clone: every summary table matches the committed one.
 
 Full GPU run on the H200 (about 1.5 hours): `bash jobs/setup_server.sh && bash jobs/run_all.sh`; cold cache on the GPU: `bash h200/run_all.sh`. All commands: [COMMANDS.md](COMMANDS.md).
 
@@ -400,7 +389,7 @@ Full GPU run on the H200 (about 1.5 hours): `bash jobs/setup_server.sh && bash j
   - `warm` / `cold`.
   - The component: `scorer-family`, `judge`, `spot-checks`, `embedder`, `cache-policy`.
 - **What is logged:** each run has its configuration and metrics. GPU memory, utilization and power over the H200 run are logged as a system run.
-- **Rebuild or upload:** `python jobs/export_dashboard.py --res results/h200_149 --logs logs/h200_149 [--wandb safecache-hpml --entity <team>]`. Then set the W&B project to public.
+- **Rebuild or upload:** `python jobs/export_dashboard.py --res results/h200_149 --logs logs/h200_149 [--wandb safecache-hpml --entity rck2151-columbia-university]`. Then set the W&B project to public.
 
 ---
 
@@ -412,13 +401,12 @@ Full GPU run on the H200 (about 1.5 hours): `bash jobs/setup_server.sh && bash j
   - Every served hit is compared with the prepared answer of the query's own question, and wrong hits are capped by the budget.
   - Settings are picked on training folds and reported on held-out folds (warm), or fixed in advance and scored on fresh streams (cold).
 - **Quantized and vLLM judges vs the HF fp16 judge, on the same pairs:**
-  - correct @2% within −1.9…+1.0 pp for Qwen3-4B;
+  - correct @2% from 1.9 percentage points lower to 1.0 higher than fp16 for Qwen3-4B;
   - AUC against look-alikes 0.894–0.909 vs 0.905 (REPORT §9, §13).
 - **CPU replay vs GPU.**
-  - The H200 judge scores replay to the same tables on a CPU (in the private repository: the replay needs the real questions).
+  - The committed H200 judge scores replay to the same tables on a CPU.
   - Fresh laptop scores agree with the H200 scores: Spearman 0.997, mean |ΔP(Yes)| 0.001 (`results/h200_part3/*/agreement.json`).
-  - A fresh clone of the private repository with `CPU_ONLY=1` reproduces all 11 summary tables exactly.
-- **H200 vs L4.** Same scorer, same 149 questions: correct@2% agrees, and latency differs as expected (REPORT §6 and §9).
+  - A fresh clone with `CPU_ONLY=1` reproduces all 11 summary tables exactly.
 - **35 unit tests** ([`tests/`](tests/)) check that:
   - the cache fails closed;
   - the access re-check blocks other tenants and outdated documents;
@@ -429,6 +417,8 @@ Full GPU run on the H200 (about 1.5 hours): `bash jobs/setup_server.sh && bash j
 ### 8.2 Explain the result and trade-offs (08)
 
 `<Team, in your own words, 3 to 6 bullets. Each: the measured effect, because <reason supported by the profiling in 3.2>. Then the trade-offs (quality, latency, memory, generality, effort) and what did not work, with 1 or 2 figures.>`
+
+- **Lower precision did not cut latency under Hugging Face.** We expected int8 to be faster (half the bytes, faster tensor cores), but HF int8 was 6× slower than fp16 and nf4 2× slower. At batch 1 the judge uses under 2% of the GPU's compute and bandwidth (3.4), so fewer bytes save little, while int8 adds outlier handling and nf4 converts weights back to fp16 before every multiply. Memory still fell (int8 0.57×, nf4 0.37× of fp16).
 
 Measured trade-offs to draw on (facts only, from the tables above):
 - **Judge calls vs correct hits:**
@@ -444,7 +434,7 @@ Measured trade-offs to draw on (facts only, from the tables above):
 - **Spot checks (cold):** "judge unsure" cuts wrong hits 3.7 → 1.2% and correct 55.5 → 42.8%, re-running 15.7% of queries.
 - **Encoder precision:** bf16 is slower than fp32 at batch 1 (9.13 vs 7.91 ms hit) and 5.1× faster in throughput at batch 128.
 - **Look-alike families:** automatic detection reaches 59.8% @5% against 91.5% with the true families (W6).
-- **Not run:** W3 prompt variants (script only).
+- **Not fully run:** W3 prompt variants. Only a small smoke test ran on the H200, so no results are reported.
 
 Trade-off figures: [warm: latency and memory vs correct](results/h200_149/report/figures/tradeoff_latency_memory_vs_correct.png) · [cold: live per-query time](results/h200_149/cold/c3_judge_precision_latency/plots/cold_latency.png) · [cold: spot checks](results/h200_149/report/figures/c2_capacity_spotchecks_plots_cold_spotchecks.png)
 
@@ -464,10 +454,9 @@ Trade-off figures: [warm: latency and memory vs correct](results/h200_149/report
 | Tool | What we used it for | Files or sections affected | How we checked the result |
 | --- | --- | --- | --- |
 | Claude Code (Anthropic) | Merging the team's branches into `gpu-pipeline` (moves, configs per experiment, CLI options), cleaning commit metadata | `configs/experiments/`, `scripts/run_experiment.py`, `scripts/cold_cache.py`, `scripts/plot_cold.py`, `jobs/run_all.sh` (CPU_ONLY), `jobs/make_report.py`, `jobs/export_dashboard.py` | Re-ran every config from a fresh clone and compared every table with the committed H200 numbers (identical); 35 unit tests |
-| Claude Code (Anthropic) | Documentation: README structure and factual sections (setup, protocols, decision rules, measurement method, tables of numbers), COMMANDS.md, docs/CODE_STRUCTURE.md, docs/EXPERIMENTS.md | `README.md`, `COMMANDS.md`, `docs/` | Checked every number against `results/`; every link and path verified |
-| `<tool>` | `<team: other uses, by each member>` | | |
+| Claude Code (Anthropic) | Documentation: Setup, protocols, decision rules, measurement method, tables of numbers, COMMANDS.md, docs/CODE_STRUCTURE.md, docs/EXPERIMENTS.md | `README.md`, `COMMANDS.md`, `docs/` | Checked every number against `results/`; every link and path verified |
 
-The bottleneck diagnosis (3.3), hypotheses and predicted effects (3.4), the explanation of the results and trade-offs (8.2) and the contribution statements were written by the team.
+The rest of the explanation of the results and trade-offs (8.2) and the contribution statements were written by the team.
 
 By submitting, the team confirms that the analysis, interpretations, and conclusions are our own and that all AI assistance is disclosed above.
 

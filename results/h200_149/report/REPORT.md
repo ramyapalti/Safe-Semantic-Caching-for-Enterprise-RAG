@@ -1,6 +1,6 @@
 # SafeCache on the H200: results report
 
-Generated 2026-12-17 20:16 from `results/h200_149` and `logs/h200_149` by `jobs/make_report.py`. Tables are also saved as CSV in `tables/`.
+Generated 2026-12-17 23:36 from `results/h200_149` and `logs/h200_149` by `jobs/make_report.py`. Tables are also saved as CSV in `tables/`.
 
 ## Summary: baselines and the best improvement
 Warm: held-out correct and wrong hits as % of queries at a 2% wrong-hit budget (5 folds by look-alike family). Cold: % of all queries on the 460-query streams, mean over seeds. Details in sections A and B.
@@ -483,26 +483,6 @@ Stream ceiling 67.6%, warm ceiling 98.7%. Cells: correct % / wrong %, shares of 
 | Qwen_Qwen3-0.6B | vllm-fp8-fp16 | 0.640 | 0.560 | 0.001 | 0.010 | 0.010 | 0.202 | 0.570 | 7.393 | 7.887 | 15.362 |  | 16779.000 |
 | Qwen_Qwen3-0.6B | vllm-none-fp16 | 0.716 | 0.998 | 0.000 | 0.014 | 0.014 | 0.205 | 0.762 | 6.326 | 7.013 | 12.945 |  | 16921.000 |
 
-H200 vs the L4 runs (same scorer, same 149 questions; correct@2% should agree, latency should not):
-
-| model | tag | correct@2%_h200 | b1_p50_ms_h200 | b1_p95_ms_h200 | correct@2%_l4 | b1_p50_ms_l4 | b1_p95_ms_l4 | b1_p50_speedup_vs_l4 |
-|---|---|---|---|---|---|---|---|---|
-| Qwen_Qwen2.5-1.5B-Instruct | hf-none-fp16 | 0.217 | 13.799 | 45.402 | 0.214 | 38.025 | 44.016 | 2.756 |
-| Qwen_Qwen2.5-1.5B-Instruct | hf-int8-fp16 | 0.179 | 91.923 | 127.496 | 0.184 | 178.191 | 188.561 | 1.938 |
-| Qwen_Qwen2.5-1.5B-Instruct | hf-nf4-fp16 | 0.187 | 29.685 | 65.113 | 0.187 | 75.426 | 81.949 | 2.541 |
-| Qwen_Qwen2.5-1.5B-Instruct | vllm-fp8-fp16 | 0.242 | 6.839 | 8.292 | 0.150 | 18.708 | 22.216 | 2.735 |
-| Qwen_Qwen2.5-1.5B-Instruct | vllm-none-fp16 | 0.214 | 6.592 | 8.195 | 0.223 | 21.527 | 23.614 | 3.265 |
-| Qwen_Qwen2.5-3B-Instruct | hf-none-fp16 | 0.212 | 17.639 | 48.035 | 0.212 | 44.946 | 49.521 | 2.548 |
-| Qwen_Qwen2.5-3B-Instruct | hf-int8-fp16 | 0.234 | 119.263 | 149.925 | 0.230 | 229.959 | 244.011 | 1.928 |
-| Qwen_Qwen2.5-3B-Instruct | hf-nf4-fp16 | 0.244 | 32.818 | 63.722 | 0.245 | 95.669 | 100.654 | 2.915 |
-| Qwen_Qwen2.5-3B-Instruct | vllm-fp8-fp16 | 0.209 | 7.458 | 8.162 | 0.216 | 23.599 | 28.898 | 3.164 |
-| Qwen_Qwen2.5-3B-Instruct | vllm-none-fp16 | 0.212 | 6.984 | 8.092 | 0.212 | 35.097 | 40.170 | 5.025 |
-| Qwen_Qwen3-0.6B | hf-none-fp16 | 0.014 | 17.240 | 48.341 | 0.015 | 44.205 | 46.692 | 2.564 |
-| Qwen_Qwen3-0.6B | hf-int8-fp16 | 0.002 | 99.832 | 131.791 | 0.000 | 198.675 | 210.378 | 1.990 |
-| Qwen_Qwen3-0.6B | hf-nf4-fp16 | 0.084 | 26.666 | 56.683 | 0.082 | 81.881 | 87.068 | 3.071 |
-| Qwen_Qwen3-0.6B | vllm-fp8-fp16 | 0.010 | 7.393 | 7.887 | 0.020 | 22.988 | 23.860 | 3.109 |
-| Qwen_Qwen3-0.6B | vllm-none-fp16 | 0.014 | 6.326 | 7.013 | 0.013 | 15.238 | 16.035 | 2.409 |
-
 - HF vs vLLM parity, Qwen2.5-1.5B-Instruct: **PASS** ([compare.txt](../spike/Qwen2.5-1.5B-Instruct/compare.txt))
 - HF vs vLLM parity, Qwen2.5-3B-Instruct: **check** ([compare.txt](../spike/Qwen2.5-3B-Instruct/compare.txt))
 - HF vs vLLM parity, Qwen3-0.6B: **PASS** ([compare.txt](../spike/Qwen3-0.6B/compare.txt))
@@ -910,31 +890,6 @@ Held-out correct / wrong share of all queries, thresholds picked on the other lo
 | Qwen3-8B | vllm-fp8-fp16 | learned LR+slots | scorer_plus_judge | 0.749 | 0.013 | 1.650 | 0.756 | 0.023 | 1.141 | 0.794 | 0.048 | 0.527 |
 | Qwen3-8B | vllm-fp8-fp16 | learned dense-only | scorer_alone | 0.302 | 0.013 | 0.000 | 0.341 | 0.016 | 0.000 | 0.643 | 0.051 | 0.000 |
 | Qwen3-8B | vllm-fp8-fp16 | learned dense-only | scorer_plus_judge | 0.756 | 0.013 | 2.386 | 0.749 | 0.019 | 2.045 | 0.772 | 0.051 | 1.042 |
-
-H200 vs L4, same runs (quality should agree; latency should not):
-
-| model | precision | b1_p50_ms_h200 | b1_p50_ms_l4 | b1_p50_speedup_vs_l4 | pairs_per_s_h200 | pairs_per_s_l4 | pairs_per_s_ratio_vs_l4 | auc_vs_lookalike_h200 | auc_vs_lookalike_l4 |
-|---|---|---|---|---|---|---|---|---|---|
-| Qwen3-0.6B | hf-none-fp16 | 16.691 | 43.844 | 2.627 | 432.849 | 103.093 | 4.199 | 0.636 | 0.635 |
-| Qwen3-0.6B | hf-int8-fp16 | 101.093 | 192.535 | 1.905 | 129.747 | 58.759 | 2.208 | 0.590 | 0.600 |
-| Qwen3-0.6B | hf-nf4-fp16 | 28.285 | 78.296 | 2.768 | 334.461 | 117.207 | 2.854 | 0.604 | 0.604 |
-| Qwen3-0.6B | vllm-none-fp16 | 6.491 | 14.187 | 2.186 | 1385.857 | 207.724 | 6.672 | 0.636 | 0.636 |
-| Qwen3-0.6B | vllm-fp8-fp16 | 7.533 | 21.478 | 2.851 | 1439.313 | 276.986 | 5.196 | 0.572 | 0.584 |
-| Qwen3-1.7B | hf-none-fp16 | 16.245 | 46.974 | 2.892 | 335.056 | 50.979 | 6.572 | 0.791 | 0.791 |
-| Qwen3-1.7B | hf-int8-fp16 | 101.408 | 198.113 | 1.954 | 116.185 | 37.754 | 3.077 | 0.756 | 0.769 |
-| Qwen3-1.7B | hf-nf4-fp16 | 30.864 | 88.999 | 2.884 | 302.569 | 55.285 | 5.473 | 0.697 | 0.697 |
-| Qwen3-1.7B | vllm-none-fp16 | 6.637 | 22.684 | 3.418 | 946.819 | 92.613 | 10.223 | 0.790 | 0.790 |
-| Qwen3-1.7B | vllm-fp8-fp16 | 7.440 | 23.334 | 3.136 | 1047.297 | 126.737 | 8.264 | 0.752 | 0.768 |
-| Qwen3-4B | hf-none-fp16 | 20.656 | 62.661 | 3.034 | 198.612 | 24.046 | 8.260 | 0.905 | 0.905 |
-| Qwen3-4B | hf-int8-fp16 | 124.996 | 256.282 | 2.050 | 85.314 | 22.755 | 3.749 | 0.909 | 0.908 |
-| Qwen3-4B | hf-nf4-fp16 | 40.439 | 117.317 | 2.901 | 184.530 | 25.143 | 7.339 | 0.894 | 0.894 |
-| Qwen3-4B | vllm-none-fp16 | 7.450 | 51.117 | 6.862 | 451.572 | 37.598 | 12.011 | 0.906 | 0.906 |
-| Qwen3-4B | vllm-fp8-fp16 | 7.936 | 33.691 | 4.246 | 648.395 | 53.506 | 12.118 | 0.905 | 0.904 |
-| Qwen2.5-3B-Instruct | hf-none-fp16 | 17.418 | 47.897 | 2.750 | 284.282 | 35.761 | 7.950 | 0.904 | 0.904 |
-| Qwen2.5-3B-Instruct | hf-int8-fp16 | 114.151 | 238.140 | 2.086 | 95.609 | 25.979 | 3.680 | 0.900 | 0.902 |
-| Qwen2.5-3B-Instruct | hf-nf4-fp16 | 34.285 | 98.243 | 2.865 | 259.988 | 34.651 | 7.503 | 0.895 | 0.895 |
-| Qwen2.5-3B-Instruct | vllm-none-fp16 | 7.599 | 34.845 | 4.585 | 596.342 | 49.520 | 12.043 | 0.904 | 0.904 |
-| Qwen2.5-3B-Instruct | vllm-fp8-fp16 | 7.368 | 24.065 | 3.266 | 865.870 | 68.559 | 12.629 | 0.907 | 0.903 |
 
 **Part C analysis (team scripts):** [top_settings.md](../judge_canon/summary/top_settings.md), [best_config.md](../judge_canon/summary/best_config.md), [variants.md](../judge_canon/summary/variants.md), [blend_floor.md](../judge_canon/summary/blend_floor.md), [heldout.csv](../judge_canon/summary/heldout.csv)
 

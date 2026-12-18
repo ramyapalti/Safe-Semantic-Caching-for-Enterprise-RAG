@@ -52,8 +52,4 @@ A merge keeps each author's original commits in the history. For `pipeline`, the
 | `results/h200/` | `h200` (on `judge`) | The earlier 53-question H200 baseline (fp32) |
 | `results/local/` | `sv-main`, `judge` | Laptop runs: scorers, learned scorer, LTT, judge |
 
-The `pipeline` branch's own results (verifiers, adapter, final comparison, prompt variants) were never committed. Those experiments must be re-run to get numbers.
 
-## Where the details live now
-
-The working notes written during development (per-branch details, run logs, GCP setup) were not committed. What they covered is in [`COMMANDS.md`](../COMMANDS.md) (every command), [`docs/EXPERIMENTS.md`](EXPERIMENTS.md) (experiment map) and [`docs/CODE_STRUCTURE.md`](CODE_STRUCTURE.md) (modules and scripts).
