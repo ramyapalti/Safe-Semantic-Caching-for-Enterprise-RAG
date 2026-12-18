@@ -36,7 +36,7 @@ Where every file came from: [docs/BRANCH_SUMMARY.md](docs/BRANCH_SUMMARY.md).
 
 | Item | Link |
 | --- | --- |
-| GitHub repository | `<https://github.com/<org>/<repo>>` (public copy of the private development repository [Sentarian/Safe-Semantic-Caching-for-RAG](https://github.com/Sentarian/Safe-Semantic-Caching-for-RAG), branch `gpu-pipeline`) |
+| GitHub repository | [ramyapalti/Safe-Semantic-Caching-for-Enterprise-RAG](https://github.com/ramyapalti/Safe-Semantic-Caching-for-Enterprise-RAG) (public copy of the private development repository [Sentarian/Safe-Semantic-Caching-for-RAG](https://github.com/Sentarian/Safe-Semantic-Caching-for-RAG), branch `gpu-pipeline`) |
 | Experiment-tracking dashboard (public) | W&B: `<https://wandb.ai/<team>/safecache-hpml>`; static export: [`results/h200_149/dashboard/index.html`](results/h200_149/dashboard/index.html) |
 | Final report | [`deliverables/Team7_HPML_Final_Report.pdf`](deliverables/) |
 | Final presentation | [`deliverables/Team7_HPML_Final_Presentation.pptx`](deliverables/) |
@@ -324,7 +324,7 @@ Every script, stage by stage: [docs/CODE_STRUCTURE.md](docs/CODE_STRUCTURE.md).
 ### 6.1 Environment
 
 ```bash
-git clone <public GitHub URL> safecache && cd safecache
+git clone https://github.com/ramyapalti/Safe-Semantic-Caching-for-Enterprise-RAG safecache && cd safecache
 uv venv .venv --python 3.12 && source .venv/bin/activate        # or: python -m venv .venv
 uv pip install -r requirements.txt && uv pip install -e . --no-deps
 pytest -q                                                       # 35 tests
@@ -479,7 +479,7 @@ Released under the [GPL-3.0](LICENSE) License. The course recommends MIT, Apache
   author = {Palti, Ramyasri and Varma, Shubham Anil and Karmakar, Rishabh and <Last, First>},
   year   = {2026},
   note   = {HPML Fall 2026 Final Project, Columbia University},
-  url    = {<public GitHub URL>}
+  url    = {https://github.com/ramyapalti/Safe-Semantic-Caching-for-Enterprise-RAG}
 }
 ```
 
