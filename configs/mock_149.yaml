@@ -1,0 +1,7 @@
+# The 149-question mock set (149 questions, 460 phrasings, 75 look-alike links), like local_149.yaml for the real data.
+extends: mock.yaml
+
+paths:
+  miss_answers: data/mock/miss_answers_149.jsonl
+  streams: data/mock/bench149_seed{seed}.jsonl
+  results: results/mock_149

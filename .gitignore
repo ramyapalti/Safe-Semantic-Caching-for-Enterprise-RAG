@@ -17,6 +17,8 @@ models/
 # data: only data/processed/ (the benchmark) is in git; the raw corpus is external
 data/*
 !data/processed/
+# public mock copy of the benchmark (scripts/make_mock_data.py)
+!data/mock/
 
 # per-run configs written by jobs/run_all.sh
 configs/_run_*.yaml
@@ -29,6 +31,7 @@ logs/*
 results/**/*.tar.gz
 results/**/profile/traces/*int8*
 results/local*/
+results/mock*/
 results/**/.DS_Store
 
 # course material, not part of the repo

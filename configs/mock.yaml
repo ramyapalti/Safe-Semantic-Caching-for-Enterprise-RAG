@@ -1,0 +1,11 @@
+# Mock data (data/mock/, written by `python -m scripts.make_mock_data`): the same files, fields and structure as
+# data/processed/, with invented companies, reports, people and numbers, so the repo can be shared publicly.
+# Numbers measured on it are NOT the reported results. Everything not listed here comes from default.yaml.
+extends: default.yaml
+
+paths:
+  docs: data/mock/docs.jsonl
+  miss_answers: data/mock/miss_answers.jsonl          # 53 questions, 212 phrasings
+  acl: data/mock/acl.jsonl
+  streams: data/mock/bench_seed{seed}.jsonl
+  results: results/mock
