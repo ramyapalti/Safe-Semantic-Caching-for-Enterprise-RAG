@@ -42,7 +42,7 @@ The risk is a **wrong hit**: a question that looks similar but asks something di
 | Final report | [`deliverables/Team7_HPML_Final_Report.pdf`](deliverables/) |
 | Final presentation | [`deliverables/Team7_HPML_Final_Presentation.pptx`](deliverables/) |
 | Full results report (every table) | [`results/h200_149/report/REPORT.md`](results/h200_149/report/REPORT.md) |
-| Every command / experiment map / code walkthrough | [COMMANDS.md](COMMANDS.md) · [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) · [docs/CODE_STRUCTURE.md](docs/CODE_STRUCTURE.md) |
+| Demo Website | [https://safe-semantic-cache.streamlit.app/](https://safe-semantic-cache.streamlit.app/) |
 
 
 ---
@@ -166,7 +166,7 @@ The improved cold setups ran on 3 of the 5 streams (seeds 0–2), so Section 4 c
 
 Figures: [hit path](results/h200_149/report/figures/profile_hit_path.png), [roofline](results/h200_149/report/figures/profile_roofline.png), [GPU timeline](results/h200_149/report/figures/gpu_timeline.png), [cold latency](results/h200_149/cold/c3_judge_precision_latency/plots/cold_latency.png).
 
-### 3.3 Bottleneck (03)
+### 3.3 Bottleneck
 
 The bottleneck of the workload is the inference latency of the RAG pipeline. A RAG answer takes 11.4 s at the median, while a cache hit takes 7.91 ms, so every correct hit saves one full RAG call.
 
@@ -289,10 +289,11 @@ All five models × every precision: [REPORT §9](results/h200_149/report/REPORT.
 ├── scripts/                  # one module per step: data, evaluation, sweeps, plots (python -m scripts.<name>)
 ├── jobs/                     # H200 orchestration (run_all.sh), report (make_report.py), dashboard (export_dashboard.py)
 ├── h200/                     # cold-cache job for the H200 (runs scripts/cold_cache.py)
-├── data/mock/           # documents, ACLs, questions, look-alike families, query streams. Private repository(of Sentarian) has data/processed which has original data that can't be shared has 
+├── data/mock/           # documents, ACLs, questions, look-alike families, query streams. Private repository(of Sentarian) has data/processed which has original data that can't be shared 
 ├── results/
 │   ├── h200_149/             # warm/, cold/, judge_canon/, profile/, report/, dashboard/, embeddings/
 │   └── h200_part3/           # cold cache on the H200 (HF bf16, vLLM fp16): judge scores, timings, live replay
+│   └── rag_pipeline/ 
 ├── logs/h200_149/            # run logs, stage timings, GPU monitor
 ├── tests/                    # 35 unit tests
 ├── docs/                     # branch summary, experiment map, code structure, older notes
@@ -343,12 +344,11 @@ pytest -q                                                       # 35 tests
 ### 6.2 Data
 
 The benchmark data is committed in `data/processed/` (2.6 MB).
+As the data is sensitive, we pushed data/mock as mock data which follows the structure of original data of Sentarian.
 
 Models download from Hugging Face on first use:
 - `BAAI/bge-m3` goes into `models/bge-m3`. The CPU-only run downloads it automatically.
 - The Qwen judges go into `HF_HOME`.
-
-Nothing over 100 MB is committed. The largest `torch.profiler` trace (68 MB, int8 judge) is left out; `<external link>`.
 
 ### 6.3 Baseline and Optimized Runs
 
@@ -467,7 +467,7 @@ Trade-off figures: [warm: latency and memory vs correct](results/h200_149/report
 | Claude Code (Anthropic) | Merging the team's branches into `gpu-pipeline` (moves, configs per experiment, CLI options), cleaning commit metadata | `configs/experiments/`, `scripts/run_experiment.py`, `scripts/cold_cache.py`, `scripts/plot_cold.py`, `jobs/run_all.sh` (CPU_ONLY), `jobs/make_report.py`, `jobs/export_dashboard.py` | Re-ran every config from a fresh clone and compared every table with the committed H200 numbers (identical); 35 unit tests |
 | Claude Code (Anthropic) | Documentation: Setup, protocols, decision rules, measurement method, tables of numbers, COMMANDS.md, docs/CODE_STRUCTURE.md, docs/EXPERIMENTS.md | `README.md`, `COMMANDS.md`, `docs/` | Checked every number against `results/`; every link and path verified |
 
-The rest of the explanation of the results and trade-offs (8.2) and the contribution statements were written by the team.
+
 
 By submitting, the team confirms that the analysis, interpretations, and conclusions are our own and that all AI assistance is disclosed above.
 
