@@ -1,0 +1,2 @@
+# extra package for the dashboard, on top of the repo's requirements.txt
+streamlit==1.68.0
