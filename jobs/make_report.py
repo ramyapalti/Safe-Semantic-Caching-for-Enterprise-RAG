@@ -2,7 +2,7 @@
 
 Usage (repo root, server or laptop after copying results back):
   python jobs/make_report.py --res results/h200_149 --logs logs/h200_149
-  python jobs/make_report.py --res results/h200_149 --logs logs/h200_149 --l4 results/gcp_l4_149
+  python jobs/make_report.py --res results/h200_149 --logs logs/h200_149
 Writes <res>/report/REPORT.md, <res>/report/tables/*.csv, <res>/report/figures/*.png.
 Every section is optional: a missing input becomes a "not run" line, never a crash.
 

@@ -168,7 +168,7 @@ Other precisions: `--set quant=nf4`, `--set quant=int8`; vLLM: `BACKEND=vllm bas
 ## 5. Report and dashboard
 
 ```bash
-python jobs/make_report.py --res results/h200_149 --logs logs/h200_149 --l4 results/gcp_l4_149 --h200-53 results/h200/cuda_fp32_torch
+python jobs/make_report.py --res results/h200_149 --logs logs/h200_149 --h200-53 results/h200/cuda_fp32_torch
 python jobs/export_dashboard.py --res results/h200_149 --logs logs/h200_149                              # static export
 python jobs/export_dashboard.py --res results/h200_149 --logs logs/h200_149 --wandb <project> --entity <team>   # + W&B
 ```
