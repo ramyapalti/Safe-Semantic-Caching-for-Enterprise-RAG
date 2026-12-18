@@ -480,7 +480,7 @@ Released under the [GPL-3.0](LICENSE) License. The course recommends MIT, Apache
 ```bibtex
 @misc{team7_2026hpml,
   title  = {SafeCache: a Safe Semantic Cache in Front of RAG},
-  author = {Palti, Ramyasri and Varma, Shubham Anil and Karmakar, Rishabh and <Last, First>},
+  author = {Palti, Ramyasri and Varma, Shubham Anil and Karmakar, Rishabh and Vlad Pyltsov},
   year   = {2026},
   note   = {HPML Fall 2026 Final Project, Columbia University},
   url    = {https://github.com/ramyapalti/Safe-Semantic-Caching-for-Enterprise-RAG}
