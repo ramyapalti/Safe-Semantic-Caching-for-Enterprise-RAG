@@ -28,8 +28,8 @@ The risk is a **wrong hit**: a question that looks similar but asks something di
  experiments W0–W2, W4, W5
 - **Shubham Anil Varma:** `<statement, written by Shubham>`
   - *Facts to cite:* `sv-main` branch (15 commits as author, 8 as co-author); `scripts/{warm_ablation,cache_capacity,end_to_end,cold_cache,generate_paraphrases}.py`, `src/safecache/lookalikes.py`, `h200/`; experiments W6, C1–C3.
-- **`<Full Name>` (starship204):** `<statement, written by starship204>`
-  - *Facts to cite:* `pipeline` branch (7 commits as author, 8 as co-author); data ingestion (`scripts/{ingest,make_acl,make_bench,check_questions}.py`), cosine indices, slot rules (`src/safecache/verify.py`), prompt variants (`scripts/{experiments,h200_experiments}.py`), adapter track; experiment W3.
+- **Vlad Pyltsov (starship204):** 
+  - Created benchmark (question and document retrieval, JSON format formulation) and pipeline; conducted slot experiments, judge sweep, prompt sweep, embedding experimentation (including cross-encoding); `pipeline` branch (7 commits as author, 8 as co-author); data ingestion (`scripts/{ingest,make_acl,make_bench,check_questions}.py`), cosine indices, slot rules (`src/safecache/verify.py`), prompt variants (`scripts/{experiments,h200_experiments}.py`), adapter track; experiment W3.
 - **Rishabh Karmakar:** `<statement, written by Rishabh>`
   - *Facts to cite:* `h200_testing_1512` branch (6 commits as author, 5 as co-author); H200 runs behind `results/h200_149/` and `results/h200_part3/`, profiler traces, `logs/h200_149/`, report and dashboard export.
 
