@@ -28,8 +28,8 @@ The risk is a **wrong hit**: a question that looks similar but asks something di
  experiments W0–W2, W4, W5
 - **Shubham Anil Varma:** `<statement, written by Shubham>`
   - *Facts to cite:* `sv-main` branch (15 commits as author, 8 as co-author); `scripts/{warm_ablation,cache_capacity,end_to_end,cold_cache,generate_paraphrases}.py`, `src/safecache/lookalikes.py`, `h200/`; experiments W6, C1–C3.
-- **`<Full Name>` (starship204):** `<statement, written by starship204>`
-  - *Facts to cite:* `pipeline` branch (7 commits as author, 8 as co-author); data ingestion (`scripts/{ingest,make_acl,make_bench,check_questions}.py`), cosine indices, slot rules (`src/safecache/verify.py`), prompt variants (`scripts/{experiments,h200_experiments}.py`), adapter track; experiment W3.
+- **Vlad Pyltsov (starship204):** 
+  - Created benchmark (question and document retrieval, JSON format formulation) and pipeline; conducted slot experiments, judge sweep, prompt sweep, embedding experimentation (including cross-encoding); `pipeline` branch (7 commits as author, 8 as co-author); data ingestion (`scripts/{ingest,make_acl,make_bench,check_questions}.py`), cosine indices, slot rules (`src/safecache/verify.py`), prompt variants (`scripts/{experiments,h200_experiments}.py`), adapter track; experiment W3.
 - **Rishabh Karmakar:** `<statement, written by Rishabh>`
   - *Facts to cite:* `h200_testing_1512` branch (6 commits as author, 5 as co-author); H200 runs behind `results/h200_149/` and `results/h200_part3/`, profiler traces, `logs/h200_149/`, report and dashboard export.
 
@@ -107,7 +107,7 @@ The project's goal is to serve more correct hits within a fixed wrong-hit budget
 
 ### 3.1 Baseline (01)
 
-We have two baselines, one for the warm cache and one for the cold cache (Section 2.1). Both embed the query with BGE-M3, take the top-3 cached questions by **plain cosine similarity**, and serve the best one if its similarity is above a threshold. In every setup, a hit is served only after re-checking access rights and the document version, and a miss runs RAG and stores the new answer ([code walkthrough](docs/CODE_STRUCTURE.md)).
+We have two baselines, one for the warm cache and one for the cold cache (Section 2.1). Both embed the query with BGE-M3, take the top-3 (the final report uses the top 5; see the note in Section 4) cached questions by **plain cosine similarity**, and serve the best one if its similarity is above a threshold. In every setup, a hit is served only after re-checking access rights and the document version, and a miss runs RAG and stores the new answer ([code walkthrough](docs/CODE_STRUCTURE.md)).
 
 **Baseline 1, warm cache** ([`w0_baseline_cosine_top3.yaml`](configs/experiments/w0_baseline_cosine_top3.yaml)):
 
@@ -213,6 +213,8 @@ These rules are implemented in [`scripts/gate3_common.py`](scripts/gate3_common.
 ---
 
 ## 4. Results Summary
+
+> **Numbers in this README vs. the report and slides.** This README uses the top 3 candidates per query, as in the experiment configs. The final report and presentation use the top 5, so some values differ slightly: for example, 62.1% (README) vs. 63.0% (report) correct hits at a 1% wrong-hit budget, and 55.2% / 3.5% vs. 55.4% / 3.6% correct / wrong on the cold cache. The report's cosine-only row is also tuned in-sample (23.8% at 2%), while the README's baseline is held-out (29.3%). The trends and conclusions are the same.
 
 **Warm cache** (Baseline 1: plain cosine, top-3. 311 paraphrases, held out over 5 family folds)
 
@@ -466,8 +468,9 @@ Trade-off figures: [warm: latency and memory vs correct](results/h200_149/report
 | --- | --- | --- | --- |
 | Claude Code (Anthropic) | Merging the team's branches into `gpu-pipeline` (moves, configs per experiment, CLI options), cleaning commit metadata | `configs/experiments/`, `scripts/run_experiment.py`, `scripts/cold_cache.py`, `scripts/plot_cold.py`, `jobs/run_all.sh` (CPU_ONLY), `jobs/make_report.py`, `jobs/export_dashboard.py` | Re-ran every config from a fresh clone and compared every table with the committed H200 numbers (identical); 35 unit tests |
 | Claude Code (Anthropic) | Documentation: Setup, protocols, decision rules, measurement method, tables of numbers, COMMANDS.md, docs/CODE_STRUCTURE.md, docs/EXPERIMENTS.md | `README.md`, `COMMANDS.md`, `docs/` | Checked every number against `results/`; every link and path verified |
+| Claude (chat, Anthropic) | Help with writing and debugging code during development; scripts that collect the H200 results and draw the report figures (`scripts/make_figs.py`, `scripts/sim_extra.py`, `scripts/inventory.py`); drafting and editing the report text | `scripts/`, report figures and text | Every number checked manually against `results/` and the run logs; figures re-generated and compared with the result tables; a teammate cross-checked the report numbers against the repository |
 
-The rest of the explanation of the results and trade-offs (8.2) and the contribution statements were written by the team.
+The explanation of the results and trade-offs (8.2), the conclusions and the contribution statements were written by the team.
 
 By submitting, the team confirms that the analysis, interpretations, and conclusions are our own and that all AI assistance is disclosed above.
 
