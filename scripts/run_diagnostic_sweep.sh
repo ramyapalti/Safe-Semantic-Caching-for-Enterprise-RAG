@@ -2,7 +2,7 @@
 # One model through scripts/diagnostic.py at every precision (UNTESTED until run on the L4).
 # Protocol of diagnostic.py: warm cache (each phrasing is checked against all other phrasings), cosine + slot rule,
 # then the judge on the question and on the cached answer. Different from run_judge_sweep.sh (cold-start streams,
-# learned scorer); numbers from the two are not comparable. See docs/RUN_EXPERIMENTS.md section I.
+# learned scorer); numbers from the two are not comparable. Also run by the `diagnostic` stage of jobs/run_all.sh.
 #
 #   bash scripts/run_diagnostic_sweep.sh Qwen/Qwen2.5-3B-Instruct
 #   CFG=configs/gcp_l4.yaml bash scripts/run_diagnostic_sweep.sh Qwen/Qwen3-0.6B      # 53 questions

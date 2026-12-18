@@ -1,6 +1,6 @@
 # Judge sweep (canonical cache): setup and run commands only
 Part A = L4 VM, Part B = H200 (own VM), Part B2 = shared H200. Precisions: hf fp16/int8/nf4, vllm fp16/fp8. Part A ran on the L4 (4 models x 5 precisions, 20 runs, all passed). Parts B, B2 and the AWQ/GPTQ runs (A3b/B3b) are untested.
-Details and caveats: `docs/RUN_EXPERIMENTS.md` section O. Do not compare L4 and H200 latencies; agreement and accuracy transfer.
+Current commands: [`COMMANDS.md`](../COMMANDS.md) section W4. Do not compare L4 and H200 latencies; agreement and accuracy transfer.
 
 ## 0. On the laptop, once: push the new code (both parts need it)
 These files are untracked or modified on the laptop; the VMs cannot pull them until they are committed and pushed. The first group is what the GPU sweep needs. The second group are the plot and table scripts (they run on the laptop only, Part C) and the shared helpers; commit them too so they are not lost.
@@ -230,4 +230,4 @@ Images go to `$D/plots/` and tables/csv/md to `$D/summary/` (main runs); the sam
 | `blend_floor.md` | eval_canon_floor | Blend with a hard P(Yes) floor (main only). |
 | `results/local149/scorers_canon/plots/scorers_bars.png`, `scorers_frontier.png`, `scorers_cosine.png` | plot_scorers | The scorer comparison before the judge (optional step). |
 
-Where the table says `.png` it is in `plots/`, all others in `summary/`. Notes: held-out means the setting was picked on 4/5 of the look-alike families and scored on the other 1/5; with 311 queries, differences under about 3 points are noise. Older stream-protocol plots (`plot_judge`, `plot_bands`) are not part of this flow; their commands are in `docs/RUN_EXPERIMENTS.md` sections J and K.
+Where the table says `.png` it is in `plots/`, all others in `summary/`. Notes: held-out means the setting was picked on 4/5 of the look-alike families and scored on the other 1/5; with 311 queries, differences under about 3 points are noise. Older stream-protocol plots (`plot_judge`, `plot_bands`) are not part of this flow; they run in the `judge` and `bands` stages of [`jobs/run_all.sh`](../jobs/run_all.sh).

@@ -54,6 +54,6 @@ A merge keeps each author's original commits in the history. For `pipeline`, the
 
 The `pipeline` branch's own results (verifiers, adapter, final comparison, prompt variants) were never committed. Those experiments must be re-run to get numbers.
 
-## Notes kept outside git
+## Where the details live now
 
-These files describe the branches in more detail. They are moved into `docs/archive/` with the docs step: `Details_Pipeline_Branch.md`, `Details_Judge_Branch.md`, `docs/JUDGE_PROJECT_SUMMARY.md`, `docs/RUN_EXPERIMENTS.md`, `docs/judge_results.md`, `docs/update_notes.md` and `docs/GCP_SETUP.md`.
+The working notes written during development (per-branch details, run logs, GCP setup) were not committed. What they covered is in [`COMMANDS.md`](../COMMANDS.md) (every command), [`docs/EXPERIMENTS.md`](EXPERIMENTS.md) (experiment map) and [`docs/CODE_STRUCTURE.md`](CODE_STRUCTURE.md) (modules and scripts).
