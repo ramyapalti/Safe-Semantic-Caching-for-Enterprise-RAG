@@ -39,3 +39,7 @@ results/**/.DS_Store
 
 # course material, not part of the repo
 docs/submission/
+
+# private working notes and the deck build scripts (not part of the submission)
+notes.md
+deck_build/
