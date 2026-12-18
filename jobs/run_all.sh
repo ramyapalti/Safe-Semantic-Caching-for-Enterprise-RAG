@@ -296,6 +296,7 @@ stage_diagnostic() {
 }
 
 stage_scorer() {
+  local s   # loop variable below: must not overwrite run_stage's stage name
   mkdir -p "$RES/scorers"
   step eval_scorers "$PY" -m scripts.eval_scorers --config "$CFG" --device cuda:0 --out "$RES/scorers"
   step calibrate_ltt "$PY" -m scripts.calibrate_ltt --config "$CFG" --device cuda:0 --out "$RES/ltt"
@@ -381,6 +382,7 @@ stage_pipeline() {
 
   # adapter research track (appends to runs.csv: start clean)
   rm -f "$MAIN/$RES/pipeline/adapter/runs.csv"
+  local s   # loop variable: must not overwrite run_stage's stage name
   for s in $SEEDS; do step "adapter_s$s" inpipe "$PY" -m scripts.train_adapter --seed "$s"; done
   step adapter_summary to_file "$MAIN/$RES/pipeline/adapter_summary.txt" inpipe "$PY" -m scripts.summarize_adapter
 }

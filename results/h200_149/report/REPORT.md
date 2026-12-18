@@ -1,6 +1,6 @@
 # SafeCache on the H200: results report
 
-Generated 2026-12-17 15:56 from `results/h200_149` and `logs/h200_149` by `jobs/make_report.py`. Tables are also saved as CSV in `tables/`.
+Generated 2026-12-17 20:16 from `results/h200_149` and `logs/h200_149` by `jobs/make_report.py`. Tables are also saved as CSV in `tables/`.
 
 ## Summary: baselines and the best improvement
 Warm: held-out correct and wrong hits as % of queries at a 2% wrong-hit budget (5 folds by look-alike family). Cold: % of all queries on the 460-query streams, mean over seeds. Details in sections A and B.
@@ -200,7 +200,7 @@ Batch-1 judge time per candidate is the time to the first (and only) token the j
 | preflight | FAIL | 0.1 | 0 | 0 | 2026-12-14T02:20:58+00:00 |
 | baseline | OK | 3.1 | 0 | 0 | 2026-12-14T02:21:05+00:00 |
 | profile | OK | 1.0 | 0 | 0 | 2026-12-14T02:24:10+00:00 |
-| 4 | OK | 15.8 | 0 | 0 | 2026-12-14T02:25:08+00:00 |
+| scorer | OK | 15.8 | 0 | 0 | 2026-12-14T02:25:08+00:00 |
 | canon | OK | 26.3 | 0 | 0 | 2026-12-14T02:40:59+00:00 |
 | bands | OK | 7.5 | 0 | 0 | 2026-12-14T03:07:18+00:00 |
 | diagnostic | OK | 4.6 | 0 | 0 | 2026-12-14T03:14:51+00:00 |
@@ -245,7 +245,7 @@ Memory includes other users' processes on the shared card; `peak_above_baseline`
 | preflight | 0.12 | 0.00 | 2.83 | 2.83 | 4.29 | 100.57 |
 | baseline | 3.08 | 0.00 | 3.32 | 3.32 | 32.19 | 172.79 |
 | profile | 0.97 | 0.00 | 9.56 | 9.56 | 12.95 | 159.84 |
-| 4 | 15.85 | 0.00 | 4.95 | 4.95 | 14.23 | 144.63 |
+| scorer | 15.85 | 0.00 | 4.95 | 4.95 | 14.23 | 144.63 |
 | canon | 26.32 | 0.00 | 18.76 | 18.76 | 13.02 | 173.68 |
 | bands | 7.55 | 0.00 | 16.93 | 16.93 | 19.10 | 203.54 |
 | diagnostic | 4.60 | 0.00 | 19.18 | 19.18 | 30.56 | 280.30 |
