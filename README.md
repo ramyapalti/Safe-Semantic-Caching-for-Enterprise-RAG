@@ -64,11 +64,11 @@ The report and presentation in `deliverables/` are the same files uploaded to Co
   - **LLM judges:** Qwen3-0.6B / 1.7B / 4B / 8B and Qwen2.5-3B-Instruct. Main judge: Qwen3-4B.
   - **Learned scorer:** logistic regression over similarity and slot features (`src/safecache/scorer.py`).
 - **Frameworks:** PyTorch 2.12.1, Hugging Face transformers 5.24.0, sentence-transformers 6.3.0, bitsandbytes 0.51.0 (int8/nf4), vLLM 0.34.0 (fp16/fp8/AWQ/GPTQ, separate environment), FAISS 1.16.0, scikit-learn 1.9.1. Pinned in [`requirements.txt`](requirements.txt) and [`requirements-vllm.txt`](requirements-vllm.txt).
-- **Dataset** (team-built, in [`data/processed/`](data/processed/), 2.6 MB):
+- **Dataset** (team-built, 2.6 MB; not in this public copy, see the last point):
   - 149 canonical questions over the document corpus, each with a prepared answer and its source documents.
-  - 311 paraphrases (460 phrasings in all), grouped into 74 look-alike families: questions that differ only in a detail ([`miss_answers_149.jsonl`](data/processed/miss_answers_149.jsonl)).
+  - 311 paraphrases (460 phrasings in all), grouped into 74 look-alike families: questions that differ only in a detail (`miss_answers_149.jsonl`).
   - Five shuffled 460-query streams (`bench149_seed{0..4}.jsonl`).
-  - The raw source documents are not committed.
+  - **Not in this public copy.** The questions, answers and source documents come from paid market reports and e-mails, so they cannot be published. [`data/mock/`](data/mock/) has the same files, fields, sizes and structure, with every company, person and number invented ([`scripts/make_mock_data.py`](scripts/make_mock_data.py)). The results in this README were measured on the real data. In `results/` and `logs/`, every real question, answer and report line is replaced by a code such as `[Q-1a2b3c4d]` (`Q` question, `A` answer, `D` report text, `F` a slot value extracted from a question); the same string has the same code in every file, and every number is unchanged.
 - **Changes from upstream:** none to the models. Everything in `src/safecache/` and `scripts/` is our own code. The judge reads P(Yes) from one forward pass instead of generating text.
 - **Hardware:**
   - 1× NVIDIA H200 (shared card), driver 580.173.02, CUDA 13.0, Python 3.12.
@@ -284,7 +284,7 @@ All five models × every precision: REPORT §9 and §13.
 ├── scripts/                  # one module per step: data, evaluation, sweeps, plots (python -m scripts.<name>)
 ├── jobs/                     # H200 orchestration (run_all.sh), report (make_report.py), dashboard (export_dashboard.py)
 ├── h200/                     # cold-cache job for the H200 (runs scripts/cold_cache.py)
-├── data/processed/           # documents, ACLs, questions, look-alike families, query streams
+├── data/mock/                # mock benchmark (same structure, invented content); data/processed/ has only acl.jsonl here
 ├── results/
 │   ├── h200_149/             # warm/, cold/, judge_canon/, profile/, report/, dashboard/, embeddings/
 │   ├── h200_part3/           # cold cache on the H200 (HF bf16, vLLM fp16): judge scores, timings, live replay
@@ -338,7 +338,7 @@ pytest -q                                                       # 35 tests
 
 ### 6.2 Data
 
-The benchmark data is committed in `data/processed/` (2.6 MB).
+The real benchmark data is not in this public copy (section 2). The mock copy in `data/mock/` (configs `configs/mock.yaml` and `configs/mock_149.yaml`) runs every CPU step; its numbers are not the reported results.
 
 Models download from Hugging Face on first use:
 - `BAAI/bge-m3` goes into `models/bge-m3`. The CPU-only run downloads it automatically.
@@ -371,14 +371,18 @@ python -m scripts.bench_scaling --config configs/h200_shared_149.yaml
 
 ### 6.6 Quickstart: Headline Result
 
-These commands reproduce every table and figure, including the headline result, on a CPU in about 7 minutes, plus a one-time 2.3 GB model download:
+The reported numbers come from the real benchmark, which this public copy does not include (section 2). Its summary tables are committed: `head -15 results/h200_149/report/REPORT.md` shows the headline numbers. The full CPU replay that re-creates them from the saved judge scores (`CPU_ONLY=1 bash jobs/run_all.sh`) needs the real questions, so it runs only in the private repository.
+
+On the mock data the same code runs on a CPU in about 2 minutes, plus a one-time 2.3 GB model download:
 
 ```bash
-CPU_ONLY=1 bash jobs/run_all.sh
-head -15 results/h200_149/report/REPORT.md        # the summary table with the headline numbers
+python -m scripts.eval_scorers_canon --config configs/mock_149.yaml --device cpu --scorers cosine --top-k 3 --ce none --out results/mock_149/w0   # Baseline 1 (warm)
+python -m scripts.eval_scorers_canon --config configs/mock_149.yaml --device cpu --scorers all --top-k 5 --ce none --out results/mock_149/w1    # scorer families
+python -m scripts.plot_scorers --dir results/mock_149/w1
+python -m scripts.run_baselines --config configs/mock_149.yaml --store torch --seeds 0 --thresholds 0.90 0.95 --workers 1                      # Baseline 2 (cold)
 ```
 
-The run executes every config in `configs/experiments/` with `--cpu-only`, then the report and the static dashboard. Checked from a fresh clone: every summary table matches the committed one.
+The mock numbers differ from the reported ones, because the data is invented. `--store torch` avoids a FAISS/PyTorch OpenMP hang seen on macOS.
 
 Full GPU run on the H200 (about 1.5 hours): `bash jobs/setup_server.sh && bash jobs/run_all.sh`; cold cache on the GPU: `bash h200/run_all.sh`. All commands: [COMMANDS.md](COMMANDS.md).
 
@@ -411,9 +415,9 @@ Full GPU run on the H200 (about 1.5 hours): `bash jobs/setup_server.sh && bash j
   - correct @2% within −1.9…+1.0 pp for Qwen3-4B;
   - AUC against look-alikes 0.894–0.909 vs 0.905 (REPORT §9, §13).
 - **CPU replay vs GPU.**
-  - The committed H200 judge scores replay to the same tables on a CPU.
+  - The H200 judge scores replay to the same tables on a CPU (in the private repository: the replay needs the real questions).
   - Fresh laptop scores agree with the H200 scores: Spearman 0.997, mean |ΔP(Yes)| 0.001 (`results/h200_part3/*/agreement.json`).
-  - A fresh clone with `CPU_ONLY=1` reproduces all 11 summary tables exactly.
+  - A fresh clone of the private repository with `CPU_ONLY=1` reproduces all 11 summary tables exactly.
 - **H200 vs L4.** Same scorer, same 149 questions: correct@2% agrees, and latency differs as expected (REPORT §6 and §9).
 - **35 unit tests** ([`tests/`](tests/)) check that:
   - the cache fails closed;

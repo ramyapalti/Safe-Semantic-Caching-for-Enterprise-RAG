@@ -13,7 +13,7 @@ Start with the [README](../README.md), then [COMMANDS.md](../COMMANDS.md) for ev
 | [H200.MD](H200.MD) | first H200 benchmark (encoder and search on the GPU, no judge) | historical |
 | [warm_cache_and_capacity.md](warm_cache_and_capacity.md) | laptop results for checks, cache space and end to end (2026-12-12), from `warm-cache-ablation` | historical; numbers reproduced by W6 and C2 |
 | [status_2026-12-12.md](status_2026-12-12.md) | team status note from 2026-12-12 | historical |
-| [beyond_cosine_threshold.pdf](beyond_cosine_threshold.pdf), [safecache_architecture_draft.pptx](safecache_architecture_draft.pptx), [build_architecture_slides.py](build_architecture_slides.py) | design write-up and architecture slides | historical |
-| [archive/](archive/) | project proposal and midpoint presentation | historical |
+| [safecache_architecture_draft.pptx](safecache_architecture_draft.pptx), [build_architecture_slides.py](build_architecture_slides.py) | architecture slides (the design write-up PDF is not in the public copy) | historical |
+| [archive/](archive/) | project proposal (the midpoint presentation is not in the public copy) | historical |
 | [../DESIGN.MD](../DESIGN.MD) | original design notes (early build) | historical |
 | [../h200/README.md](../h200/README.md) | the cold-cache job on the H200 | yes |

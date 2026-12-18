@@ -17,6 +17,9 @@ models/
 # data: only data/processed/ (the benchmark) is in git; the raw corpus is external
 data/*
 !data/processed/
+# public copy: the real benchmark is not distributed, only the dummy ACL
+data/processed/*
+!data/processed/acl.jsonl
 # public mock copy of the benchmark (scripts/make_mock_data.py)
 !data/mock/
 

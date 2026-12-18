@@ -121,7 +121,8 @@ question ──► embed.py / m3.py ──► store.py (cosine top-k) ──► 
 
 | Folder | Contents |
 |---|---|
-| `data/processed/` | `docs.jsonl`, `acl.jsonl`, `miss_answers_149.jsonl` (questions, answers, paraphrases, families), query streams |
+| `data/processed/` | `docs.jsonl`, `acl.jsonl`, `miss_answers_149.jsonl` (questions, answers, paraphrases, families), query streams. Only `acl.jsonl` is in the public copy |
+| `data/mock/` | The same files with invented content, written by `scripts/make_mock_data.py`; run with `configs/mock_149.yaml` |
 | `results/h200_149/` | H200 run: `embeddings/`, `judge_canon/` (judge scores and tables), `profile/`, `scorers_canon/`, `bands/`, `warm/`, `cold/`, `report/`, `dashboard/` |
 | `results/h200_part3/` | Cold cache on the H200: judge caches, timings, live replay (HF bf16, vLLM fp16) |
 | `results/gcp_l4_149/` | The same judge sweep on a GCP L4 |
