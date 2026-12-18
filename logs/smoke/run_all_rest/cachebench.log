@@ -1,0 +1,37 @@
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 46578.23it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 64479.55it/s]
+paraphrase none           s0  hit 0.000  correct 0.000  wrong 0.000  stale 0  unauth 0  blocked 0/0
+paraphrase exact          s0  hit 0.000  correct 0.000  wrong 0.000  stale 0  unauth 0  blocked 0/0
+paraphrase cosine_t0.85   s0  hit 0.376  correct 0.211  wrong 0.165  stale 0  unauth 0  blocked 0/0
+paraphrase learned_c0.05  s0  hit 0.176  correct 0.143  wrong 0.033  stale 0  unauth 0  blocked 0/0
+zipf       none           s0  hit 0.000  correct 0.000  wrong 0.000  stale 0  unauth 0  blocked 0/0
+zipf       exact          s0  hit 0.646  correct 0.646  wrong 0.000  stale 0  unauth 0  blocked 0/0
+zipf       cosine_t0.85   s0  hit 0.716  correct 0.676  wrong 0.040  stale 0  unauth 0  blocked 0/0
+zipf       learned_c0.05  s0  hit 0.114  correct 0.106  wrong 0.008  stale 0  unauth 0  blocked 0/0
+near_miss  none           s0  hit 0.000  correct 0.000  wrong 0.000  stale 0  unauth 0  blocked 0/0
+near_miss  exact          s0  hit 0.000  correct 0.000  wrong 0.000  stale 0  unauth 0  blocked 0/0
+near_miss  cosine_t0.85   s0  hit 0.417  correct 0.228  wrong 0.189  stale 0  unauth 0  blocked 0/0
+near_miss  learned_c0.05  s0  hit 0.186  correct 0.154  wrong 0.032  stale 0  unauth 0  blocked 0/0
+drift      none           s0  hit 0.000  correct 0.000  wrong 0.000  stale 0  unauth 0  blocked 0/0
+drift      exact          s0  hit 0.000  correct 0.000  wrong 0.000  stale 0  unauth 0  blocked 0/0
+drift      cosine_t0.85   s0  hit 0.346  correct 0.191  wrong 0.154  stale 0  unauth 0  blocked 20/0
+drift      learned_c0.05  s0  hit 0.170  correct 0.139  wrong 0.030  stale 0  unauth 0  blocked 4/0
+acl        none           s0  hit 0.000  correct 0.000  wrong 0.000  stale 0  unauth 0  blocked 0/0
+acl        exact          s0  hit 0.000  correct 0.000  wrong 0.000  stale 0  unauth 0  blocked 0/0
+acl        cosine_t0.85   s0  hit 0.122  correct 0.063  wrong 0.059  stale 0  unauth 0  blocked 0/70
+acl        learned_c0.05  s0  hit 0.059  correct 0.039  wrong 0.020  stale 0  unauth 0  blocked 0/28
+mixed      none           s0  hit 0.000  correct 0.000  wrong 0.000  stale 0  unauth 0  blocked 0/0
+mixed      exact          s0  hit 0.302  correct 0.302  wrong 0.000  stale 0  unauth 0  blocked 5/111
+mixed      cosine_t0.85   s0  hit 0.330  correct 0.324  wrong 0.006  stale 0  unauth 0  blocked 7/138
+mixed      learned_c0.05  s0  hit 0.174  correct 0.170  wrong 0.004  stale 0  unauth 0  blocked 3/32
+saved results/h200_149_quick/regimes/2026-12-18_010718_regimes_summary.csv
+cosine: 5 runs, 5 settings  (results/h200_149_quick/cuda_fp32_torch/*_cosine_t*_s*.json)
+learned: 3 runs, 3 settings  (results/h200_149_quick/*_learned_c*_s*.json)
+ method  wrong_budget  test_correct  test_correct_lo  test_correct_hi  test_wrong  test_wrong_hi  budget_violated   most_picked  picked_share  splits
+ cosine          0.01      0.001288         0.000000         0.031856    0.001423       0.043875            0.030 serve nothing         0.970     200
+ cosine          0.02      0.010002         0.000000         0.062021    0.008933       0.045910            0.215 serve nothing         0.785     200
+ cosine          0.05      0.044545         0.021518         0.067752    0.027544       0.045910            0.010  cosine_t0.95         0.985     200
+learned          0.01      0.010855         0.000000         0.165191    0.004073       0.059385            0.070 learned_c0.02         0.930     200
+learned          0.02      0.028719         0.000000         0.177739    0.009679       0.059429            0.185 learned_c0.02         0.815     200
+learned          0.05      0.152585         0.000000         0.318777    0.038841       0.100458            0.225 learned_c0.05         0.670     200
+wrote results/h200_149_quick/cache_metrics

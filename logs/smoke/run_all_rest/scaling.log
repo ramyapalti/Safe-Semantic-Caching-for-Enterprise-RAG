@@ -1,0 +1,32 @@
+search, CPU (FAISS flat):
+  faiss_cpu  fp32  n=     10,000 batch=   1  p50     1.226 ms  p95     1.237 ms
+  faiss_cpu  fp32  n=     10,000 batch=  32  p50     2.336 ms  p95     2.424 ms
+  faiss_cpu  fp32  n=     10,000 batch= 256  p50     8.926 ms  p95    14.642 ms
+  faiss_cpu  fp32  n=    100,000 batch=   1  p50     2.342 ms  p95     2.419 ms
+  faiss_cpu  fp32  n=    100,000 batch=  32  p50    56.525 ms  p95    63.757 ms
+  faiss_cpu  fp32  n=    100,000 batch= 256  p50    95.919 ms  p95   178.126 ms
+search, GPU (PyTorch exact):
+  torch_gpu  fp32  n=     10,000 batch=   1  p50     0.155 ms  p95     0.165 ms
+  torch_gpu  fp32  n=     10,000 batch=  32  p50     0.226 ms  p95     0.230 ms
+  torch_gpu  fp32  n=     10,000 batch= 256  p50     0.471 ms  p95     0.496 ms
+  torch_gpu  fp32  n=    100,000 batch=   1  p50     0.272 ms  p95     0.280 ms
+  torch_gpu  fp32  n=    100,000 batch=  32  p50     0.456 ms  p95     0.465 ms
+  torch_gpu  fp32  n=    100,000 batch= 256  p50     1.719 ms  p95     1.735 ms
+  torch_gpu  bf16  n=     10,000 batch=   1  p50     0.175 ms  p95     0.182 ms
+  torch_gpu  bf16  n=     10,000 batch=  32  p50     0.212 ms  p95     0.226 ms
+  torch_gpu  bf16  n=     10,000 batch= 256  p50     0.300 ms  p95     0.315 ms
+  torch_gpu  bf16  n=    100,000 batch=   1  p50     0.215 ms  p95     0.218 ms
+  torch_gpu  bf16  n=    100,000 batch=  32  p50     0.265 ms  p95     0.282 ms
+  torch_gpu  bf16  n=    100,000 batch= 256  p50     0.591 ms  p95     0.650 ms
+wrote results/h200_149_quick/scaling/search.png
+embedding:
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 36490.06it/s]
+  embed cuda:0  fp32  batch=   1  p50     7.83 ms  (128 texts/s)
+  embed cuda:0  fp32  batch=  32  p50    24.02 ms  (1,332 texts/s)
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 30710.53it/s]
+  embed cuda:0  bf16  batch=   1  p50     7.92 ms  (126 texts/s)
+  embed cuda:0  bf16  batch=  32  p50    10.03 ms  (3,189 texts/s)
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 35919.42it/s]
+  embed cpu     fp32  batch=   1  p50    30.89 ms  (32 texts/s)
+wrote results/h200_149_quick/scaling/embed.png
+wrote results/h200_149_quick/scaling/

@@ -1,0 +1,483 @@
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 41714.73it/s]
+encoded in 3.6s
+fitting family-grouped logistic regression ...
+Plain cosine (baseline)            correct@wrong<=1%: 0.011  @2%: 0.030  @5%: 0.079  best net +0.01s  held-out@5%: 0.082 correct / 0.051 wrong  (13s)
+Mean-centred cosine                correct@wrong<=1%: 0.013  @2%: 0.028  @5%: 0.077  best net +0.01s  (4s)
+ColBERT late interaction           correct@wrong<=1%: 0.002  @2%: 0.016  @5%: 0.063  best net +0.01s  (4s)
+Sparse weighted Jaccard            correct@wrong<=1%: 0.000  @2%: 0.002  @5%: 0.016  best net +0.00s  (4s)
+M3 hybrid, default weights         correct@wrong<=1%: 0.000  @2%: 0.004  @5%: 0.063  best net +0.00s  (4s)
+Cosine + date/period veto          correct@wrong<=1%: 0.042  @2%: 0.075  @5%: 0.126  best net +0.07s  held-out@5%: 0.138 correct / 0.066 wrong  (14s)
+Cosine + date/period/name veto     correct@wrong<=1%: 0.051  @2%: 0.075  @5%: 0.123  best net +0.08s  (5s)
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 39087.92it/s]
+encoded in 3.8s
+fitting family-grouped logistic regression ...
+Plain cosine (baseline)            correct@wrong<=1%: 0.011  @2%: 0.030  @5%: 0.079  best net +0.01s  held-out@5%: 0.082 correct / 0.051 wrong  (13s)
+Mean-centred cosine                correct@wrong<=1%: 0.013  @2%: 0.028  @5%: 0.077  best net +0.01s  (4s)
+ColBERT late interaction           correct@wrong<=1%: 0.002  @2%: 0.016  @5%: 0.063  best net +0.01s  (4s)
+Sparse weighted Jaccard            correct@wrong<=1%: 0.000  @2%: 0.002  @5%: 0.016  best net +0.00s  (4s)
+M3 hybrid, default weights         correct@wrong<=1%: 0.000  @2%: 0.004  @5%: 0.063  best net +0.00s  (4s)
+Cosine + date/period veto          correct@wrong<=1%: 0.042  @2%: 0.075  @5%: 0.126  best net +0.07s  held-out@5%: 0.138 correct / 0.066 wrong  (14s)
+Cosine + date/period/name veto     correct@wrong<=1%: 0.051  @2%: 0.075  @5%: 0.123  best net +0.08s  (5s)
+Cosine + rival margin 0.03         correct@wrong<=1%: 0.010  @2%: 0.026  @5%: 0.085  best net +0.01s  (5s)
+Learned combiner (CV)              correct@wrong<=1%: 0.018  @2%: 0.102  @5%: 0.209  best net +0.00s  held-out@5%: 0.213 correct / 0.054 wrong  (13s)
+Learned combiner + margin 0.05     correct@wrong<=1%: 0.069  @2%: 0.111  @5%: 0.185  best net +0.08s  held-out@5%: 0.196 correct / 0.056 wrong  (16s)
+Learned, dense + slots only        correct@wrong<=1%: 0.044  @2%: 0.068  @5%: 0.109  best net +0.01s  held-out@5%: 0.114 correct / 0.052 wrong  (13s)
+Learned, no slot features          correct@wrong<=1%: 0.016  @2%: 0.030  @5%: 0.157  best net +0.00s  (4s)
+Learned, no ColBERT (dense + sparse + slots) correct@wrong<=1%: 0.017  @2%: 0.092  @5%: 0.215  best net +0.00s  held-out@5%: 0.221 correct / 0.055 wrong  (13s)
+replay check, plain cosine t=0.85: correct 0.210 wrong 0.170 (H200 pipeline: 0.251 / 0.241)
+timing ...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 29797.64it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 31770.72it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 30218.77it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 33494.81it/s]
+encode_batch1_ms_p50_p95 {
+ "cpu": {
+  "dense_only_sentence_transformers": [
+   30.28052719309926,
+   33.586750738322735
+  ],
+  "dense_sparse_colbert_one_pass": [
+   28.417286463081837,
+   35.18470791168509
+  ]
+ },
+ "cuda:0": {
+  "dense_only_sentence_transformers": [
+   7.880247663706541,
+   8.198959100991488
+  ],
+  "dense_sparse_colbert_one_pass": [
+   6.229983177036047,
+   6.730446917936206
+  ]
+ }
+}
+score_top5_ms_p50_p95 {
+ "dense dot (top-5)": [
+  0.003084540367126465,
+  0.003789598122239113
+ ],
+ "sparse features (top-5)": [
+  0.07339799776673317,
+  0.08887089788913727
+ ],
+ "ColBERT MaxSim (top-5)": [
+  0.09183399379253387,
+  0.1177140511572361
+ ],
+ "slot conflicts (top-5)": [
+  0.00526895746588707,
+  0.006583845242857931
+ ],
+ "logistic regression (top-5)": [
+  0.17786817625164986,
+  0.19344822503626347
+ ]
+}
+storage_bytes_per_entry {
+ "dense_fp32": 4096,
+ "colbert_fp32_mean": 83798.81739130434,
+ "colbert_tokens_mean": 20.458695652173912,
+ "sparse_mean_tokens": 15.904347826086957
+}
+lr coefficients (standardised): {'dense': -1.5290000438690186, 'centred': 2.9049999713897705, 'colbert': 1.100000023841858, 'sparse_raw': 0.9279999732971191, 'sparse_wjacc': -1.3040000200271606, 'sparse_unmatched': -0.2800000011920929, 'conflict_time': -0.7689999938011169, 'conflict_ent': -0.3100000023841858, 'len_ratio': 0.06800000369548798}
+separability: {'Plain cosine (baseline)': {'inseparable': 90, 'pairs': 117}, 'Mean-centred cosine': {'inseparable': 87, 'pairs': 117}, 'ColBERT late interaction': {'inseparable': 93, 'pairs': 117}, 'Sparse weighted Jaccard': {'inseparable': 105, 'pairs': 117}, 'M3 hybrid, default weights': {'inseparable': 90, 'pairs': 117}, 'Cosine + date/period veto': {'inseparable': 84, 'pairs': 117}, 'Cosine + date/period/name veto': {'inseparable': 90, 'pairs': 117}, 'Learned combiner (CV)': {'inseparable': 81, 'pairs': 117}, 'Learned, dense + slots only': {'inseparable': 86, 'pairs': 117}, 'Learned, no slot features': {'inseparable': 83, 'pairs': 117}, 'Learned, no ColBERT (dense + sparse + slots)': {'inseparable': 78, 'pairs': 117}}
+wrote results/h200_149_quick/scorers/2026-12-18_004239
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 39464.17it/s]
+encoded in 3.7s
+fitting family-grouped logistic regression ...
+families needed to certify a cap with zero observed wrong hits, delta = 0.1: 2%: 114, 5%: 45, 10%: 22
+
+== Plain cosine
+  cap   2%  naive       held-out correct   3.0%  wrong  2.2% (90th pct  5.6%)  over cap in  48% of splits
+  cap   2%  ltt_query   held-out correct   0.5%  wrong  0.3% (90th pct  2.3%)  over cap in  12% of splits
+  cap   2%  ltt_family  held-out correct   0.0%  wrong  0.0% (90th pct  0.0%)  over cap in   0% of splits  (nothing certified in 40/40)
+  cap   2%  deploy threshold (all data, LTT per query): 0.9837 -> 0.2% correct, 0.0% wrong in sample
+  cap   5%  naive       held-out correct   7.8%  wrong  5.3% (90th pct 10.6%)  over cap in  48% of splits
+  cap   5%  ltt_query   held-out correct   3.6%  wrong  2.6% (90th pct  7.1%)  over cap in  20% of splits
+  cap   5%  ltt_family  held-out correct   0.0%  wrong  0.0% (90th pct  0.0%)  over cap in   0% of splits  (nothing certified in 40/40)
+  cap   5%  deploy threshold (all data, LTT per query): 0.9500 -> 4.7% correct, 2.7% wrong in sample
+  cap  10%  naive       held-out correct  13.1%  wrong 10.0% (90th pct 16.2%)  over cap in  40% of splits
+  cap  10%  ltt_query   held-out correct   9.2%  wrong  6.3% (90th pct 12.5%)  over cap in  18% of splits
+  cap  10%  ltt_family  held-out correct   2.3%  wrong  1.8% (90th pct  4.0%)  over cap in   0% of splits
+  cap  10%  deploy threshold (all data, LTT per query): 0.9154 -> 9.9% correct, 7.0% wrong in sample
+
+== Cosine + month and quarter veto
+  cap   2%  naive       held-out correct   7.7%  wrong  2.3% (90th pct  4.8%)  over cap in  42% of splits
+  cap   2%  ltt_query   held-out correct   2.0%  wrong  0.5% (90th pct  1.6%)  over cap in   2% of splits
+  cap   2%  ltt_family  held-out correct   0.0%  wrong  0.0% (90th pct  0.0%)  over cap in   0% of splits  (nothing certified in 40/40)
+  cap   2%  deploy threshold (all data, LTT per query): 0.9611 -> 2.2% correct, 0.2% wrong in sample
+  cap   5%  naive       held-out correct  12.5%  wrong  4.9% (90th pct  7.8%)  over cap in  48% of splits
+  cap   5%  ltt_query   held-out correct   8.3%  wrong  2.6% (90th pct  5.2%)  over cap in  15% of splits
+  cap   5%  ltt_family  held-out correct   0.0%  wrong  0.0% (90th pct  0.0%)  over cap in   0% of splits  (nothing certified in 40/40)
+  cap   5%  deploy threshold (all data, LTT per query): 0.9208 -> 10.4% correct, 2.8% wrong in sample
+  cap  10%  naive       held-out correct  19.8%  wrong  9.8% (90th pct 13.7%)  over cap in  48% of splits
+  cap  10%  ltt_query   held-out correct  13.6%  wrong  6.1% (90th pct 10.0%)  over cap in  10% of splits
+  cap  10%  ltt_family  held-out correct   6.4%  wrong  1.8% (90th pct  3.9%)  over cap in   0% of splits
+  cap  10%  deploy threshold (all data, LTT per query): 0.8997 -> 13.7% correct, 7.0% wrong in sample
+
+== Learned scorer (no ColBERT)
+  cap   2%  naive       held-out correct   8.5%  wrong  2.3% (90th pct  5.1%)  over cap in  48% of splits
+  cap   2%  ltt_query   held-out correct   1.0%  wrong  0.6% (90th pct  2.4%)  over cap in  15% of splits
+  cap   2%  ltt_family  held-out correct   0.0%  wrong  0.0% (90th pct  0.0%)  over cap in   0% of splits  (nothing certified in 40/40)
+  cap   2%  deploy threshold (all data, LTT per query): 0.9996 -> 0.0% correct, 0.2% wrong in sample
+  cap   5%  naive       held-out correct  20.7%  wrong  5.0% (90th pct  8.8%)  over cap in  48% of splits
+  cap   5%  ltt_query   held-out correct   9.5%  wrong  2.4% (90th pct  5.1%)  over cap in  10% of splits
+  cap   5%  ltt_family  held-out correct   0.0%  wrong  0.0% (90th pct  0.0%)  over cap in   0% of splits  (nothing certified in 40/40)
+  cap   5%  deploy threshold (all data, LTT per query): 0.9922 -> 12.6% correct, 3.0% wrong in sample
+  cap  10%  naive       held-out correct  28.6%  wrong 10.1% (90th pct 15.8%)  over cap in  45% of splits
+  cap  10%  ltt_query   held-out correct  23.1%  wrong  6.1% (90th pct 10.4%)  over cap in  15% of splits
+  cap  10%  ltt_family  held-out correct   5.8%  wrong  1.9% (90th pct  4.6%)  over cap in   0% of splits
+  cap  10%  deploy threshold (all data, LTT per query): 0.9777 -> 24.5% correct, 6.8% wrong in sample
+
+wrote results/h200_149_quick/ltt/2026-12-18_004603
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 34540.29it/s]
+encoded in 3.6s
+saved results/h200_149_quick/scorers/learned_149_h200.json: 149 questions, 18043 pairs
+thresholds (learned): {'0.02': 0.9995699524879456, '0.05': 0.99215525992309, '0.10': 0.9777291417121887}
+thresholds (cosine):  {'0.02': 0.9836925268173218, '0.05': 0.9499586458447613, '0.10': 0.9153807163238525}
+coefficients: {'dense': -0.6029999852180481, 'centred': 2.9560000896453857, 'sparse_raw': 0.8939999938011169, 'sparse_wjacc': -1.1540000438690186, 'sparse_unmatched': -0.20999999344348907, 'conflict_time': -0.7730000019073486, 'conflict_ent': -0.30399999022483826, 'len_ratio': 0.0860000029206276}
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 44837.40it/s]
+encoded in 2.9s
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 24433.45it/s]
+
+== parity: pipeline vs offline replay, all families
+  learned, cap 5% (t=0.9922): pipeline 0.144 correct / 0.031 wrong, offline 0.144 / 0.031, lookup 0.64 ms
+  learned, cap 10% (t=0.9777): pipeline 0.277 correct / 0.077 wrong, offline 0.277 / 0.077, lookup 0.63 ms
+  cosine t=0.85: pipeline 0.210 correct / 0.170 wrong (H200: 0.251 / 0.241), lookup 0.20 ms
+
+== held out: train on half the families, run the pipeline on the other half
+  split 0 side 0 cap   5%: learned 0.091 / 0.027   cosine 0.028 / 0.013   (correct / wrong, held-out questions)
+  split 0 side 0 cap  10%: learned 0.228 / 0.088   cosine 0.082 / 0.076   (correct / wrong, held-out questions)
+  split 0 side 1 cap   5%: learned 0.104 / 0.013   cosine 0.046 / 0.030   (correct / wrong, held-out questions)
+  split 0 side 1 cap  10%: learned 0.213 / 0.059   cosine 0.096 / 0.039   (correct / wrong, held-out questions)
+
+== held-out summary (mean over folds; each fold = 5 seeded streams)
+  cap   5% learned  correct   9.7%  wrong  2.0%  over cap in 0/2 folds, serves nothing in 0/2
+  cap   5% cosine   correct   3.7%  wrong  2.1%  over cap in 0/2 folds, serves nothing in 0/2
+  cap  10% learned  correct  22.0%  wrong  7.3%  over cap in 0/2 folds, serves nothing in 0/2
+  cap  10% cosine   correct   8.9%  wrong  5.7%  over cap in 0/2 folds, serves nothing in 0/2
+
+wrote results/h200_149_quick/learned/2026-12-18_004626
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 61353.27it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 0,
+  "hit_rate": 0.0,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 0,
+  "wrong_hits_per_hit": 0.0,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 311,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 459
+  },
+  "write_outcomes": {
+    "STORED": 460
+  },
+  "latency_p50_s": 3.006681560538709,
+  "latency_p95_s": 3.007239261409268,
+  "latency_mean_s": 3.0068418312959535,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": -0.006841831295953504,
+  "saved_by_miss_cost_s": {
+    "1": -0.0068418312959534966,
+    "2": -0.0068418312959534966,
+    "5": -0.0068418312959534966,
+    "10": -0.0068418312959534966,
+    "30": -0.0068418312959534966
+  },
+  "latency_breakdown": {
+    "hit_total": null,
+    "miss_total": {
+      "n": 460,
+      "mean_s": 3.0068418312959535,
+      "p50_s": 3.006681560538709,
+      "p95_s": 3.007239261409268,
+      "max_s": 3.0274526178836823
+    },
+    "miss_overhead": {
+      "n": 460,
+      "mean_s": 0.0068418312959534966,
+      "p50_s": 0.006681560538709164,
+      "p95_s": 0.007239261409267782,
+      "max_s": 0.02745261788368225
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006126634169207967,
+      "p50_s": 0.006052474491298199,
+      "p95_s": 0.006538037955760956,
+      "max_s": 0.01229990366846323
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007151971267455298,
+      "p50_s": 0.0006296089850366116,
+      "p95_s": 0.0007063702214509249,
+      "max_s": 0.02121007163077593
+    },
+    "recheck": null,
+    "write": {
+      "n": 460,
+      "mean_s": 0.00016880947286668032,
+      "p50_s": 0.00016504572704434395,
+      "p95_s": 0.00018645860254764556,
+      "max_s": 0.0003228774294257164
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149_quick/2026-12-18_004852_learned_c0.02_s0.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 44907.39it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 81,
+  "hit_rate": 0.17608695652173914,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 15,
+  "wrong_hits_per_hit": 0.18518518518518517,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 232,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 378
+  },
+  "write_outcomes": {
+    "STORED": 379
+  },
+  "latency_p50_s": 3.0066295275464654,
+  "latency_p95_s": 3.0075408027973025,
+  "latency_mean_s": 2.4786107518872167,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": 0.5213892481127833,
+  "saved_by_miss_cost_s": {
+    "1": 0.16921533506930522,
+    "2": 0.34530229159104436,
+    "5": 0.8735631611562618,
+    "10": 1.7539979437649575,
+    "30": 5.27573707419974
+  },
+  "latency_breakdown": {
+    "hit_total": {
+      "n": 81,
+      "mean_s": 0.006713521367881769,
+      "p50_s": 0.00665360689163208,
+      "p95_s": 0.0071262335404753685,
+      "max_s": 0.007376642897725105
+    },
+    "miss_total": {
+      "n": 379,
+      "mean_s": 3.0069054106525623,
+      "p50_s": 3.0066491356119514,
+      "p95_s": 3.0076498979702593,
+      "max_s": 3.028431883081794
+    },
+    "miss_overhead": {
+      "n": 379,
+      "mean_s": 0.006905410652562465,
+      "p50_s": 0.006649135611951351,
+      "p95_s": 0.007649897970259189,
+      "max_s": 0.028431883081793785
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006154226803261301,
+      "p50_s": 0.006020686123520136,
+      "p95_s": 0.006789799407124519,
+      "max_s": 0.013446250930428505
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.0007166178289638914,
+      "p50_s": 0.0006267670542001724,
+      "p95_s": 0.0007165261078625917,
+      "max_s": 0.022130677476525307
+    },
+    "recheck": {
+      "n": 81,
+      "mean_s": 4.411571555667453e-06,
+      "p50_s": 4.244968295097351e-06,
+      "p95_s": 5.334615707397461e-06,
+      "max_s": 8.147209882736206e-06
+    },
+    "write": {
+      "n": 379,
+      "mean_s": 0.00017001778673685322,
+      "p50_s": 0.00016489438712596893,
+      "p95_s": 0.00019528353586792946,
+      "max_s": 0.0003414163365960121
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149_quick/2026-12-18_004902_learned_c0.05_s0.json
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 41754.03it/s]
+{
+  "queries": 460,
+  "unique_qids": 149,
+  "hits": 163,
+  "hit_rate": 0.35434782608695653,
+  "max_possible_hit_rate": 0.6760869565217391,
+  "wrong_hits": 31,
+  "wrong_hits_per_hit": 0.1901840490797546,
+  "blocked_by_recheck": 0,
+  "missed_opportunities": 152,
+  "miss_reasons": {
+    "no_match": 1,
+    "scorer_reject": 296
+  },
+  "write_outcomes": {
+    "STORED": 297
+  },
+  "latency_p50_s": 3.006630452349782,
+  "latency_p95_s": 3.0073026257567106,
+  "latency_mean_s": 1.943859340019686,
+  "no_cache_mean_s": 3.0,
+  "saved_per_query_s": 1.056140659980314,
+  "saved_by_miss_cost_s": {
+    "1": 0.3474450078064009,
+    "2": 0.7017928338933574,
+    "5": 1.764836312154227,
+    "10": 3.53657544258901,
+    "30": 10.623531964328139
+  },
+  "latency_breakdown": {
+    "hit_total": {
+      "n": 163,
+      "mean_s": 0.006824653252867833,
+      "p50_s": 0.006673217751085758,
+      "p95_s": 0.007712063379585744,
+      "max_s": 0.014369120821356773
+    },
+    "miss_total": {
+      "n": 297,
+      "mean_s": 3.006945716932115,
+      "p50_s": 3.0066740224137902,
+      "p95_s": 3.0074509074911475,
+      "max_s": 3.027633731253445
+    },
+    "miss_overhead": {
+      "n": 297,
+      "mean_s": 0.006945716932114929,
+      "p50_s": 0.006674022413790226,
+      "p95_s": 0.007450907491147518,
+      "max_s": 0.02763373125344515
+    },
+    "embed": {
+      "n": 460,
+      "mean_s": 0.006186255472509758,
+      "p50_s": 0.006047576665878296,
+      "p95_s": 0.006693602818995713,
+      "max_s": 0.01397817861288786
+    },
+    "lookup": {
+      "n": 460,
+      "mean_s": 0.000715032159148351,
+      "p50_s": 0.0006207264959812164,
+      "p95_s": 0.0006948601920157669,
+      "max_s": 0.021274875849485397
+    },
+    "recheck": {
+      "n": 163,
+      "mean_s": 4.319622655587693e-06,
+      "p50_s": 4.070810973644257e-06,
+      "p95_s": 5.488004535436631e-06,
+      "max_s": 1.3433396816253662e-05
+    },
+    "write": {
+      "n": 297,
+      "mean_s": 0.00016800956706507038,
+      "p50_s": 0.00016423221677541733,
+      "p95_s": 0.00018299631774425506,
+      "max_s": 0.0003233663737773895
+    }
+  },
+  "cache_errors": 0
+}
+saved to results/h200_149_quick/2026-12-18_004911_learned_c0.10_s0.json
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 51010.04it/s]
+encoded in 3.6s
+cache = 149 canonical questions, queries = 311 paraphrases, top-5 candidates
+learned LR: trained in 0s
+learned +ColBERT: trained in 0s
+learned no-slot-feat: trained in 0s
+learned dense-only feats: trained in 0s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 12117.93it/s]
+recall@5 of the dense top-5 (candidate ceiling): 0.981
+scorer                       cap1% held-out (in-sample) cap2% held-out (in-sample) cap5% held-out (in-sample)
+cosine                        19.9/1.6 ( 19.9)   29.3/2.9 ( 25.7)   56.3/5.1 ( 58.2)
+centred cosine                18.3/1.6 ( 18.3)   28.0/3.2 ( 22.8)   52.1/4.8 ( 54.3)
+ColBERT                       14.1/1.0 ( 14.1)   19.0/2.9 ( 17.4)   39.9/4.8 ( 39.2)
+sparse (wJaccard)              8.4/1.9 (  6.8)   12.2/4.2 (  9.0)   20.3/6.4 ( 21.2)
+cosine+slots                  29.6/1.6 ( 26.0)   49.8/2.3 ( 51.1)   69.5/5.1 ( 69.1)
+ColBERT+slots                 17.7/1.6 ( 16.7)   34.4/2.6 ( 32.5)   50.5/5.1 ( 50.2)
+learned LR                     9.3/1.9 (  7.1)   17.7/1.9 ( 16.1)   44.1/4.8 ( 44.7)
+learned +ColBERT              11.3/1.9 ( 10.9)   17.0/2.3 ( 21.2)   43.1/4.5 ( 46.6)
+learned no-slot-feat           9.0/1.9 (  8.7)   12.2/1.9 ( 13.2)   34.7/5.1 ( 30.5)
+learned dense-only feats      32.5/1.3 ( 33.1)   37.3/1.6 ( 37.0)   64.0/5.1 ( 65.3)
+learned LR+slots              18.3/1.0 ( 31.8)   43.7/2.3 ( 43.1)   65.3/4.8 ( 65.9)
+learned +ColBERT+slots        27.0/1.0 ( 29.9)   43.4/1.9 ( 47.9)   65.0/5.1 ( 68.8)
+cross-encoder                 10.3/1.3 ( 10.3)   19.0/1.9 ( 18.3)   37.9/6.1 ( 34.4)
+cross-encoder+slots           10.9/1.0 ( 15.4)   27.3/2.9 ( 28.0)   46.3/5.8 ( 48.2)
+wrote results/h200_149_quick/scorers_canon
+wrote ['scorers_bars.png', 'scorers_cosine.png', 'scorers_frontier.png'] to results/h200_149_quick/scorers_canon/plots
+149 questions, 460 phrasings, 74 families, 5 streams x 460 queries, device cuda:0
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 49508.61it/s]
+encoded in 3.7s
+slot check on 460^2/2 pairs: 0.1s; slots reject 76.1% of all pairs
+cosine: 34s
+cosine+slots: 37s
+learned: 34s
+learned+slots: 37s
+# Scorer comparison (configs/_run_h200_149_quick.yaml)
+
+Stream ceiling 67.6%, warm ceiling 98.7%. Cells: correct % / wrong %, shares of all queries. Held-out = threshold chosen on other families.
+
+## stream, held-out
+
+| scorer | cap 1% | cap 2% | cap 5% |
+|---|---|---|---|
+| cosine | 1.9 / 1.3 | 3.4 / 2.2 | 8.1 / 5.5 |
+| cosine+slots | 13.5 / 1.7 | 15.7 / 2.8 | 25.0 / 5.5 |
+| learned | 3.5 / 1.6 | 9.7 / 2.7 | 20.3 / 5.4 |
+| learned+slots | 10.0 / 1.4 | 19.8 / 2.6 | 33.0 / 5.0 |
+
+## stream, in-sample
+
+| scorer | cap 1% | cap 2% | cap 5% |
+|---|---|---|---|
+| cosine | 1.1 / 0.7 | 3.0 / 1.7 | 7.9 / 4.9 |
+| cosine+slots | 12.5 / 0.8 | 13.7 / 1.7 | 25.8 / 5.0 |
+| learned | 1.7 / 0.9 | 9.2 / 1.8 | 21.5 / 5.0 |
+| learned+slots | 9.9 / 1.0 | 20.1 / 1.9 | 33.0 / 4.8 |
+
+## warm, held-out
+
+| scorer | cap 1% | cap 2% | cap 5% |
+|---|---|---|---|
+| cosine | 1.3 / 0.9 | 2.4 / 2.2 | 7.6 / 5.4 |
+| cosine+slots | 22.4 / 0.9 | 24.6 / 2.2 | 42.0 / 5.2 |
+| learned | 4.6 / 1.5 | 15.0 / 2.8 | 35.0 / 4.8 |
+| learned+slots | 11.7 / 1.1 | 24.8 / 2.0 | 54.3 / 5.2 |
+
+## warm, in-sample
+
+| scorer | cap 1% | cap 2% | cap 5% |
+|---|---|---|---|
+| cosine | 2.2 / 0.9 | 2.8 / 1.7 | 8.3 / 4.8 |
+| cosine+slots | 23.7 / 0.9 | 25.7 / 2.0 | 42.8 / 5.0 |
+| learned | 1.5 / 0.9 | 7.4 / 1.5 | 36.3 / 5.0 |
+| learned+slots | 7.8 / 0.9 | 27.2 / 2.0 | 53.5 / 5.0 |
+
+wrote results/h200_149_quick/scorer_compare
