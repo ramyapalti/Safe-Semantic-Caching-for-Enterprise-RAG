@@ -511,7 +511,7 @@ By submitting, the team confirms that the analysis, interpretations, and conclus
 
 ## 10. License and Citation
 
-Released under the [GPL-3.0](LICENSE) License. The course recommends MIT, Apache-2.0 or BSD, and changing it needs every member's agreement.
+Released under the [MIT](LICENSE) License. 
 
 ```bibtex
 @misc{team7_2026hpml,
