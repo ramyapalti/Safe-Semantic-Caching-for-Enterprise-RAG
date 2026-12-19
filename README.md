@@ -1,4 +1,4 @@
-# HPML Final Project : SafeCache, a Safe Semantic Cache for Enterprise-RAG
+# HPML Final Project: SafeCache, a Safe Semantic Cache for Enterprise-RAG
 
 > **Course:** COMS 6998 High Performance Machine Learning, Columbia University
 > **Semester:** Fall 2026
@@ -15,23 +15,23 @@ The risk is a **wrong hit**: a question that looks similar but asks something di
 
 - **Team ID:** 7
 - **Members:**
-  - Ramyasri Palti (`rp3402`, GitHub: [@ramyapalti](https://github.com/ramyapalti)): Warm cache experiment scripts for Scorer families, LLM judge and its precision/backend sweep, blend and band policies for Judge Gate
-  - Shubham Anil Varma (`sv2918`, GitHub: [@shubham17varma](https://github.com/shubham17varma): Warm-cache ablation, Automatic look-alike check, Cold cache, cache capacity and eviction policies, spot checks 
-  - Vlad Pyltsov (`vp2517`, GitHub: [@starship204](https://github.com/starship204)): Data pipeline, Question-answers extraction, slot rules and verifiers, cosine indices, prompt variants, adapter research track
-  - Rishabh Karmakar (`rck2151`, GitHub: [@rishabh-karmakar](https://github.com/rishabh-karmakar)): H200 runs and orchestration, profiling, report and dashboard export, Interactive dashboard
+  - Ramyasri Palti (`rp3402`, GitHub: [@ramyapalti](https://github.com/ramyapalti)): Warm cache experiment scripts for scorer families, LLM judge and its precision/backend sweep, blend and band policies for Judge Gate
+  - Shubham Anil Varma (`sv2918`, GitHub: [@shubham17varma](https://github.com/shubham17varma)): Warm-cache ablation, automatic look-alike check, cold cache baseline and optimization, cache capacity and eviction policies, spot checks and slot rules, logistic regression for similarity indices.
+  - Vlad Pyltsov (`vp2517`, GitHub: [@starship204](https://github.com/starship204)): Data pipeline, question-answer extraction, slot rules and verifiers, cosine indices, prompt variants, adapter research track.
+  - Rishabh Karmakar (`rck2151`, GitHub: [@rishabh-karmakar](https://github.com/rishabh-karmakar)): H200 runs and orchestration, profiling, report and dashboard export, interactive dashboard.
 
 
 ### Contribution Statements
 
-- **Ramyasri Palti:** 
-  - Worked on warm cache experiment scripts and plots for Scorer families, LLM Judge and its precision/backend sweep, Blend and Band policies for Judge Gate `src/safecache/{judge,scorer,m3,frames}.py`, `scripts/{eval_judge_canon,canon_heldout,eval_canon_variants,eval_canon_floor,eval_judge_bands,scorer_registry}.py`;
+- **Ramyasri Palti:**
+  - Worked on warm cache experiment scripts and plots for scorer families, LLM judge and its precision/backend sweep, blend and band policies for Judge Gate `src/safecache/{judge,scorer,m3,frames}.py`, `scripts/{eval_judge_canon,canon_heldout,eval_canon_variants,eval_canon_floor,eval_judge_bands,scorer_registry}.py`;
  experiments W0–W2, W4, W5
-- **Shubham Anil Varma:** `<statement, written by Shubham>`
-  - *Facts to cite:* `sv-main` branch (15 commits as author, 8 as co-author); `scripts/{warm_ablation,cache_capacity,end_to_end,cold_cache,generate_paraphrases}.py`, `src/safecache/lookalikes.py`, `h200/`; experiments W6, C1–C3.
-- **Vlad Pyltsov (starship204):** 
+- **Shubham Anil Varma:** Warm-cache ablation, automatic look-alike check, cold cache baseline and optimization, cache capacity and eviction policies, spot checks and slot rules, logistic regression for similarity indices.
+  - `sv-main` branch (15 commits as author, 8 as co-author); `scripts/{warm_ablation,cache_capacity,end_to_end,cold_cache,generate_paraphrases}.py`, `src/safecache/lookalikes.py`, `h200/`; experiments W6, C1–C3.
+- **Vlad Pyltsov (starship204):**
   - Created benchmark (question and document retrieval, JSON format formulation) and pipeline; conducted slot experiments, judge sweep, prompt sweep, embedding experimentation (including cross-encoding); `pipeline` branch (7 commits as author, 8 as co-author); data ingestion (`scripts/{ingest,make_acl,make_bench,check_questions}.py`), cosine indices, slot rules (`src/safecache/verify.py`), prompt variants (`scripts/{experiments,h200_experiments}.py`), adapter track; experiment W3.
-- **Rishabh Karmakar:** `<statement, written by Rishabh>`
-  - *Facts to cite:* `h200_testing_1512` branch (6 commits as author, 5 as co-author); H200 runs behind `results/h200_149/` and `results/h200_part3/`, profiler traces, `logs/h200_149/`, report and dashboard export.
+- **Rishabh Karmakar:** H200 runs and orchestration, profiling, report and dashboard export, interactive dashboard.
+  - `h200_testing_1512` branch (6 commits as author, 5 as co-author); H200 runs behind `results/h200_149/` and `results/h200_part3/`, profiler traces, `logs/h200_149/`, report and dashboard export.
 
 ## Submission Links
 
@@ -41,7 +41,7 @@ The risk is a **wrong hit**: a question that looks similar but asks something di
 | Experiment-tracking dashboard (public) | W&B: [https://forge.coreweave.com/wandb/rck2151-columbia-university/safecache-hpml](https://forge.coreweave.com/wandb/rck2151-columbia-university/safecache-hpml); static export: [`results/h200_149/dashboard/index.html`](results/h200_149/dashboard/index.html) |
 | Final report | [`deliverables/Team7_HPML_Final_Report.pdf`](deliverables/) |
 | Final presentation | [`deliverables/Team7_HPML_Final_Presentation.pptx`](deliverables/) |
-| Demo Website | [https://safe-semantic-cache.streamlit.app/](https://safe-semantic-cache.streamlit.app/) |
+| Demo website | [https://safe-semantic-cache.streamlit.app/](https://safe-semantic-cache.streamlit.app/) |
 | Full results report (every table) | [`results/h200_149/report/REPORT.md`](results/h200_149/report/REPORT.md) |
 | Every command / experiment map / code walkthrough | [COMMANDS.md](COMMANDS.md) · [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) · [docs/CODE_STRUCTURE.md](docs/CODE_STRUCTURE.md) |
 
@@ -61,7 +61,7 @@ The project's goal is to serve more correct hits within a fixed wrong-hit budget
 
 - **Models:**
   - **Encoder:** BAAI/bge-m3 (568M parameters, dense, sparse and ColBERT heads), fp32 baseline.
-  - **LLM judges:** Qwen3-0.6B / 1.7B / 4B  / 8B and Qwen2.5-3B-Instruct. 
+  - **LLM judges:** Qwen3-0.6B / 1.7B / 4B / 8B and Qwen2.5-3B-Instruct.
   - **Learned scorer:** logistic regression, 8 features (dense and centred cosine, 3 sparse-match scores, 2 slot-conflict flags, length ratio), 9 parameters (`src/safecache/scorer.py`).
 - **Frameworks:** PyTorch 2.12.1, Hugging Face transformers 5.24.0, sentence-transformers 6.3.0, bitsandbytes 0.51.0 (int8/nf4), vLLM 0.34.0 (fp16/fp8/AWQ/GPTQ), FAISS 1.16.0, scikit-learn 1.9.1. Pinned in [`requirements.txt`](requirements.txt) and [`requirements-vllm.txt`](requirements-vllm.txt).
 - **Dataset** ([`data/processed/`](data/processed/), 2.6 MB):
@@ -69,8 +69,8 @@ The project's goal is to serve more correct hits within a fixed wrong-hit budget
   - 311 paraphrases (460 phrasings in all).
   - 74 groups of questions. 49 groups are look-alike families of 2 to 6 questions that differ only in a detail (124 questions in all). The other 25 groups are single questions ([`miss_answers_149.jsonl`](data/processed/miss_answers_149.jsonl), [`families.json`](results/h200_149/hard_negatives/families.json)).
   - Five shuffled 460-query streams (`bench149_seed{0..4}.jsonl`).
-  - **Note**: The raw source documents and dataset folder are not committed as it is sensitive data. Instead, the repository includes [`data/mock/`](data/mock/), which has the same files and structure filled with invented data, for reviewing the format and running every script.
-- **Changes from upstream:** The models and libraries are used unmodified. RAG pipeline is untouched as the safe cache sits before the RAG pipeline.
+  - **Note**: The raw source documents and dataset folder are not committed because they are sensitive. Instead, the repository includes [`data/mock/`](data/mock/), which has the same files and structure filled with invented data, for reviewing the format and running every script.
+- **Changes from upstream:** The models and libraries are used unmodified. The RAG pipeline is untouched, as the safe cache sits before it.
 - **Hardware:**
   - 1× NVIDIA H200 on a shared team node, driver 580.173.02, CUDA 13.0, Python 3.12. The preflight check of the committed run found no other process on the GPU ([preflight.log](logs/h200_149/preflight.log)).
 
@@ -78,7 +78,7 @@ The project's goal is to serve more correct hits within a fixed wrong-hit budget
 
 **Warm cache.**
 - **Cache contents:** filled before any query with all 149 canonical questions.
-- **Queries:** the 311 paraphrases, each has exactly one correct cached entry.
+- **Queries:** the 311 paraphrases. Each has exactly one correct cached entry.
 - **Held-out evaluation:**
   - The groups of questions are split into 5 folds. The 311 queries come from 70 of the 74 groups, because the other 4 groups hold only questions without a paraphrase.
   - For every wrong-hit budget, each setup's settings are chosen on 4 folds and scored on the 5th, rotating through all 5.
@@ -184,7 +184,7 @@ Optimizations 1, 2, 3, 6 and 7 target the quality bottleneck mentioned above. Op
 
 | # | Hypothesis | Optimization  | Target metric | Predicted effect | Measured effect |
 | --- | --- | --- | --- | --- | --- |
-| 1 | • Most wrong hits are look-alikes that differ in one detail (year/number/ name). An exact check on these details can reject them without a model | Slot rules drop a candidate whose time period, date, number, product, company, region or price basis differs from the query (`src/safecache/verify.py`) | • correct hits at a fixed wrong budget<br>• no added latency | • Fewer wrong hits at the same threshold, so more correct hits fit in each budget<br>• No measurable added latency | • Warm: correct @2% 29.3 → 49.8% (top-3 and top-5), @5% 56.3 → 69.5% (top-3) or 69.8% (top-5)<br>• Cold: wrong 13.3 → 3.6% at the same threshold (correct 18.4 → 22.4%), the same at top-3 and top-5 |
+| 1 | • Most wrong hits are look-alikes that differ in one detail (year/number/name). An exact check on these details can reject them without a model | Slot rules drop a candidate whose time period, date, number, product, company, region or price basis differs from the query (`src/safecache/verify.py`) | • correct hits at a fixed wrong budget<br>• no added latency | • Fewer wrong hits at the same threshold, so more correct hits fit in each budget<br>• No measurable added latency | • Warm: correct @2% 29.3 → 49.8% (top-3 and top-5), @5% 56.3 → 69.5% (top-3) or 69.8% (top-5)<br>• Cold: wrong 13.3 → 3.6% at the same threshold (correct 18.4 → 22.4%), the same at top-3 and top-5 |
 | 2 | Cosine score barely changes when one word differs (Q3 vs Q4), but word-level signals and a cross-encoder can catch it | Other scorer families: learned LR, ColBERT, sparse term overlap, cross-encoder, centred cosine (14 scorers compared in experiment W1) | correct hits at a fixed wrong budget | More correct hits than cosine at each budget. The learned scorer that combines cosine, sparse and slot-conflict features gives the most correct hits | • Best without the judge: cosine+slots: 49.8% @2%, 69.5% (top-3) or 69.8% (top-5) @5%<br>• Learned LR+slots: 44.1% (top-3) or 43.7% (top-5) @2%, 65.3% @5% |
 | 3 | An LLM that reads both questions together can judge whether they have the same meaning. Combining its P(Yes) with the scorer uses both signals | LLM judge (Qwen3-4B) on the top-3/top-5 candidates. Its P(Yes) is averaged with the scorer's score (blend) (W2) | • correct hits at a fixed wrong budget<br>• Judge calls per query  | A large gain in correct hits at every budget, at a cost of one to three judge calls per query | • Warm, cosine+slots + judge (blend): @1% 57.6%, @2% **75.6%**, @5% **83.3%** at top-3 and at top-5, with 1.70 calls / query at top-3 and 2.46 at top-5<br>• Cold, top-3: 55.2% correct, 3.5% wrong, 0.91 calls (cosine + judge without slots: 51.7% / 5.6%)<br>• Cold, top-5: 55.5% correct, 3.7% wrong, 0.99 calls (cosine + judge without slots: 52.0% / 5.7%) |
 | 4 | • Lower precision stores fewer bytes per weight, which cuts GPU memory<br>• int8 and fp8 run on faster tensor cores, which should cut latency<br>• At batch 1 the judge is limited by per-call overhead, so a serving engine with less overhead cuts latency | Judge precision and serving backend: HF int8 / nf4, AWQ, vLLM fp8 / fp16 (W4) | • GPU memory<br>• judge latency<br>• throughput<br>• quality must hold | • int8 and nf4 cut memory 2–3×<br>• int8 cuts batch-1 latency by up to 2×<br>• vLLM cuts batch-1 latency several-fold<br>• Correct hits within about 2 percentage points of the fp16 judge | • HF nf4: peak memory 8.6 → 3.2 GB (2.7× less), p50 40.4 ms (2× slower than fp16)<br>• HF int8: p50 125 ms (6× slower than fp16)<br>• vLLM fp16: p50 20.7 → 7.4 ms (2.8×)<br>• vLLM fp8: 3.3× pairs/s<br>• Correct @2% from 1.9 percentage points lower to 1.0 higher than fp16, across the quantized judges (top-5, learned LR+slots + judge with the band rule)<br>• Cold: judge time per candidate (both prompts) p50 50.3 → 22.8 ms (HF bf16 → vLLM fp16) |
@@ -298,7 +298,7 @@ All five models × every precision: [REPORT §9](results/h200_149/report/REPORT.
 ├── scripts/                  # one module per step: data, evaluation, sweeps, plots (python -m scripts.<name>)
 ├── jobs/                     # H200 orchestration (run_all.sh), report (make_report.py), dashboard (export_dashboard.py)
 ├── h200/                     # cold-cache job for the H200 (runs scripts/cold_cache.py)
-├── data/mock/           # documents, ACLs, questions, look-alike families, query streams. Private repository(of Sentarian) has data/processed which has original data that can't be shared 
+├── data/mock/           # documents, ACLs, questions, look-alike families, query streams. The private repository (of Sentarian) has data/processed, which holds the original data that can't be shared
 │   └── rag_pipeline/ 
 ├── results/
 │   ├── h200_149/             # warm/, cold/, judge_canon/, profile/, report/, dashboard/, embeddings/
@@ -353,7 +353,7 @@ pytest -q                                                       # 35 tests
 ### 6.2 Data
 
 The benchmark data in `data/processed/` is not committed, except `acl.jsonl`.
-As the data is sensitive, we pushed data/mock as mock data which follows the structure of original data of Sentarian.
+As the data is sensitive, we pushed data/mock as mock data which follows the structure of the original data of Sentarian.
 
 Models download from Hugging Face on first use:
 - `BAAI/bge-m3` goes into `models/bge-m3`. The CPU-only run downloads it automatically.
@@ -488,7 +488,7 @@ Released under the [GPL-3.0](LICENSE) License. The course recommends MIT, Apache
 ```bibtex
 @misc{team7_2026hpml,
   title  = {SafeCache: a Safe Semantic Cache in Front of RAG},
-  author = {Palti, Ramyasri and Varma, Shubham Anil and Karmakar, Rishabh and Vlad Pyltsov},
+  author = {Palti, Ramyasri and Varma, Shubham Anil and Karmakar, Rishabh and Pyltsov, Vlad},
   year   = {2026},
   note   = {HPML Fall 2026 Final Project, Columbia University},
   url    = {https://github.com/ramyapalti/Safe-Semantic-Caching-for-Enterprise-RAG}
