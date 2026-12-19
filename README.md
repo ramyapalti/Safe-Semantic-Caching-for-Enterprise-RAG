@@ -436,29 +436,56 @@ Full GPU run on the H200 (about 1.5 hours): `bash jobs/setup_server.sh && bash j
 
 ### 8.2 Explain the result and trade-offs (08)
 
-`<Team, in your own words, 3 to 6 bullets. Each: the measured effect, because <reason supported by the profiling in 3.2>. Then the trade-offs (quality, latency, memory, generality, effort) and what did not work, with 1 or 2 figures.>`
+- **Slot rules and the judge raise correct hits, because plain cosine cannot tell paraphrases from look-alikes.**
+  - Paraphrases and look-alikes get similar cosine scores ([histogram](results/h200_149/report/figures/bands_plots_bands_cosine.png)). For pairs with cosine 0.80 or higher, cosine separates the two with an AUC of 0.59, and the Qwen3-4B judge with an AUC of 0.94 ([bands.csv](results/h200_149/report/tables/bands.csv)). AUC is the chance that a paraphrase pair gets a higher score than a look-alike pair, so 0.5 is no better than chance.
+  - In the W6 setting, the slot rules remove 62% of look-alike candidates and 5.5% of paraphrase candidates ([ceilings.json](results/h200_149/warm/w6_checks_ablation/2026-12-17_154420/ceilings.json)).
+  - Each part alone falls short. At 2% wrong, cosine+slots gives 49.8%. The judge alone gives 61.1% at 3 (top-3) or 5 (top-5) calls per query, and stays at 61.1% at 5% wrong. With the HF fp16 judge scores it gives 61.4%. Together, cosine+slots + judge gives 75.6%.
+- **The judge adds little to response time, because a RAG call takes about 390 times as long as a cache hit with the judge.**
+  - A hit takes 7.84 ms without the judge and 29.2 ms with it (p50, vLLM fp16, top-5). One RAG call takes 11.4 s at the median.
+  - In the cold live run, the judge takes 22 ms per query on average. This is about 0.3% of the 6.95 s that the cache saves per query, using the measured RAG time of each query, not the fixed 3 s of Section 4.
+  - Over the three 460-query streams of the live run, the mean response time falls from 11.9 s without a cache to 4.9 s, and the p90 from 18.4 s to 14.4 s. These are computed from [live_queries.csv](results/h200_part3/2026-12-16_004827_vllm-fp16/live_queries.csv) (bench, no spot checks), with each miss charged its measured RAG time from [rag_latency.csv](results/rag_pipeline/rag_latency.csv).
+- **Lower precision did not cut latency under Hugging Face.** We expected int8 to be faster (half the bytes, faster tensor cores), but HF int8 was 6× slower than fp16 and nf4 2× slower. At batch 1 the judge uses under 2% of the GPU's compute and bandwidth (3.2), so fewer bytes save little, while int8 adds outlier handling and nf4 converts weights back to fp16 before every multiply. Memory still fell (int8 0.57×, nf4 0.37× of fp16). The profiler op tables of the 1.5B judge show these extra steps on every multiply ([int8](results/h200_149/profile/ops_judge_hf-int8-fp16.txt), [nf4](results/h200_149/profile/ops_judge_hf-nf4-fp16.txt)).
+- **vLLM cut judge latency, because at batch 1 most of the time is a fixed cost per call.**
+  - At batch 1, the 1.5B judge in the profiler run reaches 12.0 of the card's 801 TFLOP/s and 70.5 of its 4,203 GB/s. Both are under 2%.
+  - Batch 64 scores 64 times as many pairs as batch 1 in 3 times the time (131.2 vs 43.8 ms). So most of the batch-1 time does not depend on the amount of math.
+  - vLLM has less fixed cost per call. It cuts the Qwen3-4B p50 from 20.7 to 7.4 ms (2.8×) with fp16 and to 7.9 ms (2.6×) with fp8, with the same correct hits within 0.3 points.
+- **A larger judge gives more correct hits, because it separates look-alikes better, but it needs more memory.**
+  - The AUC against look-alikes grows with size (HF fp16): Qwen3-0.6B 0.64, 1.7B 0.79, 4B 0.90, 8B 0.95.
+  - Correct @2% (top-5, `learned LR+slots` + judge with the band rule) grows the same way: 44.7%, 52.4%, 61.1% and 74.0%.
+  - With cosine+slots + judge, Qwen3-8B gives 85.9% @2% against 75.6% for Qwen3-4B, and 77.5% against 54.0% at 0.5% wrong (HF fp16, [heldout.csv](results/h200_149/judge_canon/summary/heldout.csv)). With vLLM fp8 it gives 86.2% @2%, as in Section 4.
+  - Peak memory doubles from 8.6 to 16.9 GB. The batch-1 p50 stays about the same (20.7 vs 21.3 ms).
+  - The 0.6B judge is worse than plain cosine on pairs with cosine below 0.80 (AUC 0.58 vs 0.75).
+- **Band uses far fewer judge calls than blend, but it gives fewer correct hits at the looser budgets.**
+  - At 5% wrong (top-5), band uses 0.35 judge calls per query against 2.46 for blend, which is 7.0× fewer. Correct hits fall from 83.3% to 74.0%.
+  - At this budget, the band's thresholds let the scorer decide most queries alone, and the scorer alone gives 69.8% @5%.
+  - At 2% wrong, band gives 60.5% at 0.96 (top-3) or 1.15 (top-5) calls per query, against 75.6% for blend.
+  - At 1% wrong, band gives more correct hits than blend (59.8% vs 57.6% at top-5) with 1.39 calls per query.
 
-- **Lower precision did not cut latency under Hugging Face.** We expected int8 to be faster (half the bytes, faster tensor cores), but HF int8 was 6× slower than fp16 and nf4 2× slower. At batch 1 the judge uses under 2% of the GPU's compute and bandwidth (3.2), so fewer bytes save little, while int8 adds outlier handling and nf4 converts weights back to fp16 before every multiply. Memory still fell (int8 0.57×, nf4 0.37× of fp16).
+**Trade-offs.**
 
-Measured trade-offs to draw on (facts only, from the tables above):
-- **Judge calls vs correct hits:**
-  - blend uses 1.70 calls/query at top-3 and 2.46 at top-5 for 75.6% @2%;
-  - band uses 0.96 calls at top-3 and 1.15 at top-5 for 60.5% @2%;
-  - judge alone uses 3.0 calls at top-3 and 5.0 at top-5 for 61.1% @2%, and stays at 61.1% @5%.
-- **Precision:**
-  - HF int8 has 0.57× the memory of fp16 but a 6× higher p50 (125 vs 20.7 ms);
-  - HF nf4 has 0.37× the memory and a 2× higher p50;
-  - vLLM fp16/fp8 have a 2.6–2.8× lower p50 at the same quality;
-  - AWQ is 1.9 pp lower @2%.
-- **Judge size** (correct @2%, top-5, `learned LR+slots` + judge with the band rule, HF fp16): Qwen3-0.6B 44.7%, 1.7B 52.4%, 4B 61.1%, 8B 74.0%. Peak memory 1.6 / 3.9 / 8.6 / 16.9 GB.
-- **Spot checks (cold, top-5):** "judge unsure" cuts wrong hits 3.7 → 1.2% and correct 55.5 → 42.8%, re-running 15.7% of queries.
-- **Encoder precision:** bf16 is slower than fp32 at batch 1 (9.13 vs 7.91 ms hit) and 5.1× faster in throughput at batch 128.
-- **Look-alike families:** automatic detection reaches 59.8% @5% against 91.5% with the true families (W6, every phrasing as a query and all other phrasings cached, top-5).
-- **Not fully run:** W3 prompt variants. Only a small smoke test ran on the H200, so no results are reported.
+| Choice | Gain | Cost |
+| --- | --- | --- |
+| Add slot rules to cosine | Correct @2% 29.3 → 49.8% (warm), at 0.11 ms per query for the slot rules and scorer | The lexicon of periods, products, companies and regions was written while looking at this corpus ([verify.py](src/safecache/verify.py)). A new domain needs a new lexicon, and the slot results here are optimistic |
+| Add the Qwen3-4B judge (blend) | Correct @2% 49.8 → 75.6% (warm) | 1.70 (top-3) or 2.46 (top-5) judge calls per query. Hit p50 7.84 → 29.2 ms (cold, vLLM fp16, top-5) |
+| Band instead of blend | 7.0× fewer judge calls @5% (0.35 vs 2.46, top-5) | Correct @5% 83.3 → 74.0% |
+| Qwen3-8B instead of Qwen3-4B | Correct @2% 75.6 → 85.9% (HF fp16) | Peak memory 8.6 → 16.9 GB |
+| HF nf4 instead of HF fp16 | Peak memory 8.6 → 3.2 GB, correct @2% 61.7% vs 61.1% (band rule) | p50 20.7 → 40.4 ms |
+| "Judge unsure" spot checks | Wrong hits 3.7 → 1.2% (cold, top-5) | Correct 55.5 → 42.8%, and 15.7% of queries go through RAG again |
 
-Trade-off figures: [warm: latency and memory vs correct](results/h200_149/report/figures/tradeoff_latency_memory_vs_correct.png) · [cold: live per-query time](results/h200_149/cold/c3_judge_precision_latency/plots/cold_latency.png) · [cold: spot checks](results/h200_149/report/figures/c2_capacity_spotchecks_plots_cold_spotchecks.png)
+All results come from one corpus of 149 questions. One query is 0.32 points of the 311 warm queries, so a difference of 1 to 2 points is only 3 to 6 queries.
 
-![Families with and without the judge](results/h200_149/report/figures/w2_families_judge_families_judge_Qwen3-4B.png)
+**What did not work.**
+- HF int8 and nf4 did not make the judge faster (see above).
+- The bf16 encoder is slower at batch 1, with a hit time of 9.13 ms against 7.91 ms for fp32. At batch 1 the encoder runs at 4.0 TFLOP/s in both fp32 and bf16, far below the 51 TFLOP/s fp32 peak, so the faster bf16 math does not help. bf16 helps only at large batches, with 5.1× the fp32 throughput at batch 128.
+- The automatic look-alike check reaches 59.8% @5% against 91.5% with the true families (W6, every phrasing as a query and all other phrasings cached, top-5). It finds only 41% of the look-alikes, and it also removes 1.7% of the paraphrases.
+- Quantizing the other judges cost more quality than for Qwen3-4B. Correct @2% fell by 5.5 points for Qwen3-1.7B with vLLM fp8, by 3.9 points for Qwen3-8B with HF int8 or nf4, and by 6.8 points for Qwen2.5-3B with GPTQ-Int4 ([baseline_vs_optimized.csv](results/h200_149/report/tables/baseline_vs_optimized.csv)). For Qwen3-4B, the change was from 1.9 points lower (AWQ) to 1.0 point higher.
+- A lower cosine cutoff does not help. On the cold cache, plain cosine at 0.70 serves 34.5% correct, but 37.9% of all queries get a wrong answer ([cold_baseline_cosine_top3.csv](results/h200_149/report/tables/cold_baseline_cosine_top3.csv)).
+
+![Correct hits with and without the judge](results/h200_149/report/figures/w2_families_judge_families_judge_Qwen3-4B.png)
+
+![Judge latency and memory vs correct hits](results/h200_149/report/figures/tradeoff_latency_memory_vs_correct.png)
+
+More figures: [cold: live per-query time](results/h200_149/cold/c3_judge_precision_latency/plots/cold_latency.png) · [cold: spot checks](results/h200_149/report/figures/c2_capacity_spotchecks_plots_cold_spotchecks.png)
 
 ---
 
