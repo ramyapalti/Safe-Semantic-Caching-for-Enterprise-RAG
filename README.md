@@ -39,8 +39,8 @@ The risk is a **wrong hit**: a question that looks similar but asks something di
 | --- | --- |
 | GitHub repository | [ramyapalti/Safe-Semantic-Caching-for-Enterprise-RAG](https://github.com/ramyapalti/Safe-Semantic-Caching-for-Enterprise-RAG) (public copy of the private development repository [Sentarian/Safe-Semantic-Caching-for-RAG](https://github.com/Sentarian/Safe-Semantic-Caching-for-RAG), branch `gpu-pipeline`) |
 | Experiment-tracking dashboard (public) | W&B: [https://forge.coreweave.com/wandb/rck2151-columbia-university/safecache-hpml](https://forge.coreweave.com/wandb/rck2151-columbia-university/safecache-hpml); static export: [`results/h200_149/dashboard/index.html`](results/h200_149/dashboard/index.html) |
-| Final report | [`deliverables/Team7_HPML_Final_Report.pdf`](deliverables/) |
-| Final presentation | [`deliverables/Team7_HPML_Final_Presentation.pptx`](deliverables/) |
+| Final report | [`deliverables/Team7_HPML_Final_Report.pdf`](deliverables/Team7_HPML_Final_Report.pdf) |
+| Final presentation | [`deliverables/Team7_HPML_Final_Presentation.pptx`](deliverables/Team7_HPML_Final_Presentation.pptx) |
 | Medium Blog | [`Your Semantic Cache Can't Tell February From March`](https://medium.com/@rishabh.rk1705/your-semantic-cache-cant-tell-february-from-march-7340dcead5da) |
 | Demo website | [https://safe-semantic-cache.streamlit.app/](https://safe-semantic-cache.streamlit.app/) |
 | Full results report (every table) | [`results/h200_149/report/REPORT.md`](results/h200_149/report/REPORT.md) |
