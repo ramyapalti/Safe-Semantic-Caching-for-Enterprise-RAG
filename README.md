@@ -471,8 +471,6 @@ Trade-off figures: [warm: latency and memory vs correct](results/h200_149/report
 | Claude Code (Anthropic) | Documentation: Setup, protocols, decision rules, measurement method, tables of numbers, COMMANDS.md, docs/CODE_STRUCTURE.md, docs/EXPERIMENTS.md | `README.md`, `COMMANDS.md`, `docs/` | Checked every number against `results/`; every link and path verified |
 | Claude (chat, Anthropic) | Help with writing and debugging code during development; scripts that collect the H200 results and draw the report figures (`scripts/make_figs.py`, `scripts/sim_extra.py`, `scripts/inventory.py`); drafting and editing the report text | `scripts/`, report figures and text | Every number checked manually against `results/` and the run logs; figures re-generated and compared with the result tables; a teammate cross-checked the report numbers against the repository |
 
-The explanation of the results and trade-offs (8.2), the conclusions and the contribution statements were written by the team.
-
 By submitting, the team confirms that the analysis, interpretations, and conclusions are our own and that all AI assistance is disclosed above.
 
 ---
