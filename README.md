@@ -41,6 +41,7 @@ The risk is a **wrong hit**: a question that looks similar but asks something di
 | Experiment-tracking dashboard (public) | W&B: [https://forge.coreweave.com/wandb/rck2151-columbia-university/safecache-hpml](https://forge.coreweave.com/wandb/rck2151-columbia-university/safecache-hpml); static export: [`results/h200_149/dashboard/index.html`](results/h200_149/dashboard/index.html) |
 | Final report | [`deliverables/Team7_HPML_Final_Report.pdf`](deliverables/) |
 | Final presentation | [`deliverables/Team7_HPML_Final_Presentation.pptx`](deliverables/) |
+| Demo Website | [https://safe-semantic-cache.streamlit.app/](https://safe-semantic-cache.streamlit.app/) |
 | Full results report (every table) | [`results/h200_149/report/REPORT.md`](results/h200_149/report/REPORT.md) |
 | Every command / experiment map / code walkthrough | [COMMANDS.md](COMMANDS.md) · [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) · [docs/CODE_STRUCTURE.md](docs/CODE_STRUCTURE.md) |
 
@@ -291,7 +292,8 @@ All five models × every precision: [REPORT §9](results/h200_149/report/REPORT.
 ├── scripts/                  # one module per step: data, evaluation, sweeps, plots (python -m scripts.<name>)
 ├── jobs/                     # H200 orchestration (run_all.sh), report (make_report.py), dashboard (export_dashboard.py)
 ├── h200/                     # cold-cache job for the H200 (runs scripts/cold_cache.py)
-├── data/mock/           # documents, ACLs, questions, look-alike families, query streams. Private repository(of Sentarian) has data/processed which has original data that can't be shared has 
+├── data/mock/           # documents, ACLs, questions, look-alike families, query streams. Private repository(of Sentarian) has data/processed which has original data that can't be shared 
+│   └── rag_pipeline/ 
 ├── results/
 │   ├── h200_149/             # warm/, cold/, judge_canon/, profile/, report/, dashboard/, embeddings/
 │   └── h200_part3/           # cold cache on the H200 (HF bf16, vLLM fp16): judge scores, timings, live replay
@@ -345,12 +347,11 @@ pytest -q                                                       # 35 tests
 ### 6.2 Data
 
 The benchmark data is committed in `data/processed/` (2.6 MB).
+As the data is sensitive, we pushed data/mock as mock data which follows the structure of original data of Sentarian.
 
 Models download from Hugging Face on first use:
 - `BAAI/bge-m3` goes into `models/bge-m3`. The CPU-only run downloads it automatically.
 - The Qwen judges go into `HF_HOME`.
-
-Nothing over 100 MB is committed. The largest `torch.profiler` trace (68 MB, int8 judge) is left out; `<external link>`.
 
 ### 6.3 Baseline and Optimized Runs
 
