@@ -1,6 +1,6 @@
 # Which branch has which code
 
-This page is for the team. It records where each part of SafeCache came from, so that the merge into `gpu-pipeline` can be checked and each person's work can be credited. The merge steps are in [MERGE_PLAN.md](MERGE_PLAN.md).
+This page is for the team. It records where each part of SafeCache came from, so that the merge into `gpu-pipeline` can be checked and each person's work can be credited.
 
 ## How the branches relate
 
