@@ -1,6 +1,6 @@
 # Part 3 on the H200: cold start and limited cache, with real GPU latency
 
-This folder runs every Part 3 experiment from the architecture deck (`docs/safecache_architecture_draft.pptx`) on the H200, so the deck can show H200 latency instead of laptop latency.
+This folder runs every Part 3 experiment from the architecture deck on the H200, so the deck can show H200 latency instead of laptop latency.
 
 What it runs:
 
