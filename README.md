@@ -23,15 +23,10 @@ The risk is a **wrong hit**: a question that looks similar but asks something di
 
 ### Contribution Statements
 
-- **Ramyasri Palti:**
-  - Worked on warm cache experiment scripts and plots for scorer families, LLM judge and its precision/backend sweep, blend and band policies for Judge Gate `src/safecache/{judge,scorer,m3,frames}.py`, `scripts/{eval_judge_canon,canon_heldout,eval_canon_variants,eval_canon_floor,eval_judge_bands,scorer_registry}.py`;
- experiments W0–W2, W4, W5
-- **Shubham Anil Varma:** Warm-cache ablation, automatic look-alike check, cold cache baseline and optimization, cache capacity and eviction policies, spot checks and slot rules, logistic regression for similarity indices.
-  - `sv-main` branch (15 commits as author, 8 as co-author); `scripts/{warm_ablation,cache_capacity,end_to_end,cold_cache,generate_paraphrases}.py`, `src/safecache/lookalikes.py`, `h200/`; experiments W6, C1–C3.
-- **Vlad Pyltsov (starship204):**
-  - Created benchmark (question and document retrieval, JSON format formulation) and pipeline; conducted slot experiments, judge sweep, prompt sweep, embedding experimentation (including cross-encoding); `pipeline` branch (7 commits as author, 8 as co-author); data ingestion (`scripts/{ingest,make_acl,make_bench,check_questions}.py`), cosine indices, slot rules (`src/safecache/verify.py`), prompt variants (`scripts/{experiments,h200_experiments}.py`), adapter track; experiment W3.
-- **Rishabh Karmakar:** H200 runs and orchestration, profiling, report and dashboard export, interactive dashboard.
-  - `h200_testing_1512` branch (6 commits as author, 5 as co-author); H200 runs behind `results/h200_149/` and `results/h200_part3/`, profiler traces, `logs/h200_149/`, report and dashboard export.
+- **Ramyasri Palti:** Built the warm-cache experiment scripts and plots for the scorer families, the LLM judge with its sweep over models, precisions and backends, and the blend and band policies that combine the judge with the scorer (`src/safecache/{judge,scorer,m3,frames}.py`, `scripts/{eval_judge_canon,canon_heldout,eval_canon_variants,eval_canon_floor,eval_judge_bands,scorer_registry}.py`). Led workflow steps 01 Baseline for the warm cache, 04 Hypothesis and 05 Optimize for optimizations 2 to 5 in Section 3.4, and 06 Re-measure with the held-out evaluation (experiments W0–W2, W4, W5).
+- **Shubham Anil Varma:** Built the warm-cache checks ablation with the automatic look-alike check, the cold cache with its baseline, size limits, eviction policies and spot checks, and worked on the slot rules and the logistic-regression scorer (`scripts/{warm_ablation,cache_capacity,end_to_end,cold_cache,generate_paraphrases}.py`, `src/safecache/lookalikes.py`, `h200/`; `sv-main` branch, 15 commits as author, 8 as co-author). Led workflow steps 01 Baseline for the cold cache, 04 Hypothesis and 05 Optimize for optimizations 6 to 8, 06 Re-measure on the cold cache, and 07 Validate with the spot checks (experiments W6, C1–C3).
+- **Vlad Pyltsov (starship204):** Created the benchmark (questions, source documents and the JSON format) and the data pipeline (`scripts/{ingest,make_acl,make_bench,check_questions}.py`), the cosine indices, the slot rules (`src/safecache/verify.py`) and the prompt variants (`scripts/{experiments,h200_experiments}.py`), and ran the slot, judge, prompt and embedding experiments, including a cross-encoder, plus the adapter research track (`pipeline` branch, 7 commits as author, 8 as co-author). Led workflow steps 01 Baseline for the benchmark and cosine retrieval, and 04 Hypothesis and 05 Optimize for the slot rules and prompt variants (optimizations 1 and 10, experiment W3).
+- **Rishabh Karmakar:** Ran the experiments on the H200 and built the orchestration, the profiling with `torch.profiler` traces and a roofline (`scripts/profile_hit_path.py`), the report and dashboard export (`jobs/{run_all.sh,make_report.py,export_dashboard.py}`) and the interactive dashboard (`h200_testing_1512` branch, 6 commits as author, 5 as co-author). Led workflow steps 02 Measure, 03 Identify the bottleneck, and 06 Re-measure on the H200 (`results/h200_149/`, `results/h200_part3/`, `logs/h200_149/`).
 
 ## Submission Links
 
@@ -65,12 +60,13 @@ The project's goal is to serve more correct hits within a fixed wrong-hit budget
   - **LLM judges:** Qwen3-0.6B / 1.7B / 4B / 8B and Qwen2.5-3B-Instruct.
   - **Learned scorer:** logistic regression, 8 features (dense and centred cosine, 3 sparse-match scores, 2 slot-conflict flags, length ratio), 9 parameters (`src/safecache/scorer.py`).
 - **Frameworks:** PyTorch 2.12.1, Hugging Face transformers 5.24.0, sentence-transformers 6.3.0, bitsandbytes 0.51.0 (int8/nf4), vLLM 0.34.0 (fp16/fp8/AWQ/GPTQ), FAISS 1.16.0, scikit-learn 1.9.1. Pinned in [`requirements.txt`](requirements.txt) and [`requirements-vllm.txt`](requirements-vllm.txt).
-- **Dataset** ([`data/processed/`](data/processed/), 2.6 MB):
+- **Dataset** (`data/processed/`, 2.6 MB, not committed; public mock copy with the same files and structure in [`data/mock/`](data/mock/)):
   - 149 canonical questions over the document corpus, each with a prepared answer and its source documents.
   - 311 paraphrases (460 phrasings in all).
-  - 74 groups of questions. 49 groups are look-alike families of 2 to 6 questions that differ only in a detail (124 questions in all). The other 25 groups are single questions ([`miss_answers_149.jsonl`](data/processed/miss_answers_149.jsonl), [`families.json`](results/h200_149/hard_negatives/families.json)).
+  - 74 groups of questions. 49 groups are look-alike families of 2 to 6 questions that differ only in a detail (124 questions in all). The other 25 groups are single questions (`miss_answers_149.jsonl`, format in the [mock copy](data/mock/miss_answers_149.jsonl), [`families.json`](results/h200_149/hard_negatives/families.json)).
   - Five shuffled 460-query streams (`bench149_seed{0..4}.jsonl`).
   - **Note**: The raw source documents and dataset folder are not committed because they are sensitive. Instead, the repository includes [`data/mock/`](data/mock/), which has the same files and structure filled with invented data, for reviewing the format and running every script.
+  - **License:** the source documents are paid fertilizer-market reports and e-mails provided by the project's industry mentor (Sentarian). They are proprietary, so neither they nor the benchmark built from them are redistributed. The mock data in `data/mock/` is invented by the team (written by [`scripts/make_mock_data.py`](scripts/make_mock_data.py)) and is released with the code under the [MIT License](LICENSE).
 - **Changes from upstream:** The models and libraries are used unmodified. The RAG pipeline is untouched, as the safe cache sits before it.
 - **Hardware:**
   - 1× NVIDIA H200 on a shared team node, driver 580.173.02, CUDA 13.0, Python 3.12. The preflight check of the committed run found no other process on the GPU ([preflight.log](logs/h200_149/preflight.log)).
@@ -151,7 +147,7 @@ The improved cold setups ran on 3 of the 5 streams (seeds 0–2), so Section 4 c
 - `torch.profiler` traces for one embedding and one judge forward pass per precision are in [`results/h200_149/profile/traces/`](results/h200_149/profile/traces/) (open in https://ui.perfetto.dev); op tables in `results/h200_149/profile/ops_*.txt`.
 - The H200 is on a shared team node. Each stage records the GPU memory in use before it starts, and the report subtracts it. In the committed run, no other process was on the GPU, and the memory in use at the start of every stage was 0 GB ([preflight.log](logs/h200_149/preflight.log), [gpu_by_stage.csv](results/h200_149/report/tables/gpu_by_stage.csv)).
 
-**RAG pipeline without the cache** (460 phrasings, one at a time, `<model and hardware>`): end to end p50 11.4 s, p95 20.2 s, p99 27.1 s (3.6–31.8 s); first token p50 4.9 s, p95 12.5 s; about 110 words per answer ([summary.json](results/rag_pipeline/summary.json)).
+**RAG pipeline without the cache** (460 phrasings, one at a time): end to end p50 11.4 s, p95 20.2 s, p99 27.1 s (3.6–31.8 s); first token p50 4.9 s, p95 12.5 s; about 110 words per answer ([summary.json](results/rag_pipeline/summary.json)).
 
 **Profile of the baseline (H200):**
 
@@ -174,6 +170,11 @@ Figures: [hit path](results/h200_149/report/figures/profile_hit_path.png), [roof
 The bottleneck of the workload is the inference latency of the RAG pipeline. A RAG answer takes 11.4 s at the median, while a cache hit takes 7.91 ms, so every correct hit saves one full RAG call.
 
 The bottleneck of the SafeCache baseline is answer quality at a fixed wrong-hit budget. The baseline needs very little compute, but it can answer only a few queries safely, so the task is to raise correct hits while adding as little GPU compute as possible. Plain cosine cannot tell paraphrases apart from look-alike questions, so raising the cutoff removes correct hits along with wrong ones.
+
+**Bottleneck category** (from the profile in 3.2):
+- **Cache GPU work (judge and encoder at batch 1): per-call overhead, not compute or memory bandwidth.** At batch 1 the 1.5B judge reaches 12.0 of the card's 801 TFLOP/s and 70.5 of its 4,203 GB/s, both under 2%, and the encoder in fp32 reaches 4.0 of 51 TFLOP/s. Batch 64 scores 64 times as many pairs as batch 1 in 3 times the time (131.2 vs 43.8 ms), so most of the batch-1 time is a fixed cost per call, not math or weight reads. This is why a serving engine with less overhead per call (vLLM) is the lever for latency (optimization 4), and lower precision is not.
+- **Judge weights: memory capacity.** The judge's GPU memory grows with its size (peak 8.6 GB for Qwen3-4B, 16.9 GB for Qwen3-8B, fp16), and the larger judge gives more correct hits. Quantization (optimization 4) targets this.
+- **Encoder at large batches: compute.** bf16 and tf32 tensor cores raise throughput 4–5× at batch 128–512 (optimization 9).
 
 Evidence: [3.2 profile table](#32-measure), [REPORT §12](results/h200_149/report/REPORT.md#12-profiling-where-the-time-goes), [hit path](results/h200_149/report/figures/profile_hit_path.png), [roofline](results/h200_149/report/figures/profile_roofline.png), [GPU timeline](results/h200_149/report/figures/gpu_timeline.png).
 
@@ -300,10 +301,10 @@ All five models × every precision: [REPORT §9](results/h200_149/report/REPORT.
 ├── jobs/                     # H200 orchestration (run_all.sh), report (make_report.py), dashboard (export_dashboard.py)
 ├── h200/                     # cold-cache job for the H200 (runs scripts/cold_cache.py)
 ├── data/mock/           # documents, ACLs, questions, look-alike families, query streams. The private repository (of Sentarian) has data/processed, which holds the original data that can't be shared
-│   └── rag_pipeline/ 
 ├── results/
 │   ├── h200_149/             # warm/, cold/, judge_canon/, profile/, report/, dashboard/, embeddings/
-│   └── h200_part3/           # cold cache on the H200 (HF bf16, vLLM fp16): judge scores, timings, live replay
+│   ├── h200_part3/           # cold cache on the H200 (HF bf16, vLLM fp16): judge scores, timings, live replay
+│   └── rag_pipeline/         # RAG latency without the cache, all 460 phrasings
 ├── logs/h200_149/            # run logs, stage timings, GPU monitor
 ├── tests/                    # 35 unit tests
 ├── docs/                     # branch summary, experiment map, code structure, older notes
@@ -405,6 +406,7 @@ Full GPU run on the H200 (about 1.5 hours): `bash jobs/setup_server.sh && bash j
 - **Dashboard:** [https://forge.coreweave.com/wandb/rck2151-columbia-university/safecache-hpml](https://forge.coreweave.com/wandb/rck2151-columbia-university/safecache-hpml).
 - **Static export:** [`results/h200_149/dashboard/index.html`](results/h200_149/dashboard/index.html), with `runs.csv` and `runs.json`. It is a single self-contained page.
 - **Platform:** Weights & Biases, plus the static export.
+- **Report or saved view:** the [W&B project](https://forge.coreweave.com/wandb/rck2151-columbia-university/safecache-hpml) compares baseline and optimized runs through the `baseline` and `optimized` tags. The same comparison as a table: [REPORT §13](results/h200_149/report/REPORT.md#13-baseline-vs-optimized-readme-section-4-slides-9-11) and [`baseline_vs_optimized.csv`](results/h200_149/report/tables/baseline_vs_optimized.csv).
 - **Run tags:**
   - `baseline`: plain cosine, HF fp16 judge, fp32 encoder. Everything else is `optimized`.
   - `warm` / `cold`.
