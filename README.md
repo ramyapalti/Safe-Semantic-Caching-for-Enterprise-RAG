@@ -41,6 +41,7 @@ The risk is a **wrong hit**: a question that looks similar but asks something di
 | Experiment-tracking dashboard (public) | W&B: [https://forge.coreweave.com/wandb/rck2151-columbia-university/safecache-hpml](https://forge.coreweave.com/wandb/rck2151-columbia-university/safecache-hpml); static export: [`results/h200_149/dashboard/index.html`](results/h200_149/dashboard/index.html) |
 | Final report | [`deliverables/Team7_HPML_Final_Report.pdf`](deliverables/) |
 | Final presentation | [`deliverables/Team7_HPML_Final_Presentation.pptx`](deliverables/) |
+| Medium Blog | [`Your Semantic Cache Can't Tell February From March`](https://medium.com/@rishabh.rk1705/your-semantic-cache-cant-tell-february-from-march-7340dcead5da) |
 | Demo website | [https://safe-semantic-cache.streamlit.app/](https://safe-semantic-cache.streamlit.app/) |
 | Full results report (every table) | [`results/h200_149/report/REPORT.md`](results/h200_149/report/REPORT.md) |
 | Every command / experiment map / code walkthrough | [COMMANDS.md](COMMANDS.md) · [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) · [docs/CODE_STRUCTURE.md](docs/CODE_STRUCTURE.md) |
