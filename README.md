@@ -66,12 +66,13 @@ The project's goal is to serve more correct hits within a fixed wrong-hit budget
 - **Frameworks:** PyTorch 2.12.1, Hugging Face transformers 5.24.0, sentence-transformers 6.3.0, bitsandbytes 0.51.0 (int8/nf4), vLLM 0.34.0 (fp16/fp8/AWQ/GPTQ), FAISS 1.16.0, scikit-learn 1.9.1. Pinned in [`requirements.txt`](requirements.txt) and [`requirements-vllm.txt`](requirements-vllm.txt).
 - **Dataset** ([`data/processed/`](data/processed/), 2.6 MB):
   - 149 canonical questions over the document corpus, each with a prepared answer and its source documents.
-  - 311 paraphrases (460 phrasings in all), grouped into 74 look-alike families (questions that differ only in a detail)([`miss_answers_149.jsonl`](data/processed/miss_answers_149.jsonl)).
+  - 311 paraphrases (460 phrasings in all).
+  - 74 groups of questions. 49 groups are look-alike families of 2 to 6 questions that differ only in a detail (124 questions in all). The other 25 groups are single questions ([`miss_answers_149.jsonl`](data/processed/miss_answers_149.jsonl), [`families.json`](results/h200_149/hard_negatives/families.json)).
   - Five shuffled 460-query streams (`bench149_seed{0..4}.jsonl`).
   - **Note**: The raw source documents and dataset folder are not committed as it is sensitive data. Instead, the repository includes [`data/mock/`](data/mock/), which has the same files and structure filled with invented data, for reviewing the format and running every script.
 - **Changes from upstream:** The models and libraries are used unmodified. RAG pipeline is untouched as the safe cache sits before the RAG pipeline.
 - **Hardware:**
-  - 1× NVIDIA H200 (shared card), driver 580.173.02, CUDA 13.0, Python 3.12.
+  - 1× NVIDIA H200 on a shared team node, driver 580.173.02, CUDA 13.0, Python 3.12. The preflight check of the committed run found no other process on the GPU ([preflight.log](logs/h200_149/preflight.log)).
 
 ### 2.1 Workloads and evaluation
 
@@ -79,7 +80,7 @@ The project's goal is to serve more correct hits within a fixed wrong-hit budget
 - **Cache contents:** filled before any query with all 149 canonical questions.
 - **Queries:** the 311 paraphrases, each has exactly one correct cached entry.
 - **Held-out evaluation:**
-  - The 74 look-alike families are split into 5 folds.
+  - The groups of questions are split into 5 folds. The 311 queries come from 70 of the 74 groups, because the other 4 groups hold only questions without a paraphrase.
   - For every wrong-hit budget, each setup's settings are chosen on 4 folds and scored on the 5th, rotating through all 5.
 - **Reported numbers:** correct hits and wrong hits as % of all 311 queries, plus judge calls per query.
 - **Experiments:** W0–W6 in [`configs/experiments/`](configs/experiments/).
@@ -108,7 +109,7 @@ The project's goal is to serve more correct hits within a fixed wrong-hit budget
 
 ### 3.1 Baseline (01)
 
-We have two baselines, one for the warm cache and one for the cold cache (Section 2.1). Both embed the query with BGE-M3, take the top-3 (the final report uses the top 5; see the note in Section 4) cached questions by **plain cosine similarity**, and serve the best one if its similarity is above a threshold. In every setup, a hit is served only after re-checking access rights and the document version, and a miss runs RAG and stores the new answer ([code walkthrough](docs/CODE_STRUCTURE.md)).
+We have two baselines, one for the warm cache and one for the cold cache (Section 2.1). Both embed the query with BGE-M3, take the top-3/top-5 cached questions by **plain cosine similarity** (see the note in Section 4), and serve the best one if its similarity is above a threshold. Plain cosine serves only its best candidate, so the baselines give the same results at top-3 and top-5. In every setup, a hit is served only after re-checking access rights and the document version, and a miss runs RAG and stores the new answer ([code walkthrough](docs/CODE_STRUCTURE.md)).
 
 **Baseline 1, warm cache** ([`w0_baseline_cosine_top3.yaml`](configs/experiments/w0_baseline_cosine_top3.yaml)):
 
@@ -147,7 +148,7 @@ The improved cold setups ran on 3 of the 5 streams (seeds 0–2), so Section 4 c
 - Each stage is timed with `time.perf_counter`, with `torch.cuda.synchronize()` before reading the clock so GPU work is counted. Warm-up passes run before timing.
 - Percentiles come from 200–300 samples per cell.
 - `torch.profiler` traces for one embedding and one judge forward pass per precision are in [`results/h200_149/profile/traces/`](results/h200_149/profile/traces/) (open in https://ui.perfetto.dev); op tables in `results/h200_149/profile/ops_*.txt`.
-- The H200 was shared with other jobs. Each stage records GPU use before it starts, and the report subtracts it.
+- The H200 is on a shared team node. Each stage records the GPU memory in use before it starts, and the report subtracts it. In the committed run, no other process was on the GPU, and the memory in use at the start of every stage was 0 GB ([preflight.log](logs/h200_149/preflight.log), [gpu_by_stage.csv](results/h200_149/report/tables/gpu_by_stage.csv)).
 
 **RAG pipeline without the cache** (460 phrasings, one at a time, `<model and hardware>`): end to end p50 11.4 s, p95 20.2 s, p99 27.1 s (3.6–31.8 s); first token p50 4.9 s, p95 12.5 s; about 110 words per answer ([summary.json](results/rag_pipeline/summary.json)).
 
@@ -179,18 +180,18 @@ Evidence: [3.2 profile table](#32-measure), [REPORT §12](results/h200_149/repor
 
 Optimizations 1, 2, 3, 6 and 7 target the quality bottleneck mentioned above. Optimization 3 adds the LLM judge, which raises quality but also adds GPU cost. Optimizations 4 and 5 lower the judge's cost, and optimization 9 lowers the encoder's cost.
 
-**Measured effect** is for Qwen3-4B, warm cache, top-3 unless noted.
+**Measured effect** is for Qwen3-4B on the warm cache unless noted. Where the number of candidates changes a result, the result is given for top-3 and for top-5.
 
 | # | Hypothesis | Optimization  | Target metric | Predicted effect | Measured effect |
 | --- | --- | --- | --- | --- | --- |
-| 1 | • Most wrong hits are look-alikes that differ in one detail (year/number/ name). An exact check on these details can reject them without a model | Slot rules drop a candidate whose time period, date, number, product, company, region or price basis differs from the query (`src/safecache/verify.py`) | • correct hits at a fixed wrong budget<br>• no added latency | • Fewer wrong hits at the same threshold, so more correct hits fit in each budget<br>• No measurable added latency | • Warm: correct @2% 29.3 → 49.8%, @5% 56.3 → 69.5%<br>• Cold: wrong 13.3 → 3.6% at the same threshold (correct 18.4 → 22.4%) |
-| 2 | Cosine score barely changes when one word differs (Q3 vs Q4), but word-level signals and a cross-encoder can catch it | Other scorer families: learned LR, ColBERT, sparse term overlap, cross-encoder, centred cosine (14 scorers compared in experiment W1) | correct hits at a fixed wrong budget | More correct hits than cosine at each budget. The learned scorer that combines cosine, sparse and slot-conflict features gives the most correct hits | • Best without the judge: cosine+slots: 49.8% @2%, 69.5% @5%<br>• Learned LR+slots: 43.7% @2%, 65.3% @5% |
-| 3 | An LLM that reads both questions together can judge whether they have the same meaning. Combining its P(Yes) with the scorer uses both signals | LLM judge (Qwen3-4B) on the top-3 candidates. Its P(Yes) is averaged with the scorer's score (blend) (W2) | • correct hits at a fixed wrong budget<br>• Judge calls per query  | A large gain in correct hits at every budget, at a cost of one to three judge calls per query | • Warm, cosine+slots + judge (blend): @1% 57.6%, @2% **75.6%**, @5% **83.3%**, 1.7 calls / query<br>• Cold: 55.2% correct, 3.5% wrong, 0.91 calls (cosine + judge without slots: 51.7% / 5.6%) |
-| 4 | • Lower precision stores fewer bytes per weight, which cuts GPU memory<br>• int8 and fp8 run on faster tensor cores, which should cut latency<br>• At batch 1 the judge is limited by per-call overhead, so a serving engine with less overhead cuts latency | Judge precision and serving backend: HF int8 / nf4, AWQ, vLLM fp8 / fp16 (W4) | • GPU memory<br>• judge latency<br>• throughput<br>• quality must hold | • int8 and nf4 cut memory 2–3×<br>• int8 cuts batch-1 latency by up to 2×<br>• vLLM cuts batch-1 latency several-fold<br>• Correct hits within about 2 percentage points of the fp16 judge | • HF nf4: peak memory 8.6 → 3.2 GB (2.7× less), p50 40.4 ms (2× slower than fp16)<br>• HF int8: p50 125 ms (6× slower than fp16)<br>• vLLM fp16: p50 20.7 → 7.4 ms (2.8×)<br>• vLLM fp8: 3.3× pairs/s<br>• Correct @2% from 1.9 percentage points lower to 1.0 higher than fp16, across the quantized judges<br>• Cold: judge time per candidate (both prompts) p50 50.3 → 22.8 ms (HF bf16 → vLLM fp16) |
-| 5 | The judge is needed only when the scorer is unsure | Band instead of blend: The judge is asked only when the scorer is unsure (W5) | judge calls per query | Half or fewer judge calls per query, with a small loss of correct hits | • Calls / query 1.70 (blend) → 1.17 at 1%, 0.96 at 2% and 0.32 at 5%<br>• Correct 57.6 → 58.8% @1%, 75.6 → 60.5% @2%, 83.3 → 73.6% @5%<br>• Warm only, not run on the cold cache |
-| 6 | Blocking candidates whose cached look-alikes have a different answer prevents wrong hits | Automatic look-alike check (`src/safecache/lookalikes.py`, W6) | wrong hits from look-alike families | Fewer wrong hits, so more correct hits within each budget, without a judge | • Warm (learned scorer + slots, no judge): 30.6 → 38.7% @2%, 53.5 → 59.8% @5%<br>• With the true families (upper bound): 83.9% @2%, 91.5% @5%<br>• Cold: 30.5% correct, 4.2% wrong (cosine+slots: 22.4% / 3.6%) |
-| 7 | Re-running RAG on the hits the cache is least sure of catches wrong answers before they are served | Spot checks in the cold cache (C2) | wrong hits served | Fewer wrong hits, at the cost of fewer hits served, since a re-run query counts as a miss | • Cosine+slots + judge: wrong 3.7 → 1.2% with "judge unsure" spot checks (15.7% of queries re-run)<br>• Correct 55.5 → 42.8% (top-5) |
-| 8 | When the cache is full, keeping frequently asked, costly answers, with no single answer filling the cache, saves the most | Cold cache with a size limit: it holds only 15, 37 or 74 entries (10%, 25% or 50% of the 149 questions), and an eviction policy picks the entry to drop when it is full. Group-aware GDSF is compared with LRU, LFU and others (C2) | correct hits when the cache is full | Group-aware GDSF serves more correct hits than LRU or LFU at the same capacity | • Cold (zipf workload, learned scorer + slots + look-alike check), correct (wrong) at 15 / 37 / 74 entries<br>• LRU: 33.0% (0.5%) / 51.5% (1.3%) / 65.8% (1.6%)<br>• LFU: 41.2% (0.2%) / 55.3% (2.5%) / 68.6% (2.6%)<br>• Group-aware GDSF: 42.3% (0.5%) / 55.8% (0.9%) / 68.2% (1.5%)<br>• [Plot](results/h200_149/report/figures/c2_capacity_spotchecks_plots_cold_policies_scorer_slots_family_auto.png) |
+| 1 | • Most wrong hits are look-alikes that differ in one detail (year/number/ name). An exact check on these details can reject them without a model | Slot rules drop a candidate whose time period, date, number, product, company, region or price basis differs from the query (`src/safecache/verify.py`) | • correct hits at a fixed wrong budget<br>• no added latency | • Fewer wrong hits at the same threshold, so more correct hits fit in each budget<br>• No measurable added latency | • Warm: correct @2% 29.3 → 49.8% (top-3 and top-5), @5% 56.3 → 69.5% (top-3) or 69.8% (top-5)<br>• Cold: wrong 13.3 → 3.6% at the same threshold (correct 18.4 → 22.4%), the same at top-3 and top-5 |
+| 2 | Cosine score barely changes when one word differs (Q3 vs Q4), but word-level signals and a cross-encoder can catch it | Other scorer families: learned LR, ColBERT, sparse term overlap, cross-encoder, centred cosine (14 scorers compared in experiment W1) | correct hits at a fixed wrong budget | More correct hits than cosine at each budget. The learned scorer that combines cosine, sparse and slot-conflict features gives the most correct hits | • Best without the judge: cosine+slots: 49.8% @2%, 69.5% (top-3) or 69.8% (top-5) @5%<br>• Learned LR+slots: 44.1% (top-3) or 43.7% (top-5) @2%, 65.3% @5% |
+| 3 | An LLM that reads both questions together can judge whether they have the same meaning. Combining its P(Yes) with the scorer uses both signals | LLM judge (Qwen3-4B) on the top-3/top-5 candidates. Its P(Yes) is averaged with the scorer's score (blend) (W2) | • correct hits at a fixed wrong budget<br>• Judge calls per query  | A large gain in correct hits at every budget, at a cost of one to three judge calls per query | • Warm, cosine+slots + judge (blend): @1% 57.6%, @2% **75.6%**, @5% **83.3%** at top-3 and at top-5, with 1.70 calls / query at top-3 and 2.46 at top-5<br>• Cold, top-3: 55.2% correct, 3.5% wrong, 0.91 calls (cosine + judge without slots: 51.7% / 5.6%)<br>• Cold, top-5: 55.5% correct, 3.7% wrong, 0.99 calls (cosine + judge without slots: 52.0% / 5.7%) |
+| 4 | • Lower precision stores fewer bytes per weight, which cuts GPU memory<br>• int8 and fp8 run on faster tensor cores, which should cut latency<br>• At batch 1 the judge is limited by per-call overhead, so a serving engine with less overhead cuts latency | Judge precision and serving backend: HF int8 / nf4, AWQ, vLLM fp8 / fp16 (W4) | • GPU memory<br>• judge latency<br>• throughput<br>• quality must hold | • int8 and nf4 cut memory 2–3×<br>• int8 cuts batch-1 latency by up to 2×<br>• vLLM cuts batch-1 latency several-fold<br>• Correct hits within about 2 percentage points of the fp16 judge | • HF nf4: peak memory 8.6 → 3.2 GB (2.7× less), p50 40.4 ms (2× slower than fp16)<br>• HF int8: p50 125 ms (6× slower than fp16)<br>• vLLM fp16: p50 20.7 → 7.4 ms (2.8×)<br>• vLLM fp8: 3.3× pairs/s<br>• Correct @2% from 1.9 percentage points lower to 1.0 higher than fp16, across the quantized judges (top-5, learned LR+slots + judge with the band rule)<br>• Cold: judge time per candidate (both prompts) p50 50.3 → 22.8 ms (HF bf16 → vLLM fp16) |
+| 5 | The judge is needed only when the scorer is unsure | Band instead of blend: The judge is asked only when the scorer is unsure (W5) | judge calls per query | Half or fewer judge calls per query, with a small loss of correct hits | • Top-3: calls / query 1.70 (blend) → 1.17 at 1%, 0.96 at 2% and 0.32 at 5%. Correct 57.6 → 58.8% @1%, 75.6 → 60.5% @2%, 83.3 → 73.6% @5%<br>• Top-5: calls / query 2.46 (blend) → 1.39 at 1%, 1.15 at 2% and 0.35 at 5%. Correct 57.6 → 59.8% @1%, 75.6 → 60.5% @2%, 83.3 → 74.0% @5%<br>• Warm only, not run on the cold cache |
+| 6 | Blocking candidates whose cached look-alikes have a different answer prevents wrong hits | Automatic look-alike check (`src/safecache/lookalikes.py`, W6) | wrong hits from look-alike families | Fewer wrong hits, so more correct hits within each budget, without a judge | • Warm, with every phrasing as a query and all other phrasings cached (460 queries, top-5, learned scorer + slots, no judge, [summary](results/h200_149/warm/w6_checks_ablation/2026-12-17_154420/summary.md)): 30.6 → 38.7% @2%, 53.5 → 59.8% @5%<br>• With the true families (upper bound): 83.9% @2%, 91.5% @5%<br>• Cold: 30.5% correct, 4.2% wrong at top-3, and 30.4% / 4.4% at top-5 (cosine+slots: 22.4% / 3.6% at both) |
+| 7 | Re-running RAG on the hits the cache is least sure of catches wrong answers before they are served | Spot checks in the cold cache (C2) | wrong hits served | Fewer wrong hits, at the cost of fewer hits served, since a re-run query counts as a miss | • Cosine+slots + judge: wrong 3.7 → 1.2% with "judge unsure" spot checks (15.7% of queries re-run)<br>• Correct 55.5 → 42.8% (top-5 only) |
+| 8 | When the cache is full, keeping frequently asked, costly answers, with no single answer filling the cache, saves the most | Cold cache with a size limit: it holds only 15, 37 or 74 entries (10%, 25% or 50% of the 149 questions), and an eviction policy picks the entry to drop when it is full. Group-aware GDSF is compared with LRU, LFU and others (C2) | correct hits when the cache is full | Group-aware GDSF serves more correct hits than LRU or LFU at the same capacity | • Cold (zipf workload, top-5, learned scorer + slots + look-alike check), correct (wrong) at 15 / 37 / 74 entries<br>• LRU: 33.0% (0.5%) / 51.5% (1.3%) / 65.8% (1.6%)<br>• LFU: 41.2% (0.2%) / 55.3% (2.5%) / 68.6% (2.6%)<br>• Group-aware GDSF: 42.3% (0.5%) / 55.8% (0.9%) / 68.2% (1.5%)<br>• [Plot](results/h200_149/report/figures/c2_capacity_spotchecks_plots_cold_policies_scorer_slots_family_auto.png) |
 | 9 | bf16/tf32 tensor cores should speed up the encoder at large batches, where it is compute-bound. A GPU search should stay fast as the cache grows, unlike FAISS on the CPU | Encoder precision bf16 / tf32, GPU lookup instead of FAISS CPU (profile, scaling) | • hit-path latency<br>• encoder throughput | • bf16 and tf32 raise large-batch throughput several-fold, but not batch-1 latency<br>• GPU lookup stays near 1 ms at 1M entries | • bf16 hit 9.13 ms vs fp32 7.91 ms at batch 1<br>• bf16 5.1× fp32 throughput at batch 128<br>• tf32 4× fp32 at batch 512<br>• GPU lookup 25× faster than FAISS CPU at 1M |
 | 10 | The judge prompt's wording, and storing several phrasings per question, change how well the judge separates look-alikes | Judge prompt variants and phrasings stored per question (W3) | correct hits at a fixed wrong budget | A few points of correct hits either way | • Config: [`w3_prompt_variants.yaml`](configs/experiments/w3_prompt_variants.yaml), which runs `scripts/h200_experiments.py`<br>• Only a small smoke test ran on the H200 (Qwen3-0.6B / 1.7B, 20 queries, [log](logs/smoke/w3.log)). The full Qwen3-4B run was not done, so no results are reported |
 
@@ -199,7 +200,8 @@ Optimizations 1, 2, 3, 6 and 7 target the quality bottleneck mentioned above. Op
 
 These rules are implemented in [`scripts/gate3_common.py`](scripts/gate3_common.py) and [`scripts/canon_heldout.py`](scripts/canon_heldout.py).
 
-- **P(Yes)** comes from one forward pass of the judge over a yes/no prompt with the query and a cached question, as the softmax over the Yes and No logits ([`src/safecache/judge.py`](src/safecache/judge.py)). The cold cache asks two prompts per candidate (same question, and does the cached answer fit) and uses the lower P(Yes).
+- **P(Yes)** comes from one forward pass of the judge over a yes/no prompt with the query and a cached question, as the softmax over the Yes and No logits ([`src/safecache/judge.py`](src/safecache/judge.py)). The warm cache scores each (query, candidate) pair once, in that order.
+- **Cold cache checks** ask two prompts per candidate ([`scripts/cold_cache.py`](scripts/cold_cache.py)). The question prompt is scored in both orders, (query, candidate) and (candidate, query), in one batch of two, and the two scores are averaged. The answer prompt asks whether the cached answer answers the query. The cold cache uses the lower of the two scores.
 - **Judge alone** serves the top-k candidate with the highest P(Yes) if it is at least τ, at k judge calls per query.
 - **Blend** serves the candidate with the highest `a · P(Yes) + (1 − a) · scorer score` if it is at least t.
 - **Band** lets the scorer serve scores at or above hi and reject scores below lo, and calls the judge only in between.
@@ -215,32 +217,36 @@ These rules are implemented in [`scripts/gate3_common.py`](scripts/gate3_common.
 
 ## 4. Results Summary
 
-> **Numbers in this README vs. the report and slides.** This README uses the top 3 candidates per query, as in the experiment configs. The final report and presentation use the top 5, so some values differ slightly: for example, 62.1% (README) vs. 63.0% (report) correct hits at a 1% wrong-hit budget, and 55.2% / 3.5% vs. 55.4% / 3.6% correct / wrong on the cold cache. The report's cosine-only row is also tuned in-sample (23.8% at 2%), while the README's baseline is held-out (29.3%). The trends and conclusions are the same.
+> **Top-3 and top-5.** The repo has warm and cold results for the top 3 and for the top 5 candidates per query (the `top3/` and `top5/` folders in [`warm/w2_families_judge/`](results/h200_149/warm/w2_families_judge/) and [`cold/c1_families_judge/`](results/h200_149/cold/c1_families_judge/)). This README gives both where they differ. The final report and presentation use the top 5. Plain cosine serves only its best candidate, so the cosine baselines are the same at top-3 and top-5.
+>
+> **Held-out and in-sample.** The warm baseline below is held-out. It gives 19.9%, 29.3% and 56.3% correct at 1%, 2% and 5% wrong. When its threshold is picked on the same queries it is scored on (in-sample), plain cosine gives 19.9%, 25.7% and 58.2% ([summary.json](results/h200_149/warm/w0_baseline_cosine_top3/summary.json)).
+>
+> **Cold cache in the report.** The report's cold numbers come from the live vLLM run at top-5. That run gives 55.4% correct and 3.6% wrong ([live_summary.md](results/h200_part3/2026-12-16_004827_vllm-fp16/live_summary.md)). The top-5 replay below gives 55.5% and 3.7%.
 
-**Warm cache** (Baseline 1: plain cosine, top-3. 311 paraphrases, held out over 5 family folds)
+**Warm cache** (Baseline 1: plain cosine. 311 paraphrases, held out over 5 family folds. Top-3 and top-5 are both given where they differ.)
 
 | Metric | Baseline | Optimized | Change  | Source (run or file) |
 | --- | --- | --- | --- | --- |
-| Correct hits @ 1% wrong | 19.9% (cosine) | 62.1% (cosine+slots + Qwen3-4B judge) | +42.2 pp | [w0](results/h200_149/warm/w0_baseline_cosine_top3), [w2 heldout.csv](results/h200_149/warm/w2_families_judge/top3/heldout.csv) |
-| Correct hits @ 2% wrong | 29.3% | **75.6%** | +46.3 pp | same |
-| Correct hits @ 5% wrong | 56.3% | **83.3%** | +27.0 pp | same |
+| Correct hits @ 1% wrong | 19.9% (cosine) | 62.1% (top-3) / 63.0% (top-5) (cosine+slots + Qwen3-4B judge) | +42.2 pp / +43.1 pp | [w0](results/h200_149/warm/w0_baseline_cosine_top3), w2 [top-3](results/h200_149/warm/w2_families_judge/top3/heldout.csv), [top-5](results/h200_149/warm/w2_families_judge/top5/heldout.csv) |
+| Correct hits @ 2% wrong | 29.3% | **75.6%** (top-3 and top-5) | +46.3 pp | same |
+| Correct hits @ 5% wrong | 56.3% | **83.3%** (top-3 and top-5) | +27.0 pp | same |
 | Correct hits @ 2% / 5% wrong, larger judge (Qwen3-8B, vLLM fp8, top-5) | 29.3% / 56.3% | **86.2% / 89.7%** | +56.9 pp / +33.4 pp | [best_config.csv](results/h200_149/judge_canon/summary/best_config.csv) |
-| Judge calls per query @5% | 1.70 (blend) | 0.32 (band) | 5.4× fewer, correct 83.3 → 73.6% | [w2 heldout.csv](results/h200_149/warm/w2_families_judge/top3/heldout.csv) |
-| Latency per query, average  | 7.93 ms (no judge) | ≈20.7 ms (cosine+slots + Qwen3-4B judge, vLLM fp16) | 2.6× slower | [profile_timings.csv](results/h200_149/report/tables/profile_timings.csv), [judge latency](results/h200_149/judge_canon/2026-12-14_025008_Qwen_Qwen3-4B_vllm-none-fp16_canon.json) |
+| Judge calls per query @5% | 1.70 (top-3) / 2.46 (top-5), blend | 0.32 (top-3) / 0.35 (top-5), band | 5.4× / 7.0× fewer, correct 83.3 → 73.6% (top-3) / 74.0% (top-5) | w2 [top-3](results/h200_149/warm/w2_families_judge/top3/heldout.csv), [top-5](results/h200_149/warm/w2_families_judge/top5/heldout.csv) |
+| Latency per query, average  | 7.93 ms (no judge) | ≈20.7 ms (top-3) / ≈26.4 ms (top-5) (cosine+slots + Qwen3-4B judge, vLLM fp16) | 2.6× / 3.3× slower | [profile_timings.csv](results/h200_149/report/tables/profile_timings.csv), [judge latency](results/h200_149/judge_canon/2026-12-14_025008_Qwen_Qwen3-4B_vllm-none-fp16_canon.json) |
 
-**Note:** at 1% wrong, the optimized result (62.1%) picks blend or band per training split. Blend alone gives 57.6%, band alone 58.8%.
+**Note:** at 1% wrong, the optimized result picks blend or band per training split. It gives 62.1% at top-3 and 63.0% at top-5. Blend alone gives 57.6% at both. Band alone gives 58.8% at top-3 and 59.8% at top-5.
 
-**Note:** warm latency is estimated, not timed end to end. It adds the hit path (mean 7.93 ms), the slot rules and scorer (mean 0.11 ms, measured in the cold live run, [live_queries.csv](results/h200_part3/2026-12-16_004827_vllm-fp16/live_queries.csv)) and 1.70 judge calls per query × 7.4 ms per call.
+**Note:** warm latency is estimated, not timed end to end. It adds the hit path (mean 7.93 ms), the slot rules and scorer (mean 0.11 ms, measured in the cold live run, [live_queries.csv](results/h200_part3/2026-12-16_004827_vllm-fp16/live_queries.csv)) and the blend's judge calls per query (1.70 at top-3, 2.46 at top-5) × 7.4 ms per call.
 
 **Note:** the Qwen3-8B judge gives the most correct hits, but its fp16 weights take 16.4 GB, twice those of Qwen3-4B (8.0 GB).
 
-**Cold cache** (Baseline 2: plain cosine, top-3, threshold 0.87. The cache starts empty)
+**Cold cache** (Baseline 2: plain cosine, threshold 0.87, the same at top-3 and top-5. The cache starts empty)
 
 | Metric | Baseline | Optimized | Change  | Source (run or file) |
 | --- | --- | --- | --- | --- |
-| Correct / wrong hits (460-query streams) | 18.4% / 13.3% (cosine) | 55.2% / 3.5% (cosine+slots + Qwen3-4B judge) | +36.8 pp / −9.8 pp | [cold_families_judge_top3.csv](results/h200_149/report/tables/cold_families_judge_top3.csv) |
-| Time saved per query (3 s miss) | 0.55 s | 1.61 s | 2.9× | same |
-| Latency per hit p50, one query at a time | 7.84 ms (no judge) | 29.2 ms (cosine+slots + Qwen3-4B judge, vLLM fp16) | 3.7× slower, still about 390× less than one RAG call (11.4 s) | [latency_breakdown_t085.csv](results/h200_149/report/tables/latency_breakdown_t085.csv), [live_summary.md](results/h200_part3/2026-12-16_004827_vllm-fp16/live_summary.md) |
+| Correct / wrong hits (460-query streams) | 18.4% / 13.3% (cosine) | 55.2% / 3.5% (top-3), 55.5% / 3.7% (top-5) (cosine+slots + Qwen3-4B judge) | +36.8 pp / −9.8 pp (top-3), +37.1 pp / −9.6 pp (top-5) | [top-3](results/h200_149/report/tables/cold_families_judge_top3.csv), [top-5](results/h200_149/report/tables/cold_families_judge_top5.csv) |
+| Time saved per query (3 s miss) | 0.55 s | 1.61 s (top-3), 1.62 s (top-5) | 2.9× | same |
+| Latency per hit p50, one query at a time | 7.84 ms (no judge) | 29.2 ms (cosine+slots + Qwen3-4B judge, vLLM fp16, top-5) | 3.7× slower, still about 390× less than one RAG call (11.4 s) | [latency_breakdown_t085.csv](results/h200_149/report/tables/latency_breakdown_t085.csv), [live_summary.md](results/h200_part3/2026-12-16_004827_vllm-fp16/live_summary.md) |
 | Wrong hits with spot checks (cosine+slots + judge, top-5) | 3.7% | 1.2% ("judge unsure", 15.7% re-run) | −2.5 pp, correct 55.5 → 42.8% | [replay_summary.md](results/h200_149/cold/c2_capacity_spotchecks/judge_spotchecks/replay_summary.md) |
 | Correct hits, cache full at 15 entries (10%) | 33.0% (LRU) | 42.3% (group-aware GDSF) | +9.3 pp | [policies summary](results/h200_149/cold/c2_capacity_spotchecks/policies/2026-12-17_155112/summary.md) |
 
@@ -256,7 +262,7 @@ These rules are implemented in [`scripts/gate3_common.py`](scripts/gate3_common.
 | Weights in GPU memory | 8.0 GB | 2.6 GB (nf4) | 3.1× less | same |
 | Cold cache: time per candidate, both prompts (p50) | 50.3 ms (HF bf16) | 22.8 ms (vLLM fp16) | 2.2× faster | [hf-bf16](results/h200_part3/2026-12-15_233245_hf-bf16/timing.json), [vllm-fp16](results/h200_part3/2026-12-16_004827_vllm-fp16/timing.json) |
 
-**Judge precision vs quality** (Qwen3-4B, warm cache, correct hits with `learned LR+slots` + judge, latency at batch 1):
+**Judge precision vs quality** (Qwen3-4B, warm cache, top-5, correct hits with `learned LR+slots` + judge using the band rule, latency at batch 1):
 
 | Precision / backend | p50 ms | p99 ms | Pairs / s | Peak memory | Correct @2% | Correct @5% |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -275,7 +281,7 @@ All five models × every precision: [REPORT §9](results/h200_149/report/REPORT.
 - Cold numbers are means over 3 seeds (C1) or 5 seeds (C0).
 - Latency is measured as in 3.2: GPU synchronized, warm-up first, 200–300 samples per cell.
 
-**Headline result:** on the warm cache, cosine+slots with a Qwen3-4B judge (blend) serves **75.6%** of queries correctly at a 2% wrong-hit budget, against 29.3% for plain cosine, and **83.3% vs 56.3%** at 5%. On the cold cache it serves 55.2% correct with 3.5% wrong, against 18.4% / 13.3%. Serving the judge with vLLM cuts its batch-1 latency from 20.7 ms to 7.4 ms with the same quality. The larger Qwen3-8B judge reaches 86.2% at 2% and 89.7% at 5% (top-5), at twice the GPU memory.
+**Headline result:** on the warm cache, cosine+slots with a Qwen3-4B judge (blend) serves **75.6%** of queries correctly at a 2% wrong-hit budget, against 29.3% for plain cosine, and **83.3% vs 56.3%** at 5%, at both top-3 and top-5. On the cold cache it serves 55.2% correct with 3.5% wrong at top-3, and 55.5% with 3.7% at top-5, against 18.4% / 13.3%. Serving the judge with vLLM cuts its batch-1 latency from 20.7 ms to 7.4 ms with the same quality. The larger Qwen3-8B judge reaches 86.2% at 2% and 89.7% at 5% (top-5), at twice the GPU memory.
 
 ---
 
@@ -346,7 +352,7 @@ pytest -q                                                       # 35 tests
 
 ### 6.2 Data
 
-The benchmark data is committed in `data/processed/` (2.6 MB).
+The benchmark data in `data/processed/` is not committed, except `acl.jsonl`.
 As the data is sensitive, we pushed data/mock as mock data which follows the structure of original data of Sentarian.
 
 Models download from Hugging Face on first use:
@@ -436,18 +442,18 @@ Full GPU run on the H200 (about 1.5 hours): `bash jobs/setup_server.sh && bash j
 
 Measured trade-offs to draw on (facts only, from the tables above):
 - **Judge calls vs correct hits:**
-  - blend uses 1.70 calls/query for 75.6% @2%;
-  - band uses 0.96 calls for 60.5% @2%;
-  - judge alone uses 3.0 calls for 61.1% @2% and stays at 61.1% @5%.
+  - blend uses 1.70 calls/query at top-3 and 2.46 at top-5 for 75.6% @2%;
+  - band uses 0.96 calls at top-3 and 1.15 at top-5 for 60.5% @2%;
+  - judge alone uses 3.0 calls at top-3 and 5.0 at top-5 for 61.1% @2%, and stays at 61.1% @5%.
 - **Precision:**
   - HF int8 has 0.57× the memory of fp16 but a 6× higher p50 (125 vs 20.7 ms);
   - HF nf4 has 0.37× the memory and a 2× higher p50;
   - vLLM fp16/fp8 have a 2.6–2.8× lower p50 at the same quality;
   - AWQ is 1.9 pp lower @2%.
-- **Judge size** (correct @2%, `learned LR+slots` + judge, HF fp16): Qwen3-0.6B 44.7%, 1.7B 52.4%, 4B 61.1%, 8B 74.0%. Peak memory 1.6 / 3.9 / 8.6 / 16.9 GB.
-- **Spot checks (cold):** "judge unsure" cuts wrong hits 3.7 → 1.2% and correct 55.5 → 42.8%, re-running 15.7% of queries.
+- **Judge size** (correct @2%, top-5, `learned LR+slots` + judge with the band rule, HF fp16): Qwen3-0.6B 44.7%, 1.7B 52.4%, 4B 61.1%, 8B 74.0%. Peak memory 1.6 / 3.9 / 8.6 / 16.9 GB.
+- **Spot checks (cold, top-5):** "judge unsure" cuts wrong hits 3.7 → 1.2% and correct 55.5 → 42.8%, re-running 15.7% of queries.
 - **Encoder precision:** bf16 is slower than fp32 at batch 1 (9.13 vs 7.91 ms hit) and 5.1× faster in throughput at batch 128.
-- **Look-alike families:** automatic detection reaches 59.8% @5% against 91.5% with the true families (W6).
+- **Look-alike families:** automatic detection reaches 59.8% @5% against 91.5% with the true families (W6, every phrasing as a query and all other phrasings cached, top-5).
 - **Not fully run:** W3 prompt variants. Only a small smoke test ran on the H200, so no results are reported.
 
 Trade-off figures: [warm: latency and memory vs correct](results/h200_149/report/figures/tradeoff_latency_memory_vs_correct.png) · [cold: live per-query time](results/h200_149/cold/c3_judge_precision_latency/plots/cold_latency.png) · [cold: spot checks](results/h200_149/report/figures/c2_capacity_spotchecks_plots_cold_spotchecks.png)
