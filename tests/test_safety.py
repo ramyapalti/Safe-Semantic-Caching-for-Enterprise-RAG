@@ -7,6 +7,7 @@ from safecache.adapter import serve
 from safecache.cache import SafeCache
 from safecache.contract import Dependency, LookupRequest, Scope, WriteRequest
 from safecache.providers import AuthProvider, MissAnswerTable, VersionProvider
+from safecache.verify import make_verifier
 
 CFG = {"embedding": {"dims": 1024},
        "prefilter": {"cosine_threshold": 0.85, "top_k": 5},
@@ -138,5 +139,17 @@ def test_verifier_gates_candidates(env, ok, expected):
     _, auth, ver, _ = env
     cache = SafeCache(CFG, auth, ver, verifier=_Verifier(ok))
     cache.write(entry())
+    r = cache.lookup(request(auth, "u_a"))
+    assert (r.status, r.miss_reason) == expected
+
+
+@pytest.mark.parametrize("cached_question, expected", [
+    ("What was the price of DAP on April 1?", ("CANDIDATE", None)),        # same date: served
+    ("What was the DAP price on April 2?", ("MISS", "judge_reject"))])     # another date: rejected, not an error
+def test_slot_rules_work_inside_the_cache(env, cached_question, expected):
+    """The real slot rules (not a stand-in) can be plugged into SafeCache."""
+    _, auth, ver, _ = env
+    cache = SafeCache(CFG, auth, ver, verifier=make_verifier("slots"))
+    cache.write(entry(question=cached_question))
     r = cache.lookup(request(auth, "u_a"))
     assert (r.status, r.miss_reason) == expected

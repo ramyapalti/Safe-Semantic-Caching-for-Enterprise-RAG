@@ -234,6 +234,10 @@ class Verifier:
             out.append((ok, s, "; ".join(why)))
         return out
 
+    def accept(self, query, cached, answer=None):
+        """Check one (query, cached question) pair. SafeCache calls this for every cosine candidate."""
+        return self.accept_many([(query, cached)], None if answer is None else [answer])[0]
+
 # in make_verifier: add   ans = None   at the top, a branch
 #     elif part == "ans":
 #         ans = AnswerChecker()
