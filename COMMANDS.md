@@ -137,6 +137,8 @@ The cache starts empty. bench = 460-query streams; zipf = 5,000 queries with pop
 python -m scripts.run_baselines --config configs/experiments/c0_baseline_cosine_top3.yaml --device cpu --store torch --seeds 0 1 2 3 4 --thresholds 0.7 0.75 0.8 0.85 0.87 0.9 0.92 0.95 0.98 --embeddings results/h200_149/embeddings/cuda_fp32.npz --workers 1
 python -m scripts.make_plots --results results/h200_149/cold/c0_baseline_cosine_top3
 ```
+The `.npz` file is not in this public repository, because it was computed from the confidential questions. `scripts.precompute_embeddings` writes it.
+
 Output: per-run JSON (every query), `<stamp>_baseline_summary.csv`. Plots: `figures/1–8_*.png`.
 
 ### C1. Families with and without the judge, top-5 and top-3 (`c1_families_judge.yaml`, CPU replay)
@@ -177,5 +179,5 @@ Outputs: `results/h200_149/report/REPORT.md` (+ `tables/*.csv`, `figures/*.png`)
 ## 6. Tests
 
 ```bash
-pytest -q          # 35 tests
+pytest -q          # 37 tests
 ```

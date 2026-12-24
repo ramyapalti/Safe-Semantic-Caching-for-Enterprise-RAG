@@ -36,6 +36,8 @@ results/**/profile/traces/*int8*
 results/local*/
 results/mock*/
 results/**/.DS_Store
+# vectors computed from the confidential questions
+results/**/embeddings/*.npz
 
 # course material, not part of the repo
 docs/submission/

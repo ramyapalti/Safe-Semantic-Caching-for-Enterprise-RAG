@@ -306,7 +306,7 @@ All five models × every precision: [REPORT §9](results/h200_149/report/REPORT.
 │   ├── h200_part3/           # cold cache on the H200 (HF bf16, vLLM fp16): judge scores, timings, live replay
 │   └── rag_pipeline/         # RAG latency without the cache, all 460 phrasings
 ├── logs/h200_149/            # run logs, stage timings, GPU monitor
-├── tests/                    # 35 unit tests
+├── tests/                    # 37 unit tests
 ├── docs/                     # branch summary, experiment map, code structure, older notes
 └── deliverables/             # final report PDF and presentation
 ```
@@ -343,7 +343,7 @@ Every script, stage by stage: [docs/CODE_STRUCTURE.md](docs/CODE_STRUCTURE.md).
 git clone https://github.com/ramyapalti/Safe-Semantic-Caching-for-Enterprise-RAG safecache && cd safecache
 uv venv .venv --python 3.12 && source .venv/bin/activate        # or: python -m venv .venv
 uv pip install -r requirements.txt && uv pip install -e . --no-deps
-pytest -q                                                       # 35 tests
+pytest -q                                                       # 37 tests
 ```
 
 **Requirements:**
@@ -370,7 +370,7 @@ python -m scripts.run_experiment configs/experiments/w2_families_judge.yaml --cp
 python -m scripts.run_experiment configs/experiments/c1_families_judge.yaml --cpu-only         # optimized, cold
 ```
 
-`--cpu-only` replays the saved H200 embeddings and judge scores. Without it, steps marked `needs: gpu` recompute them. Any setting can be changed with `--set name=value`, for example `--set top_k=5`.
+These runs need the benchmark data and the embedding files, which are only in the private repository. `--cpu-only` replays the saved H200 embeddings and judge scores. Without it, steps marked `needs: gpu` recompute them. Any setting can be changed with `--set name=value`, for example `--set top_k=5`.
 
 ### 6.4 Evaluation
 
@@ -430,7 +430,7 @@ Full GPU run on the H200 (about 1.5 hours): `bash jobs/setup_server.sh && bash j
   - The committed H200 judge scores replay to the same tables on a CPU.
   - Fresh laptop scores agree with the H200 scores: Spearman 0.997, mean |ΔP(Yes)| 0.001 (`results/h200_part3/*/agreement.json`).
   - A fresh clone with `CPU_ONLY=1` reproduces all 11 summary tables exactly.
-- **35 unit tests** ([`tests/`](tests/)) check that:
+- **37 unit tests** ([`tests/`](tests/)) check that:
   - the cache fails closed;
   - the access re-check blocks other tenants and outdated documents;
   - a verifier can only remove candidates;

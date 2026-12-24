@@ -57,7 +57,7 @@ ok() { name=$1; shift; t0=$(date +%s); "$@" > $S/$name.log 2>&1; rc=$?; \
 ok pytest    python -m pytest -q tests
 ok check_env python -m scripts.check_env
 ```
-Pass: 35 tests pass, and `check_env` lists the GPU.
+Pass: 37 tests pass, and `check_env` lists the GPU.
 
 ## 2. The quick run of everything in `jobs/run_all.sh`, 20–30 min
 

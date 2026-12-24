@@ -17,7 +17,7 @@ How the project structure (data pipeline → two baselines → improvements → 
 |---|---|---|---|
 | Hit-path stages, traces, roofline | `profile_hit_path` | `results/h200_149/profile/` | done (H200) |
 | Lookup vs cache size, encoder throughput | `bench_scaling` | `results/h200_149/scaling/` | done (H200) |
-| Embeddings for CPU replays | `precompute_embeddings` | `results/h200_149/embeddings/` | done (H200) |
+| Embeddings for CPU replays | `precompute_embeddings` | `results/h200_149/embeddings/` (vectors not in the public repository) | done (H200) |
 
 ## Baseline 1: warm cache
 

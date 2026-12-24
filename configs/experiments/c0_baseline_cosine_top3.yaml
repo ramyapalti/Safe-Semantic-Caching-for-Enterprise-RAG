@@ -2,6 +2,7 @@
 # 460-query streams (every phrasing once, 5 seeds), threshold sweep, 3 s simulated RAG cost per miss.
 # Reuses the H200 fp32 embeddings (--embeddings), so it runs on CPU in a few minutes and the hit/wrong numbers match
 # a GPU run; latencies in these files are then not meaningful (use results/h200_149/cuda_fp32_torch for those).
+# The .npz is not in the public repository (computed from the confidential questions); scripts.precompute_embeddings writes it.
 extends: ../local_149.yaml
 runtime:
   device: cpu
